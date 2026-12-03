@@ -8,7 +8,7 @@ another runtime. See `notes/fuzz-2026-11-07.md` for the latest search.
 
 | runtime | version | how it was driven |
 |---|---|---|
-| IronPLC | commit `6e40df2`, workspace 0.252.0, `ironplcc compile` + `ironplc_vm` crate | `harness/ironplc` (Rust): `write_variable_raw` per cycle, `run_round(uptime_us)` with simulated time |
+| IronPLC | commit `6e40df2`, workspace 0.252.0, `ironplcc compile --dialect iec61131-3-ed3` + `ironplc_vm` crate | `harness/ironplc` (Rust): `write_variable_raw` per cycle, `run_round(uptime_us)` with simulated time |
 | OpenPLC's matiec | OpenPLC_v3 commit `b5d4135`, `utils/matiec_src` (an older matiec snapshot), its `iec2c` and `lib` | `harness/matiec` with `--iec2c`/`--matiec-lib` pointing at the fork |
 | STruC++ | Autonomy-Logic/STruCpp commit `72dfcb8` (v0.7.0), the ST to C++14 compiler of OpenPLC Runtime v4, built from source | `harness/strucpp` (Python): generated C++ driver, `IECVar::set/get`, `__CURRENT_TIME_NS` set per step |
 | matiec (iec2c) | commit `c316fe5` (2026-11-09), built from source with `./configure && make` after `apt-get install flex` | `harness/matiec/run.py`: `iec2c -I lib prog.st` on the test plus a generated `CONFIGURATION` (one task, `INTERVAL := T#<period>ms`), a generated C driver sets `__CURRENT_TIME` and the `RES0__INST0.<VAR>.value` fields, calls `config_run__(tick)` once per record |
@@ -135,7 +135,7 @@ hand. CI checks the table is in sync with the evidence.
 | undefined/string_truncate | SAME | **DIFFERS** (compile) | **DIFFERS** (compile) | **DIFFERS** (compile) | SAME | **ERROR** (see evidence) | **DIFFERS** (compile) | **DIFFERS** (compile) | IronPLC truncates to the declared length; matiec cannot declare `STRING[n]` (see declared_length) |
 | undefined/string_conversions | SAME | SAME | SAME | **DIFFERS** (compile) | SAME | **DIFFERS** (see evidence) | **DIFFERS** (compile) | SAME | plain decimal, leading minus, on all |
 | undefined/tasks_same_priority | **DIFFERS** (compile) | SAME | SAME | SAME | **ERROR** (configuration) | **ERROR** (configuration) | SAME | SAME | records matiec (IronPLC cannot run two instances): declaration order |
-| control-flow/continue | **FAIL** (compile) | PASS | PASS | **FAIL** (compile) | PASS | PASS | PASS | PASS | ed.3 CONTINUE: matiec and the fork have it; IronPLC (findings #20) and STruC++ (STruC++ #10) do not parse it |
+| control-flow/continue | PASS | PASS | PASS | **FAIL** (compile) | PASS | PASS | PASS | PASS | ed.3 CONTINUE: matiec, the fork and IronPLC (with its ed.3 dialect, findings #20) have it; STruC++ (STruC++ #10) does not parse it |
 | control-flow/for_step | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | negative BY, overshooting BY, empty range: all agree |
 | control-flow/return | PASS | PASS | PASS | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | RETURN in an FB and in a function, on all |
 | data/array_2d | **FAIL** (compile) | PASS | **FAIL** (compile) | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | two-dimensional array and array of a named array type with a nested initialiser: IronPLC rejects the nested initialiser (findings #22), the OpenPLC fork crashes on it (fork #6) |
@@ -144,7 +144,7 @@ hand. CI checks the table is in sync with the evidence.
 | ops/date_time | PASS | PASS | PASS | **FAIL** (compile) | PASS | PASS | **FAIL** (compile) | PASS | IronPLC and the OpenPLC fork compute all of table 30; upstream matiec `3a41303` did not build (`_____time_sub`, beremiz/matiec#40, fixed upstream in 45f5f27); STruC++ types `TOD - TOD` as TOD (STruC++ #8, STruCpp#259) |
 | ops/trunc | PASS | PASS | PASS | PASS | PASS | **FAIL** (see evidence) | PASS | PASS | TRUNC toward zero on all |
 | pou/fb_in_out | **FAIL** (compile) | PASS | PASS | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | IronPLC does not lower VAR_IN_OUT of an FB (findings #21); upstream matiec builds the function with VAR_IN_OUT only where an implicit declaration is not an error (matiec #13, beremiz/matiec#49) |
-| pou/fb_method | **FAIL** (compile) | **FAIL** (compile) | **FAIL** (compile) | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | ed.3 METHOD, both PUBLIC since issue #15 (without an access specifier a method is PROTECTED and not callable from main, ed.3 table 53): STruC++, RuSTy, rk and truST pass; IronPLC (findings #20) and both matiecs are ed.2 |
+| pou/fb_method | **FAIL** (compile) | **FAIL** (compile) | **FAIL** (compile) | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | ed.3 METHOD, both PUBLIC since issue #15 (without an access specifier a method is PROTECTED and not callable from main, ed.3 table 53): STruC++, RuSTy, rk and truST pass; IronPLC parses METHOD but not a function block body after the methods (findings #20); both matiecs are ed.2 |
 | pou/function_input_default | **FAIL** (compile) | PASS | PASS | PASS | PASS | **FAIL** (cycles 0-2) | PASS | PASS | IronPLC requires every function input (P4018, findings #23, ironplc#2552); the others apply the initial value |
 | pou/function_var_output | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | function VAR_OUTPUT read with `=>`: all agree; upstream matiec builds it with an implicit-declaration warning (matiec #13) |
 | undefined/short_circuit | SAME | **DIFFERS** (cycles 0-2) | **DIFFERS** (cycles 0-2) | SAME | SAME | **ERROR** (see evidence) | SAME | **DIFFERS** (cycles 0-2) | records IronPLC (full evaluation); both matiecs short-circuit (fork #8), STruC++ and RuSTy evaluate fully |
@@ -178,7 +178,7 @@ hand. CI checks the table is in sync with the evidence.
 | strings/compare_prefix | PASS | PASS | **FAIL** (cycles 0-1) | PASS | PASS | PASS | PASS | PASS | = and <> with a prefix: the OpenPLC fork compares only up to the shorter length, so 'ab' = 'abc' is TRUE (fork item 1). Found by tools/fuzz (`strings`) |
 | ops/not_compare | PASS | **FAIL** (cycles 0-1) | **FAIL** (cycles 0-1) | PASS | PASS | PASS | PASS | PASS | `(NOT b) = c` on BYTE and WORD: both matiecs print `~b == c`, and C promotes `b` to `int`, so `NOT 16#00` is -1, not 16#FF (matiec item 19, beremiz/matiec#54, fork item 15). Found by tools/fuzz (`wide`) |
 
-Totals (109 tests, 91 with `status: conformant`): conformant tests passed, IronPLC 64/91; matiec 80/91; OpenPLC's matiec 69/91; STruC++ 69/91; RuSTy 73/91; 4diac 45/91; rk 64/91; truST 91/91. 16 of the 109 tests have the same result on all eight runtimes.
+Totals (109 tests, 91 with `status: conformant`): conformant tests passed, IronPLC 65/91; matiec 80/91; OpenPLC's matiec 69/91; STruC++ 69/91; RuSTy 73/91; 4diac 45/91; rk 64/91; truST 91/91. 16 of the 109 tests have the same result on all eight runtimes.
 
 <!-- results:end -->
 
