@@ -85,18 +85,11 @@ Error: "Compile failed with 1 problem(s)"
 9 x=8 => branch=10 neg=FALSE cnt=5
 PASS    conformance/control-flow/case_expr.st
 ### conformance/control-flow/continue.st
-FAIL    conformance/control-flow/continue.st
-        ironplcc failed to compile the program:
-error[P0002]: Syntax error
-   ┌─ <root>/conformance/control-flow/continue.st:21:15
-   │
-21 │       CONTINUE;
-   │               ^ Expected ' ' (space) | '\t' (tab) | '(' | '(* ... *)' (comment) | '.' | ':=' | 'REF' | '[' | '\n' (new line) | '^' | '{ ... }' (pragma) | R | REF | S. Found text ';' that matched token ';'
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 1 problem(s)"
-
+0 n=5 => odd_sum=9 w_count=4 inner=6
+1 n=0 => odd_sum=0 w_count=0 inner=6
+2 n=6 => odd_sum=9 w_count=5 inner=6
+3 n=1 => odd_sum=1 w_count=1 inner=6
+PASS    conformance/control-flow/continue.st
 ### conformance/control-flow/for_exit.st
 0 n=0 => sum=0 last=0 count=0 down_count=4 down_sum=22
 1 n=-2 => sum=0 last=0 count=0 down_count=4 down_sum=22
@@ -731,10 +724,10 @@ PASS    conformance/pou/fb_input_retention.st
 FAIL    conformance/pou/fb_method.st
         ironplcc failed to compile the program:
 error[P0002]: Syntax error
-   ┌─ <root>/conformance/pou/fb_method.st:13:10
+   ┌─ <root>/conformance/pou/fb_method.st:24:3
    │
-13 │   METHOD PUBLIC BUMP : INT
-   │          ^^^^^^ Expected ' ' (space) | '\t' (tab) | '(' | '(* ... *)' (comment) | '.' | ':=' | 'REF' | '[' | '\n' (new line) | '^' | '{ ... }' (pragma) | R | REF | S. Found text 'PUBLIC' that matched token (identifier)
+24 │   bodies := bodies + 1;
+   │   ^^^^^^ Expected ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | 'END_FUNCTION_BLOCK' | 'METHOD' | 'PROPERTY' | '\n' (new line) | '{ ... }' (pragma). Found text 'bodies' that matched token (identifier)
    │
    = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
 
@@ -1216,5 +1209,5 @@ SAME    conformance/undefined/timer_pt_zero.st (implementation-defined)
 12 in=FALSE => q=FALSE et=T#0ms
 SAME    conformance/undefined/ton_pt_change.st (implementation-defined)
 
-109 tests: 64 pass, 27 fail, 17 same, 1 differs, 0 error
+109 tests: 65 pass, 26 fail, 17 same, 1 differs, 0 error
 exit 1

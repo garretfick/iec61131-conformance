@@ -156,7 +156,9 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
     };
 
     // Compile with the ironplcc CLI, so the harness tests the shipped
-    // compiler and not an in-process build of it.
+    // compiler and not an in-process build of it. ironplcc defaults to
+    // strict ed.2; the suite is written against ed.3, so ask for strict
+    // ed.3 (ed.3 syntax such as CONTINUE, no vendor extensions).
     let tmp = std::env::temp_dir().join(format!(
         "iec61131-conformance-{}-{}.iplc",
         std::process::id(),
@@ -164,6 +166,8 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
     ));
     let out = match Command::new(&opts.ironplcc)
         .arg("compile")
+        .arg("--dialect")
+        .arg("iec61131-3-ed3")
         .arg("--output")
         .arg(&tmp)
         .arg(st)
