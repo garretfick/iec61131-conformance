@@ -267,12 +267,23 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   MCP `stimuli` (ironplc#1163).
 - Asked for on the proposal: https://github.com/ironplc/ironplc/issues/2547#issuecomment-6558044129
 
-## 20. (Limitation) Edition 3 syntax: CONTINUE, METHOD
+## 20. (Limitation) Edition 3 syntax: a function block body after its METHODs
 
-- Reproducers: `control-flow/continue.st` (`P0002` at `CONTINUE;`),
-  `pou/fb_method.st` (`P0002` at `METHOD BUMP : INT`). Both are ed.3
-  additions (7.3.3.4.2, 6.6.3.5); matiec, an ed.2 compiler, has CONTINUE
-  but no METHOD; STruC++ has METHOD but no CONTINUE.
+- Reproducers: `control-flow/continue.st` and `pou/fb_method.st`. Both use
+  ed.3 additions (7.3.3.4.2, 6.6.3.5); matiec, an ed.2 compiler, has
+  CONTINUE but no METHOD; STruC++ has METHOD but no CONTINUE.
+- Until 2026-12-03 both failed with `P0002` at the first ed.3 keyword
+  (`CONTINUE;`, `METHOD PUBLIC BUMP : INT`) because the harness ran
+  `ironplcc compile` without a dialect, and ironplcc defaults to strict
+  ed.2. That was the harness, not IronPLC: CONTINUE is in IronPLC since
+  0.248.0 (https://github.com/ironplc/ironplc/pull/1898, behind
+  `--allow-continue`) and METHOD is behind `--allow-fb-inheritance`; the
+  `iec61131-3-ed3` dialect enables both. The harness now compiles with
+  `--dialect iec61131-3-ed3`, and `control-flow/continue` passes.
+- `pou/fb_method.st` still fails, now with `P0002` at
+  `bodies := bodies + 1;` (line 24): IronPLC takes a function block's body
+  before its METHOD and PROPERTY declarations (`parser/src/parser.rs`,
+  `function_block_declaration`), and the test puts the body after them.
 
 ## 21. (Limitation) VAR_IN_OUT of a function block is not lowered
 
