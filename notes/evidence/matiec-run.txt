@@ -626,56 +626,46 @@ PASS    conformance/pou/function_var_output.st
 ### conformance/pou/inout_array_element.st
 ERROR   conformance/pou/inout_array_element.st
         gcc failed:
-In file included from config.c:8:
-POUS.c: In function ‘__MAIN_BUMP1’:
-POUS.c:66:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   66 |   INT __TMP_N = __GET_VAR(data__->ARR.value.tabledata__->I,);
-      |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:71:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   71 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_N);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:71:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   71 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_N);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
-POUS.c: In function ‘__MAIN_BUMP2’:
-POUS.c:80:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   80 |   INT __TMP_N = __GET_VAR(data__->ARR.value.table__ULINT_LITERAL(3),);
-      |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:85:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   85 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_N);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:85:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   85 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_N);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
 In file included from res0.c:12:
 POUS.c: In function ‘__MAIN_BUMP1’:
-POUS.c:66:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   66 |   INT __TMP_N = __GET_VAR(data__->ARR.value.tabledata__->I,);
+POUS.c:67:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   67 |   INT __TMP_N = __GET_VAR(data__->ARR.value.tabledata__->I,);
       |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
       |         ^~~~
-POUS.c:71:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   71 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_N);
-      |          
+POUS.c:72:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   72 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_N);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                      ^~~~
+POUS.c:72:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   72 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_N);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                                                             ^~~~
+POUS.c: In function ‘__MAIN_BUMP2’:
+POUS.c:81:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   81 |   INT __TMP_N = __GET_VAR(data__->ARR.value.table__ULINT_LITERAL(3),);
+      |                                            ^
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
+      |         ^~~~
+POUS.c:86:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   86 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_N);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                      ^~~~
+POUS.c:86:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   86 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_N);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                                                             ^~~~
+
 ### conformance/pou/inout_call_in_std_arg.st
 ERROR   conformance/pou/inout_call_in_std_arg.st
         gcc failed:
@@ -691,142 +681,92 @@ collect2: error: ld returned 1 exit status
 ### conformance/pou/inout_struct_field.st
 ERROR   conformance/pou/inout_struct_field.st
         gcc failed:
-In file included from config.c:8:
-POUS.c: In function ‘__MAIN_BUMP2’:
-POUS.c:80:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   80 |   INT __TMP_N = __GET_VAR(data__->PA.value.tabledata__->I.X,);
-      |                                           ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
-      |                              ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
-      |                              ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
 In file included from res0.c:12:
 POUS.c: In function ‘__MAIN_BUMP2’:
-POUS.c:80:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   80 |   INT __TMP_N = __GET_VAR(data__->PA.value.tabledata__->I.X,);
+POUS.c:81:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   81 |   INT __TMP_N = __GET_VAR(data__->PA.value.tabledata__->I.X,);
       |                                           ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
       |         ^~~~
-POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
+POUS.c:86:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   86 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
       |                              ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
       |                      ^~~~
-POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
+POUS.c:86:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   86 |   __SET_VAR(,data__->PA.value.tabledata__->I.X,,__TMP_N);
       |                              ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
       |                                                             ^~~~
 
 ### conformance/pou/output_array_element.st
 ERROR   conformance/pou/output_array_element.st
         gcc failed:
-In file included from config.c:8:
-POUS.c: In function ‘__MAIN_DIVMOD1’:
-POUS.c:62:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   62 |   INT __TMP_M = __GET_VAR(data__->ARR.value.tabledata__->I,);
-      |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:68:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   68 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_M);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:68:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   68 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_M);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
-POUS.c: In function ‘__MAIN_DIVMOD2’:
-POUS.c:78:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   78 |   INT __TMP_M = __GET_VAR(data__->ARR.value.table__ULINT_LITERAL(3),);
-      |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:84:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   84 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_M);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:84:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
-   84 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_M);
-      |                               ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
 In file included from res0.c:12:
 POUS.c: In function ‘__MAIN_DIVMOD1’:
-POUS.c:62:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   62 |   INT __TMP_M = __GET_VAR(data__->ARR.value.tabledata__->I,);
+POUS.c:63:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   63 |   INT __TMP_M = __GET_VAR(data__->ARR.value.tabledata__->I,);
       |                                            ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
       |         ^~~~
-POUS.c:68:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
-   68 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_M);
-      |    
+POUS.c:69:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   69 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_M);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                      ^~~~
+POUS.c:69:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘tabledata__’
+   69 |   __SET_VAR(,data__->ARR.value.tabledata__->I,,__TMP_M);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                                                             ^~~~
+POUS.c: In function ‘__MAIN_DIVMOD2’:
+POUS.c:79:44: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   79 |   INT __TMP_M = __GET_VAR(data__->ARR.value.table__ULINT_LITERAL(3),);
+      |                                            ^
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
+      |         ^~~~
+POUS.c:85:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   85 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_M);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                      ^~~~
+POUS.c:85:31: error: ‘__ARRAY_OF_INT_3’ has no member named ‘table__ULINT_LITERAL’
+   85 |   __SET_VAR(,data__->ARR.value.table__ULINT_LITERAL(3),,__TMP_M);
+      |                               ^
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+      |                                                             ^~~~
+
 ### conformance/pou/output_struct_field.st
 ERROR   conformance/pou/output_struct_field.st
         gcc failed:
-In file included from config.c:8:
-POUS.c: In function ‘__MAIN_DIVMOD2’:
-POUS.c:78:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   78 |   INT __TMP_M = __GET_VAR(data__->PA.value.tabledata__->I.Y,);
-      |                                           ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
-      |         ^~~~
-POUS.c:84:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   84 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
-      |                              ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                      ^~~~
-POUS.c:84:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   84 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
-      |                              ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
-      |                                                             ^~~~
 In file included from res0.c:12:
 POUS.c: In function ‘__MAIN_DIVMOD2’:
-POUS.c:78:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   78 |   INT __TMP_M = __GET_VAR(data__->PA.value.tabledata__->I.Y,);
+POUS.c:79:43: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   79 |   INT __TMP_M = __GET_VAR(data__->PA.value.tabledata__->I.Y,);
       |                                           ^
-<matiec-lib>/C/accessor.h:177:9: note: in definition of macro ‘__GET_VAR’
-  177 |         name.value __VA_ARGS__
+<matiec-lib>/C/accessor.h:181:9: note: in definition of macro ‘__GET_VAR’
+  181 |         name.value __VA_ARGS__
       |         ^~~~
-POUS.c:84:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   84 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
+POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
       |                              ^
-<matiec-lib>/C/accessor.h:215:22: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+<matiec-lib>/C/accessor.h:219:22: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
       |                      ^~~~
-POUS.c:84:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
-   84 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
+POUS.c:85:30: error: ‘__ARRAY_OF_PT_3’ has no member named ‘tabledata__’
+   85 |   __SET_VAR(,data__->PA.value.tabledata__->I.Y,,__TMP_M);
       |                              ^
-<matiec-lib>/C/accessor.h:215:61: note: in definition of macro ‘__SET_VAR’
-  215 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
+<matiec-lib>/C/accessor.h:219:61: note: in definition of macro ‘__SET_VAR’
+  219 |         if (!(prefix name.flags & __IEC_FORCE_FLAG)) prefix name.value suffix = new_value
       |                                                             ^~~~
 
 ### conformance/strings/compare.st

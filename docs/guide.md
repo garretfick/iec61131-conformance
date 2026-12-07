@@ -118,7 +118,7 @@ harness/
   matiec/      Python: iec2c + generated C driver with simulated time (also
                drives the matiec fork bundled in OpenPLC_v3)
   strucpp/     Python: strucpp (ST -> C++) + generated C++ driver with simulated time
-  rk/          Rust: rk compile -> core.wasm, hosted on wasmtime with a simulated
+  rk/          Rust: rk compile -> component, its core hosted on wasmtime with a simulated
                clock, variables by name through rk's debug_format crate
   4diac/       Python: PROGRAM -> 61499 basic FB (.fbt), 4diac IDE headless export
                to C++ (forte_ng), generated driver against libforte (no clock)
@@ -310,7 +310,7 @@ no runtime; the harness is the host.
 
 ```sh
 git clone https://github.com/adclz/rk scratch/rk
-(cd scratch/rk && git checkout 20761dd && cargo build --release -p rk)
+(cd scratch/rk && git checkout 84b343dde9df002fa2910c0e29d6503b09392e2c && cargo build --release -p rk)
 (cd harness/rk && cargo build --release)
 ./harness/rk/target/release/iec61131-conformance-rk --rk scratch/rk/target/release/rk conformance
 ```

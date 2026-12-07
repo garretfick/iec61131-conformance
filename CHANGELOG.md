@@ -6,6 +6,16 @@ Notable changes are recorded here following Keep a Changelog.
 
 ### Changed
 
+- Updated IronPLC to `cc3768e`, matiec to `dd35fae` and STruC++ to
+  `225c93e`, RuSTy to `1c4371b`, truST to `a41c95a` and rk to `84b343d`;
+  refreshed their full-suite evidence and comparison. The rk harness now
+  reads the component output and supports SINGLE task scheduling.
+- IronPLC: the harness compiles with `ironplcc compile --dialect
+  iec61131-3-ed3`. ironplcc defaults to strict ed.2, where CONTINUE and
+  METHOD are syntax errors; the suite is written against ed.3. At
+  `6e40df2`, `control-flow/continue` now passes (65 of the 91 conformant
+  tests); `pou/fb_method` still fails, now on the function block body that
+  follows the methods (findings #20).
 - Site: follows site-kit v0.4.0: the declarations page is `/disclosures/`,
   with the menu entry Disclosures, the name of `docs/disclosures.tsv`;
   `/conflict-of-interest/` redirects to it.

@@ -12,8 +12,8 @@ license = "CC0-1.0"
 # written by name through rk's own `debug_format` crate (Apache-2.0), pinned
 # to the compiler commit the evidence was recorded with (RK_SHA in ci.yml).
 [dependencies]
-debug_format = { git = "https://github.com/adclz/rk", rev = "20761dd5c3e559ef5962055490c42cf05dc3e43e" }
-wasmtime = "45.0.1"
+debug_format = { git = "https://github.com/adclz/rk", rev = "84b343dde9df002fa2910c0e29d6503b09392e2c" }
+wasmtime = "=50.0.1"
 wasmparser = "0.244.0"
 
 [workspace]

@@ -401,8 +401,8 @@ PASS    conformance/ops/mod_negative.st
 FAIL    conformance/ops/move.st
         plc failed to compile the program:
 
-thread 'main' (4241) panicked at src/codegen/generators/expression_generator.rs:3119:89:
-Found ArrayValue(ArrayValue { name: "load_s", address: 0x55d74c675840, is_const: false, is_const_array: false, is_const_data_array: false, is_null: false, llvm_value: "  %load_s = load [81 x i8], ptr %s, align 1", llvm_type: ArrayType { array_type: Type { address: 0x55d74cedeb90, llvm_type: "[81 x i8]" } } }) but expected PointerValue variant
+thread 'main' (<tid>) panicked at src/codegen/generators/expression_generator.rs:3110:89:
+Found ArrayValue(ArrayValue { name: "load_s", address: <addr>, is_const: false, is_const_array: false, is_const_data_array: false, is_null: false, llvm_value: "  %load_s = load [81 x i8], ptr %s, align 1", llvm_type: ArrayType { array_type: Type { address: <addr>, llvm_type: "[81 x i8]" } } }) but expected PointerValue variant
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ### conformance/ops/mux_nested_selector.st
@@ -599,9 +599,6 @@ error[E007]: Unexpected token: expected KeywordSemicolon but found 'F_EDGE'
    │              ^^^^^^ Unexpected token: expected KeywordSemicolon but found 'F_EDGE'
 
 error: Compilation aborted due to critical parse errors.
-Details:
-Unexpected token: expected KeywordSemicolon but found 'R_EDGE' at: <tmpdir>/prog.st:8:13:{8:13-8:19}: 
-Unexpected token: expected KeywordSemicolon but found 'F_EDGE' at: <tmpdir>/prog.st:9:13:{9:13-9:19}: 
 Hint: You can use `plc explain <ErrorCode>` for more information
 
 ### conformance/pou/fb_en_eno.st
@@ -769,11 +766,11 @@ PASS    conformance/strings/literals_escapes.st
 ERROR   conformance/strings/min_max_limit.st
         gcc failed:
 /usr/bin/ld: prog.o: in function `conf_prog':
-prog.st:(.text+0xfc): undefined reference to `MIN__STRING'
-/usr/bin/ld: prog.st:(.text+0x1f8): undefined reference to `MAX__STRING'
-/usr/bin/ld: prog.st:(.text+0x25b): undefined reference to `LIMIT__STRING'
-/usr/bin/ld: prog.st:(.text+0x2c7): undefined reference to `LIMIT__STRING'
-/usr/bin/ld: prog.st:(.text+0x333): undefined reference to `LIMIT__STRING'
+prog.st:(.text+<off>): undefined reference to `MIN__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `MAX__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
 collect2: error: ld returned 1 exit status
 
 ### conformance/timers/tof.st

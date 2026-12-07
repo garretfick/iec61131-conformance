@@ -18,14 +18,14 @@ concurrency:
 # Runtime commits the evidence files in notes/evidence/ were recorded with
 # (see notes/evidence/COMMANDS.md). Bump together with the evidence files.
 env:
-  IRONPLC_SHA: 6e40df279fc208fc1f3ee6efa11db7a4d9c10c65
-  MATIEC_SHA: c316fe57e335381cbe91f61c7366857198580ac7
+  IRONPLC_SHA: cc3768e1a9d396834a3862b0539dcbbf1b569aac
+  MATIEC_SHA: dd35fae5004b5c678a8e31d0afe96fd504f7166b
   OPENPLC_SHA: b5d41356dab4aeadca0dd7ca64ba542f870b595d
-  STRUCPP_SHA: 72dfcb8b1c5a41a68bfbf4b133169189c58f04b3
-  RUSTY_SHA: e911ee5e0bce0ba60086ff5269d74090a27c32d6
+  STRUCPP_SHA: 225c93eb973d8b670e5bb9c4627ea8c1acd67fac
+  RUSTY_SHA: 1c4371b2351ad19de2726dd8bc74412186b6476f
   FOURDIAC_VERSION: "3.3.0"   # 4diac IDE release and the 4diac-forte git tag
-  RK_SHA: 20761dd5c3e559ef5962055490c42cf05dc3e43e   # also harness/rk/Cargo.toml (debug_format)
-  TRUST_SHA: d9ac48cfcdda898d94d7b59e71d66a0aab8f738a
+  RK_SHA: 84b343dde9df002fa2910c0e29d6503b09392e2c   # also harness/rk/Cargo.toml (debug_format)
+  TRUST_SHA: a41c95a7cb5cde206377feae992d24cabe9d5c66
 
 jobs:
   formal:
@@ -97,7 +97,7 @@ jobs:
         run: |
           # Only the compiler binary is needed: the harness links the VM crate.
           (cd ironplc-src/compiler && cargo build --release --bin ironplcc)
-          (cd harness/ironplc && cargo build --release)
+          (cd harness/ironplc && cargo +1.100.1 build --release)
 
       - name: Run suite and compare with notes/evidence/ironplc-run.txt
         run: |
@@ -362,8 +362,9 @@ jobs:
       - name: Build plc and mock-time stdlib
         working-directory: ${{ runner.temp }}/rusty
         run: |
-          cargo build --release
-          cargo build --release -p iec61131std --features mock_time
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 build --release
+          cargo +1.100.1 build --release -p iec61131std --features mock_time
 
       - name: Run suite and compare with notes/evidence/rusty-run.txt
         run: |

@@ -1,14 +1,14 @@
 //! Runs every `<name>.st` + `<name>.trace` pair under a directory against rk
 //! (github.com/adclz/rk), an IEC 61131-3 Structured Text compiler that emits
-//! one WebAssembly core module per workspace.
+//! a WebAssembly component per workspace.
 //!
 //! Usage:
 //!   conformance-rk [--rk PATH] [--record] DIR_OR_FILE...
 //!
 //! For each test the harness makes an rk workspace (`config.toml` and
-//! `src/main.st`), runs `rk compile`, and hosts the resulting `core.wasm`:
+//! `src/main.st`), runs `rk compile`, and hosts the core module inside the component:
 //!
-//! - `env.memory` is a linear memory of the size the module asks for;
+//! - the module exports its own linear memory;
 //! - the WASI monotonic clock returns the simulated time `cycle * period_ms`
 //!   (the wall clock and the zone answer the epoch and 0, nothing in the suite
 //!   reads them);
@@ -36,9 +36,9 @@ use std::sync::atomic::{AtomicI64, Ordering};
 use std::sync::Arc;
 
 use debug_format::info::{DebugInfo, VarLoc, VarValue};
-use debug_format::{ScheduleManifest, SymType, SCHEDULE_SECTION};
+use debug_format::{task_due, ScheduleManifest, SymType, SCHEDULE_SECTION};
 use trace::{Expected, Status, Trace, Value};
-use wasmtime::{Caller, Config, Engine, ExternType, Linker, Memory, MemoryType, Module, Store};
+use wasmtime::{Caller, Config, Engine, Linker, Module, Store};
 
 /// The namespaces of rk's standard library that hold IEC 61131-3 standard
 /// functions and function blocks.
@@ -211,7 +211,8 @@ fn mask_stdlib_cache(s: &str) -> String {
         rest = &tail[end..];
     }
     out.push_str(rest);
-    out
+    // The diagnostic renderer pads visual gutter lines differently by terminal.
+    out.lines().map(str::trim_end).collect::<Vec<_>>().join("\n")
 }
 
 fn compile(st: &Path, st_text: &str, trace: &Trace, rk: &Path) -> Result<Result<Vec<u8>, String>, String> {
@@ -239,15 +240,29 @@ fn compile(st: &Path, st_text: &str, trace: &Trace, rk: &Path) -> Result<Result<
         ));
     }
     fs::write(dir.join("src").join("main.st"), src).map_err(|e| e.to_string())?;
+    let wasm = dir.join("component.wasm");
     let out = Command::new(rk)
         .arg("compile")
+        .arg("--output")
+        .arg(&wasm)
         .current_dir(&dir)
         .env("NO_COLOR", "1")
         .output()
         .map_err(|e| format!("cannot run {}: {e}", rk.display()))?;
-    let wasm = dir.join("rk_build").join("debug").join("core.wasm");
     let result = if out.status.success() && wasm.exists() {
-        Ok(fs::read(&wasm).map_err(|e| e.to_string())?)
+        // The CLI emits a component; its scheduled core module owns the PLC state.
+        let component = fs::read(&wasm).map_err(|e| e.to_string())?;
+        let mut core = None;
+        for payload in wasmparser::Parser::new(0).parse_all(&component) {
+            if let wasmparser::Payload::ModuleSection { unchecked_range, .. } = payload.map_err(|e| e.to_string())? {
+                let bytes = &component[unchecked_range];
+                if custom_section(bytes, SCHEDULE_SECTION).is_some() {
+                    core = Some(bytes.to_vec());
+                    break;
+                }
+            }
+        }
+        core.ok_or_else(|| "component contains no core module with rk.schedule".to_owned())
     } else {
         Err(format!(
             "rk failed to compile the program:\n{}{}",
@@ -321,22 +336,8 @@ fn run_test(st: &Path, opts: &Options, recorded: &mut Vec<String>) -> Outcome {
         Err(e) => return Outcome::Error(format!("loading core.wasm: {e}")),
     };
     let mut store = Store::new(&engine, ());
-    let min_pages = module.imports().find_map(|i| match i.ty() {
-        ExternType::Memory(mt) => Some(mt.minimum()),
-        _ => None,
-    });
-    let Some(min_pages) = min_pages else {
-        return Outcome::Error("the module imports no env.memory".into());
-    };
-    let memory = match Memory::new(&mut store, MemoryType::new(min_pages as u32, None)) {
-        Ok(m) => m,
-        Err(e) => return Outcome::Error(format!("memory: {e}")),
-    };
     let now_ns = Arc::new(AtomicI64::new(0));
     let mut linker: Linker<()> = Linker::new(&engine);
-    if let Err(e) = linker.define(&store, "env", "memory", memory) {
-        return Outcome::Error(format!("env.memory: {e}"));
-    }
     for import in module.imports() {
         let (m, n) = (import.module().to_string(), import.name().to_string());
         let r = if n == "now" && m.contains("monotonic-clock") {
@@ -345,6 +346,8 @@ fn run_test(st: &Path, opts: &Options, recorded: &mut Vec<String>) -> Outcome {
         } else if n == "now" && m.contains("wall-clock") {
             linker
                 .func_wrap(&m, &n, move |mut caller: Caller<'_, ()>, at: i32| -> wasmtime::Result<()> {
+                    let memory = caller.get_export("memory").and_then(|v| v.into_memory())
+                        .ok_or_else(|| wasmtime::Error::msg("missing exported memory"))?;
                     memory.write(&mut caller, at as usize, &[0u8; 16]).map_err(wasmtime::Error::msg)
                 })
                 .map(|_| ())
@@ -365,6 +368,9 @@ fn run_test(st: &Path, opts: &Options, recorded: &mut Vec<String>) -> Outcome {
         Ok(i) => i,
         Err(e) => return Outcome::Error(format!("instantiating core.wasm: {}", trap_words(&e))),
     };
+    let Some(memory) = instance.get_memory(&mut store, "memory") else {
+        return Outcome::Error("the module exports no memory".into());
+    };
     if let Ok(init) = instance.get_typed_func::<(), ()>(&mut store, "__init") {
         let _ = store.set_fuel(FUEL_PER_CALL);
         if let Err(e) = init.call(&mut store, ()) {
@@ -380,7 +386,7 @@ fn run_test(st: &Path, opts: &Options, recorded: &mut Vec<String>) -> Outcome {
                 Err(e) => return Outcome::Error(format!("export {}: {e}", p.export)),
             }
         }
-        tasks.push((task.period_ticks.max(1), bodies));
+        tasks.push((task.period_ticks, task.single, false, bodies));
     }
     let tick_ns = schedule.common_ticktime_ns.max(1) as i64;
 
@@ -407,10 +413,18 @@ fn run_test(st: &Path, opts: &Options, recorded: &mut Vec<String>) -> Outcome {
         let mut trapped = None;
         if t_ns % tick_ns == 0 {
             let tick = (t_ns / tick_ns) as u64;
-            'tasks: for (period, bodies) in &tasks {
-                if tick % period != 0 {
-                    continue;
-                }
+            // Look at each SINGLE bit at the task's turn, in priority order.
+            'tasks: for (period, single, previous, bodies) in &mut tasks {
+                let level = match single {
+                    Some(bit) => match bit.read(memory.data(&store)) {
+                        Some(level) => level,
+                        None => return Outcome::Error("SINGLE bit is outside memory".into()),
+                    },
+                    None => false,
+                };
+                let due = task_due(*period, tick, level, *previous);
+                *previous = level;
+                if !due { continue; }
                 for (body, this) in bodies {
                     let _ = store.set_fuel(FUEL_PER_CALL);
                     if let Err(e) = body.call(&mut store, *this) {
@@ -496,14 +510,18 @@ fn main() {
                 fail += 1;
                 println!("FAIL    {name}");
                 for l in p {
-                    println!("        {}", l.replace('\n', "\n        "));
+                    for line in l.lines() {
+                        if line.is_empty() { println!(); } else { println!("        {line}"); }
+                    }
                 }
             }
             Outcome::Differs(p) => {
                 differs += 1;
                 println!("DIFFERS {name} (implementation-defined)");
                 for l in p {
-                    println!("        {}", l.replace('\n', "\n        "));
+                    for line in l.lines() {
+                        if line.is_empty() { println!(); } else { println!("        {line}"); }
+                    }
                 }
             }
             Outcome::Error(e) => {

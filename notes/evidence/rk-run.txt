@@ -1,17 +1,12 @@
 ### conformance/config/event_single.st
-FAIL    conformance/config/event_single.st
-        rk failed to compile the program:
-        [E1410] Error: unschedulable TASK
-            ╭─[ src/main.st:25:10 ]
-            │
-         25 │     TASK t_ev(SINGLE := trig, PRIORITY := 0);
-            │          ──┬─  
-            │            ╰─── task 't_ev' cannot be scheduled: event-driven tasks (SINGLE) are not supported
-            │ 
-            │ Help: use a cyclic period, e.g. `INTERVAL := T#10ms`
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 trig=FALSE => ev_n=0 tick_n=1
+1 trig=TRUE => ev_n=1 tick_n=2
+2 => ev_n=1 tick_n=3
+3 trig=FALSE => ev_n=1 tick_n=4
+4 trig=TRUE => ev_n=2 tick_n=5
+5 trig=FALSE => ev_n=2 tick_n=6
+6 trig=TRUE => ev_n=3 tick_n=7
+PASS    conformance/config/event_single.st
 ### conformance/config/global_exchange.st
 0 => cmd=1 p_cons.ack=1 p_cons.changes=1
 1 => cmd=1 p_cons.ack=1 p_cons.changes=1
@@ -21,25 +16,11 @@ FAIL    conformance/config/event_single.st
 5 => cmd=3 p_cons.ack=3 p_cons.changes=3
 PASS    conformance/config/global_exchange.st
 ### conformance/config/globals_external.st
-FAIL    conformance/config/globals_external.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:15:20 ]
-            │
-         15 │   g_sum := g_sum + INT_TO_DINT(g_in);
-            │                    ─────┬─────  
-            │                         ╰─────── no item 'INT_TO_DINT' found in scope
-            │ 
-            │ Note: items with similar names are in scope:
-            │       - BYTE_TO_DINT
-            │       - DATE_TO_DINT
-            │       - DINT_TO_INT
-            │       - DINT_TO_SINT
-            │       - DINT_TO_UDINT
-            │         ...
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 g_in=5 => g_cnt=1 g_sum=1005 p0.n=1
+1 g_in=-3 => g_cnt=2 g_sum=1002 p0.n=2
+2 => g_cnt=3 g_sum=999 p0.n=3
+3 g_in=0 => g_cnt=4 g_sum=999 p0.n=4
+PASS    conformance/config/globals_external.st
 ### conformance/config/priority_order.st
 0 => g=10 p_reader.seen=10
 1 => g=20 p_reader.seen=20
@@ -75,25 +56,16 @@ PASS    conformance/control-flow/case_expr.st
 3 n=1 => odd_sum=1 w_count=1 inner=6
 PASS    conformance/control-flow/continue.st
 ### conformance/control-flow/for_exit.st
-FAIL    conformance/control-flow/for_exit.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:26:18 ]
-            │
-         26 │     sum := sum + INT_TO_DINT(i);
-            │                  ─────┬─────  
-            │                       ╰─────── no item 'INT_TO_DINT' found in scope
-            │ 
-            │ Note: items with similar names are in scope:
-            │       - BYTE_TO_DINT
-            │       - DATE_TO_DINT
-            │       - DINT_TO_INT
-            │       - DINT_TO_SINT
-            │       - DINT_TO_UDINT
-            │         ...
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 n=0 => sum=0 last=0 count=0 down_count=4 down_sum=22
+1 n=-2 => sum=0 last=0 count=0 down_count=4 down_sum=22
+2 n=1 => sum=1 last=1 count=1 down_count=4 down_sum=22
+3 n=3 => sum=6 last=3 count=3 down_count=4 down_sum=22
+4 n=5 => sum=15 last=5 count=5 down_count=4 down_sum=22
+5 n=6 => sum=15 last=5 count=5 down_count=4 down_sum=22
+6 n=10 => sum=15 last=5 count=5 down_count=4 down_sum=22
+7 n=32767 => sum=15 last=5 count=5 down_count=4 down_sum=22
+8 n=2 => sum=3 last=2 count=2 down_count=4 down_sum=22
+PASS    conformance/control-flow/for_exit.st
 ### conformance/control-flow/for_step.st
 0 lo=1 hi=3 => down_sum=22 down_n=4 by4_sum=15 by4_n=3 empty_n=0 up_n=3
 1 lo=3 hi=3 => down_sum=22 down_n=4 by4_sum=15 by4_n=3 empty_n=0 up_n=1
@@ -129,17 +101,13 @@ PASS    conformance/control-flow/nested_exit.st
 3 x=0 => y=0 calls=4 c=100
 PASS    conformance/control-flow/return.st
 ### conformance/control-flow/while.st
-FAIL    conformance/control-flow/while.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:19:18 ]
-            │
-         19 │     acc := acc + UINT_TO_DINT(k);
-            │                  ──────┬─────  
-            │                        ╰─────── no item 'UINT_TO_DINT' found in scope
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 n=0 => iters=0 acc=0 rep=1
+1 n=1 => iters=1 acc=1 rep=1
+2 n=4 => iters=4 acc=10 rep=4
+3 n=100 => iters=100 acc=5050 rep=100
+4 n=0 => iters=0 acc=0 rep=1
+5 n=1000 => iters=1000 acc=500500 rep=1000
+PASS    conformance/control-flow/while.st
 ### conformance/counters/ctd.st
 0 cd=FALSE ld=FALSE => q=TRUE cv=0
 1 ld=TRUE => q=FALSE cv=3
@@ -151,7 +119,7 @@ FAIL    conformance/control-flow/while.st
 7 cd=FALSE => q=FALSE cv=1
 8 cd=TRUE => q=TRUE cv=0
 9 cd=FALSE => q=TRUE cv=0
-10 cd=TRUE => q=TRUE cv=0
+10 cd=TRUE => q=TRUE cv=-1
 11 ld=TRUE => q=FALSE cv=3
 12 ld=FALSE => q=FALSE cv=3
 13 cd=FALSE => q=FALSE cv=3
@@ -175,7 +143,7 @@ PASS    conformance/counters/ctd_bounds.st
 5 cu=FALSE => q=FALSE cv=2
 6 cu=TRUE => q=TRUE cv=3
 7 cu=FALSE => q=TRUE cv=3
-8 cu=TRUE => q=TRUE cv=3
+8 cu=TRUE => q=TRUE cv=4
 9 r=TRUE => q=FALSE cv=0
 10 r=FALSE => q=FALSE cv=0
 11 cu=FALSE => q=FALSE cv=0
@@ -200,9 +168,9 @@ PASS    conformance/counters/ctu.st
 15 cd=FALSE => qu=FALSE qd=FALSE cv=1
 16 cd=TRUE => qu=FALSE qd=TRUE cv=0
 17 cd=FALSE => qu=FALSE qd=TRUE cv=0
-18 cd=TRUE => qu=FALSE qd=TRUE cv=0
-19 cd=FALSE => qu=FALSE qd=TRUE cv=0
-20 cu=TRUE => qu=FALSE qd=FALSE cv=1
+18 cd=TRUE => qu=FALSE qd=TRUE cv=-1
+19 cd=FALSE => qu=FALSE qd=TRUE cv=-1
+20 cu=TRUE => qu=FALSE qd=TRUE cv=0
 PASS    conformance/counters/ctud.st
 ### conformance/counters/ctud_bounds.st
 0 cu=FALSE cd=FALSE r=FALSE ld=FALSE => qu=FALSE qd=TRUE cv=0
@@ -247,24 +215,23 @@ FAIL    conformance/data/defaults.st
             ╭─[ src/main.st:42:13 ]
             │
          29 │     slen   : INT;    (* LEN(s) *)
-            │     ──┬─  
+            │     ──┬─
             │       ╰─── 'slen' is declared here
-            │ 
+            │
          42 │   slen   := LEN(s);
-            │             ───┬──  
+            │             ───┬──
             │                ╰──── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s))'
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:43:17 ]
             │
          43 │   is_red := c = RED;
-            │                 ─┬─  
+            │                 ─┬─
             │                  ╰─── no item 'RED' found in scope
         ────╯
         compilation failed: 2 error(s) found, cannot compile.
-        
 ### conformance/data/enum.st
 FAIL    conformance/data/enum.st
         rk failed to compile the program:
@@ -272,74 +239,52 @@ FAIL    conformance/data/enum.st
             ╭─[ src/main.st:23:13 ]
             │
          23 │     0: c := RED;
-            │             ─┬─  
+            │             ─┬─
             │              ╰─── no item 'RED' found in scope
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:24:13 ]
             │
          24 │     1: c := GREEN;
-            │             ──┬──  
+            │             ──┬──
             │               ╰──── no item 'GREEN' found in scope
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:25:13 ]
             │
          25 │     2: c := BLUE;
-            │             ──┬─  
+            │             ──┬─
             │               ╰─── no item 'BLUE' found in scope
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:28:5 ]
             │
          28 │     RED:   code := 1;
-            │     ─┬─  
+            │     ─┬─
             │      ╰─── no item 'RED' found in scope
         ────╯
-        [E1205] Error: CASE label not constant
-            ╭─[ src/main.st:28:5 ]
-            │
-         28 │     RED:   code := 1;
-            │     ─┬─  
-            │      ╰─── the label is not a compile-time constant
-        ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:29:5 ]
             │
          29 │     GREEN: code := 2;
-            │     ──┬──  
+            │     ──┬──
             │       ╰──── no item 'GREEN' found in scope
         ────╯
-        [E1205] Error: CASE label not constant
-            ╭─[ src/main.st:29:5 ]
-            │
-         29 │     GREEN: code := 2;
-            │     ──┬──  
-            │       ╰──── the label is not a compile-time constant
-        ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:30:5 ]
             │
          30 │     BLUE:  code := 3;
-            │     ──┬─  
+            │     ──┬─
             │       ╰─── no item 'BLUE' found in scope
-        ────╯
-        [E1205] Error: CASE label not constant
-            ╭─[ src/main.st:30:5 ]
-            │
-         30 │     BLUE:  code := 3;
-            │     ──┬─  
-            │       ╰─── the label is not a compile-time constant
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:32:19 ]
             │
          32 │   is_green := c = GREEN;
-            │                   ──┬──  
+            │                   ──┬──
             │                     ╰──── no item 'GREEN' found in scope
         ────╯
-        compilation failed: 10 error(s) found, cannot compile.
-        
+        compilation failed: 7 error(s) found, cannot compile.
 ### conformance/data/enum_qualified.st
 0 pick=0 => ccode=3 lcode=2 is_green=FALSE
 1 pick=1 => ccode=2 lcode=1 is_green=TRUE
@@ -423,9 +368,9 @@ FAIL    conformance/ops/bcd_conversions.st
             ╭─[ src/main.st:17:13 ]
             │
          17 │   to_bcd := UINT_TO_BCD_WORD(n);
-            │             ────────┬───────  
+            │             ────────┬───────
             │                     ╰───────── no item 'UINT_TO_BCD_WORD' found in scope
-            │ 
+            │
             │ Note: an item with a similar name is available, but needs to be imported:
             │       - 'UINT_TO_BCD_WORD' via USING Std.Bytes
         ────╯
@@ -433,9 +378,9 @@ FAIL    conformance/ops/bcd_conversions.st
             ╭─[ src/main.st:18:15 ]
             │
          18 │   from_bcd := WORD_BCD_TO_UINT(w);
-            │               ────────┬───────  
+            │               ────────┬───────
             │                       ╰───────── no item 'WORD_BCD_TO_UINT' found in scope
-            │ 
+            │
             │ Note: an item with a similar name is available, but needs to be imported:
             │       - 'WORD_BCD_TO_UINT' via USING Std.Bytes
         ────╯
@@ -443,14 +388,13 @@ FAIL    conformance/ops/bcd_conversions.st
             ╭─[ src/main.st:19:17 ]
             │
          19 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
-            │                 ────────┬───────  
+            │                 ────────┬───────
             │                         ╰───────── no item 'WORD_BCD_TO_UINT' found in scope
-            │ 
+            │
             │ Note: an item with a similar name is available, but needs to be imported:
             │       - 'WORD_BCD_TO_UINT' via USING Std.Bytes
         ────╯
         compilation failed: 3 error(s) found, cannot compile.
-        
 ### conformance/ops/bit_expr_operands.st
 0 a=16#3C b=16#0F w=16#1234 n=0 => n_xor=16#CC n_and=16#FFCB s_or=16#3F r_xor=16#33 r_w=16#EDCB same=TRUE
 1 a=16#F0 b=16#F0 w=16#0000 n=4 => n_xor=16#FF n_and=16#FFFF s_or=16#00 r_xor=16#FF r_w=16#FFFF same=TRUE
@@ -477,188 +421,215 @@ FAIL    conformance/ops/compare_extensible.st
             ╭─[ src/main.st:26:9 ]
             │
          26 │   q1 := GT(a, b, c);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'GT' found in scope
+            │
+            │ Note: items with similar names are available, but need to be imported:
+            │       - 'GE' via USING Std.Comparison
+            │       - 'GT' via USING Std.Comparison
+            │       - 'LT' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:27:9 ]
             │
          27 │   q2 := GT(a, c, b);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'GT' found in scope
+            │
+            │ Note: items with similar names are available, but need to be imported:
+            │       - 'GE' via USING Std.Comparison
+            │       - 'GT' via USING Std.Comparison
+            │       - 'LT' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:28:9 ]
             │
          28 │   q3 := GE(a, a, c);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'GE' found in scope
-            │ 
-            │ Note: 'GE' has a item with a similar name:
-            │       - e
+            │
+            │ Note 1: 'GE' has a item with a similar name:
+            │         - e
+            │
+            │ Note 2: items with similar names are available, but need to be imported:
+            │         - 'GE' via USING Std.Comparison
+            │         - 'GT' via USING Std.Comparison
+            │         - 'LE' via USING Std.Comparison
+            │         - 'NE' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:29:9 ]
             │
          29 │   q4 := EQ(e, e, e);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'EQ' found in scope
-            │ 
-            │ Note: 'EQ' has a item with a similar name:
-            │       - e
+            │
+            │ Note 1: 'EQ' has a item with a similar name:
+            │         - e
+            │
+            │ Note 2: an item with a similar name is available, but needs to be imported:
+            │         - 'EQ' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:30:9 ]
             │
          30 │   q5 := EQ(e, e, f);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'EQ' found in scope
-            │ 
-            │ Note: 'EQ' has a item with a similar name:
-            │       - e
+            │
+            │ Note 1: 'EQ' has a item with a similar name:
+            │         - e
+            │
+            │ Note 2: an item with a similar name is available, but needs to be imported:
+            │         - 'EQ' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:31:9 ]
             │
          31 │   q6 := LT(c, b, a);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'LT' found in scope
-            │ 
-            │ Note: an item with a similar name is in scope:
-            │       - LN
+            │
+            │ Note 1: an item with a similar name is in scope:
+            │         - LN
+            │
+            │ Note 2: items with similar names are available, but need to be imported:
+            │         - 'GT' via USING Std.Comparison
+            │         - 'LE' via USING Std.Comparison
+            │         - 'LT' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:32:9 ]
             │
          32 │   q7 := LE(c, a, b);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'LE' found in scope
-            │ 
+            │
             │ Note 1: 'LE' has a item with a similar name:
             │         - e
-            │ 
+            │
             │ Note 2: items with similar names are in scope:
             │         - LEN
             │         - LN
+            │
+            │ Note 3: items with similar names are available, but need to be imported:
+            │         - 'GE' via USING Std.Comparison
+            │         - 'LE' via USING Std.Comparison
+            │         - 'LT' via USING Std.Comparison
+            │         - 'NE' via USING Std.Comparison
         ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:33:9 ]
             │
          33 │   q8 := GT(d, c, a);
-            │         ─┬  
+            │         ─┬
             │          ╰── no item 'GT' found in scope
+            │
+            │ Note: items with similar names are available, but need to be imported:
+            │       - 'GE' via USING Std.Comparison
+            │       - 'GT' via USING Std.Comparison
+            │       - 'LT' via USING Std.Comparison
         ────╯
         compilation failed: 8 error(s) found, cannot compile.
-        
 ### conformance/ops/conversions.st
-FAIL    conformance/ops/conversions.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:21:10 ]
-            │
-         21 │   i2d := INT_TO_DINT(i);
-            │          ─────┬─────  
-            │               ╰─────── no item 'INT_TO_DINT' found in scope
-            │ 
-            │ Note: items with similar names are in scope:
-            │       - BYTE_TO_DINT
-            │       - DATE_TO_DINT
-            │       - DINT_TO_INT
-            │       - DINT_TO_SINT
-            │       - DINT_TO_UDINT
-            │         ...
-        ────╯
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:26:10 ]
-            │
-         26 │   u2d := UINT_TO_DINT(ub);
-            │          ──────┬─────  
-            │                ╰─────── no item 'UINT_TO_DINT' found in scope
-        ────╯
-        compilation failed: 2 error(s) found, cannot compile.
-        
+0 i=100 ip=100 d=-1000 dp=1000 u=30000 ub=30000 => i2d=100 i2u=100 d2i=-1000 d2u=1000 u2i=30000 u2d=30000
+1 i=0 ip=0 d=0 dp=0 u=0 ub=0 => i2d=0 i2u=0 d2i=0 d2u=0 u2i=0 u2d=0
+2 i=-32768 ip=32767 d=32767 dp=65535 u=32767 ub=1 => i2d=-32768 i2u=32767 d2i=32767 d2u=65535 u2i=32767 u2d=1
+3 i=-1 ip=1 d=-32768 dp=0 u=0 ub=65535 => i2d=-1 i2u=1 d2i=-32768 d2u=0 u2i=0 u2d=65535
+PASS    conformance/ops/conversions.st
 ### conformance/ops/date_time.st
 FAIL    conformance/ops/date_time.st
         rk failed to compile the program:
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:27:14 ]
             │
+         20 │     d1  : DATE := D#2024-03-01;
+            │     ─┬
+            │      ╰── 'd1' is declared here
+            │
          27 │   d_sub   := d1 - d2;
-            │              ───┬───  
+            │              ───┬───
             │                 ╰───── operator '-' cannot be applied to type 'DATE'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:28:14 ]
             │
+         22 │     t1  : TOD  := TOD#12:30:00;
+            │     ─┬
+            │      ╰── 't1' is declared here
+            │
          28 │   tod_sub := t1 - t2;
-            │              ───┬───  
+            │              ───┬───
             │                 ╰───── operator '-' cannot be applied to type 'TOD'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:29:14 ]
             │
+         24 │     dt1 : DT   := DT#2024-03-01-12:30:00;
+            │     ─┬─
+            │      ╰─── 'dt1' is declared here
+            │
          29 │   dt_sub  := dt1 - dt2;
-            │              ────┬────  
+            │              ────┬────
             │                  ╰────── operator '-' cannot be applied to type 'DT'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:30:15 ]
             │
          30 │   tod_add := (TOD#12:00:00 + T#90m) - TOD#00:00:00;
-            │               ──────────┬─────────  
+            │               ──────────┬─────────
             │                         ╰─────────── operator '+' cannot be applied to type 'TOD'
         ────╯
         [E0303] Error: types not addable
             ╭─[ src/main.st:30:30 ]
             │
          30 │   tod_add := (TOD#12:00:00 + T#90m) - TOD#00:00:00;
-            │                              ──┬──  
+            │                              ──┬──
             │                                ╰──── cannot add 'TOD' with 'TIME'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:31:15 ]
             │
          31 │   tod_min := (TOD#01:00:00 - T#30m) - TOD#00:00:00;
-            │               ──────────┬─────────  
+            │               ──────────┬─────────
             │                         ╰─────────── operator '-' cannot be applied to type 'TOD'
         ────╯
         [E0303] Error: types not addable
             ╭─[ src/main.st:31:30 ]
             │
          31 │   tod_min := (TOD#01:00:00 - T#30m) - TOD#00:00:00;
-            │                              ──┬──  
+            │                              ──┬──
             │                                ╰──── cannot subtract 'TOD' with 'TIME'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:32:15 ]
             │
          32 │   dt_add  := (DT#2024-02-28-23:00:00 + T#2h) - DT#2024-02-28-00:00:00;
-            │               ──────────────┬──────────────  
+            │               ──────────────┬──────────────
             │                             ╰──────────────── operator '+' cannot be applied to type 'DT'
         ────╯
         [E0303] Error: types not addable
             ╭─[ src/main.st:32:40 ]
             │
          32 │   dt_add  := (DT#2024-02-28-23:00:00 + T#2h) - DT#2024-02-28-00:00:00;
-            │                                        ──┬─  
+            │                                        ──┬─
             │                                          ╰─── cannot add 'DT' with 'TIME'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:33:15 ]
             │
          33 │   dt_min  := (DT#2024-03-01-00:30:00 - T#1h) - DT#2024-02-29-00:00:00;
-            │               ──────────────┬──────────────  
+            │               ──────────────┬──────────────
             │                             ╰──────────────── operator '-' cannot be applied to type 'DT'
         ────╯
         [E0303] Error: types not addable
             ╭─[ src/main.st:33:40 ]
             │
          33 │   dt_min  := (DT#2024-03-01-00:30:00 - T#1h) - DT#2024-02-29-00:00:00;
-            │                                        ──┬─  
+            │                                        ──┬─
             │                                          ╰─── cannot subtract 'DT' with 'TIME'
         ────╯
         compilation failed: 11 error(s) found, cannot compile.
-        
 ### conformance/ops/div_call_divisor.st
 0 a=7 => q=3 m=1 calls=2
 1 a=-7 => q=-3 m=-1 calls=4
@@ -673,17 +644,9 @@ PASS    conformance/ops/div_call_divisor.st
 5 mn=-2 x=-9 mx=-5 => l=-5
 PASS    conformance/ops/limit_inverted.st
 ### conformance/ops/literals.st
-FAIL    conformance/ops/literals.st
-        rk failed to compile the program:
-        [E0001] Error: syntax error
-            ╭─[ src/main.st:19:15 ]
-            │
-         19 │   neg   := -16#10;
-            │               ─┬─  
-            │                ╰─── unexpected token(s): '# 1 0'
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 => hex=255 bin=170 oct=15 under=1000000 typed=-5 neg=-16 tu=65535 dh=2147483647
+1 => hex=255 bin=170 oct=15 under=1000000 typed=-5 neg=-16 tu=65535 dh=2147483647
+PASS    conformance/ops/literals.st
 ### conformance/ops/lreal_precision.st
 0 a=0.1 b=0.2 => sum=0.30000000000000004 quot=0.5 prod=0.020000000000000004 sq=0.31622776601683794 big=999999986991104.0
 1 a=1.0 b=3.0 => sum=4.0 quot=0.3333333333333333 prod=3.0 sq=1.0 big=999999986991104.0
@@ -695,274 +658,10 @@ FAIL    conformance/ops/lreal_precision.st
         cycle 2 (trace line 17): big expected 1000000000000001.0, got 999999986991104.0
         cycle 3 (trace line 18): big expected 1000000000000001.0, got 999999986991104.0
 ### conformance/ops/minmax_ext_expr.st
-FAIL    conformance/ops/minmax_ext_expr.st
-        rk failed to compile the program:
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:19:16 ]
-            │
-         19 │   max_first := MAX(a * 2, b, c);
-            │                ─┬─  
-            │                 ╰─── no overload of 'MAX' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:19:16 ]
-            │
-          9 │     max_first : INT;
-            │     ────┬────  
-            │         ╰────── 'max_first' is declared here
-            │ 
-         19 │   max_first := MAX(a * 2, b, c);
-            │                ────────┬───────  
-            │                        ╰───────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:19:20 ]
-             │
-          19 │   max_first := MAX(a * 2, b, c);
-             │                    ──┬──  
-             │                      ╰──── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:796:4 ]
-             │
-         796 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:19:27 ]
-             │
-          19 │   max_first := MAX(a * 2, b, c);
-             │                           ┬  
-             │                           ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:797:4 ]
-             │
-         797 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:20:17 ]
-            │
-         20 │   max_second := MAX(b, a * 2, c);
-            │                 ─┬─  
-            │                  ╰─── no overload of 'MAX' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:20:17 ]
-            │
-         10 │     max_second : INT;
-            │     ─────┬────  
-            │          ╰────── 'max_second' is declared here
-            │ 
-         20 │   max_second := MAX(b, a * 2, c);
-            │                 ────────┬───────  
-            │                         ╰───────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:20:21 ]
-             │
-          20 │   max_second := MAX(b, a * 2, c);
-             │                     ┬  
-             │                     ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:796:4 ]
-             │
-         796 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:20:24 ]
-             │
-          20 │   max_second := MAX(b, a * 2, c);
-             │                        ──┬──  
-             │                          ╰──── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:797:4 ]
-             │
-         797 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:21:15 ]
-            │
-         21 │   max_last := MAX(b, c, a * 2);
-            │               ─┬─  
-            │                ╰─── no overload of 'MAX' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:21:15 ]
-            │
-         11 │     max_last : INT;
-            │     ────┬───  
-            │         ╰───── 'max_last' is declared here
-            │ 
-         21 │   max_last := MAX(b, c, a * 2);
-            │               ────────┬───────  
-            │                       ╰───────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:21:19 ]
-             │
-          21 │   max_last := MAX(b, c, a * 2);
-             │                   ┬  
-             │                   ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:796:4 ]
-             │
-         796 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:21:22 ]
-             │
-          21 │   max_last := MAX(b, c, a * 2);
-             │                      ┬  
-             │                      ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:797:4 ]
-             │
-         797 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:22:16 ]
-            │
-         22 │   min_first := MIN(a - 10, a, c);
-            │                ─┬─  
-            │                 ╰─── no overload of 'MIN' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:22:16 ]
-            │
-         12 │     min_first : INT;
-            │     ────┬────  
-            │         ╰────── 'min_first' is declared here
-            │ 
-         22 │   min_first := MIN(a - 10, a, c);
-            │                ────────┬────────  
-            │                        ╰────────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:22:20 ]
-             │
-          22 │   min_first := MIN(a - 10, a, c);
-             │                    ───┬──  
-             │                       ╰──── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:629:4 ]
-             │
-         629 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:22:28 ]
-             │
-          22 │   min_first := MIN(a - 10, a, c);
-             │                            ┬  
-             │                            ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:630:4 ]
-             │
-         630 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:23:17 ]
-            │
-         23 │   min_second := MIN(a, a - 10, c);
-            │                 ─┬─  
-            │                  ╰─── no overload of 'MIN' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:23:17 ]
-            │
-         13 │     min_second : INT;
-            │     ─────┬────  
-            │          ╰────── 'min_second' is declared here
-            │ 
-         23 │   min_second := MIN(a, a - 10, c);
-            │                 ────────┬────────  
-            │                         ╰────────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:23:21 ]
-             │
-          23 │   min_second := MIN(a, a - 10, c);
-             │                     ┬  
-             │                     ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:629:4 ]
-             │
-         629 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:23:24 ]
-             │
-          23 │   min_second := MIN(a, a - 10, c);
-             │                        ───┬──  
-             │                           ╰──── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:630:4 ]
-             │
-         630 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:24:15 ]
-            │
-         24 │   min_last := MIN(a, c, a - 10);
-            │               ─┬─  
-            │                ╰─── no overload of 'MIN' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:24:15 ]
-            │
-         14 │     min_last : INT;
-            │     ────┬───  
-            │         ╰───── 'min_last' is declared here
-            │ 
-         24 │   min_last := MIN(a, c, a - 10);
-            │               ────────┬────────  
-            │                       ╰────────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:24:19 ]
-             │
-          24 │   min_last := MIN(a, c, a - 10);
-             │                   ┬  
-             │                   ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:629:4 ]
-             │
-         629 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:24:22 ]
-             │
-          24 │   min_last := MIN(a, c, a - 10);
-             │                      ┬  
-             │                      ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:630:4 ]
-             │
-         630 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        compilation failed: 24 error(s) found, cannot compile.
-        
+0 a=3 b=7 => max_first=7 max_second=7 max_last=7 min_first=-7 min_second=-7 min_last=-7
+1 a=-5 b=2 => max_first=2 max_second=2 max_last=2 min_first=-15 min_second=-15 min_last=-15
+2 a=8 b=-3 => max_first=16 max_second=16 max_last=16 min_first=-2 min_second=-2 min_last=-2
+PASS    conformance/ops/minmax_ext_expr.st
 ### conformance/ops/mod_negative.st
 0 a=7 b=2 ad=7 bd=2 => q=3 m=1 qd=3 md=1
 1 a=-7 b=2 ad=-7 bd=2 => q=-3 m=-1 qd=-3 md=-1
@@ -972,87 +671,9 @@ FAIL    conformance/ops/minmax_ext_expr.st
 5 a=-1 b=5 ad=-1 bd=5 => q=0 m=-1 qd=0 md=-1
 PASS    conformance/ops/mod_negative.st
 ### conformance/ops/move.st
-FAIL    conformance/ops/move.st
-        rk failed to compile the program:
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:27:9 ]
-            │
-         12 │     mi : INT;
-            │     ─┬  
-            │      ╰── 'mi' is declared here
-            │ 
-         27 │   mi := MOVE(i);
-            │         ───┬───  
-            │            ╰───── expected 'INT', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:28:9 ]
-            │
-         13 │     mr : REAL;
-            │     ─┬  
-            │      ╰── 'mr' is declared here
-            │ 
-         28 │   mr := MOVE(r * k);
-            │         ─────┬─────  
-            │              ╰─────── expected 'REAL', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:29:9 ]
-            │
-         14 │     mb : BOOL;
-            │     ─┬  
-            │      ╰── 'mb' is declared here
-            │ 
-         29 │   mb := MOVE(NOT b);
-            │         ─────┬─────  
-            │              ╰─────── expected 'BOOL', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:30:9 ]
-            │
-         15 │     mt : TIME;
-            │     ─┬  
-            │      ╰── 'mt' is declared here
-            │ 
-         30 │   mt := MOVE(t);
-            │         ───┬───  
-            │            ╰───── expected 'TIME', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:31:9 ]
-            │
-         16 │     mw : WORD;
-            │     ─┬  
-            │      ╰── 'mw' is declared here
-            │ 
-         31 │   mw := MOVE(w);
-            │         ───┬───  
-            │            ╰───── expected 'WORD', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:32:9 ]
-            │
-         17 │     ms : STRING;
-            │     ─┬  
-            │      ╰── 'ms' is declared here
-            │ 
-         32 │   ms := MOVE(s);
-            │         ───┬───  
-            │            ╰───── expected 'STRING', got 'void'
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:33:9 ]
-            │
-         18 │     mx : INT;
-            │     ─┬  
-            │      ╰── 'mx' is declared here
-            │ 
-         33 │   mx := MOVE(IN := arr[1]);
-            │         ─────────┬────────  
-            │                  ╰────────── expected 'INT', got 'void'
-        ────╯
-        compilation failed: 7 error(s) found, cannot compile.
-        
+0 i=4 b=FALSE k=4.0 => mi=4 mr=10.0 mb=TRUE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+1 i=-3 b=TRUE k=-3.0 => mi=-3 mr=-7.5 mb=FALSE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+PASS    conformance/ops/move.st
 ### conformance/ops/mux_nested_selector.st
 0 k=0 => r=20 u=30
 1 k=1 => r=30 u=20
@@ -1060,249 +681,11 @@ FAIL    conformance/ops/move.st
 3 k=0 => r=20 u=30
 PASS    conformance/ops/mux_nested_selector.st
 ### conformance/ops/mux_types.st
-FAIL    conformance/ops/mux_types.st
-        rk failed to compile the program:
-        [E0809] Error: ambiguous overloaded call
-              ╭─[ src/main.st:31:9 ]
-              │
-           31 │   mu := MUX(k, u0, u1, u2);
-              │         ─┬─  
-              │          ╰─── call to 'MUX' is ambiguous: 4 overloads accept these arguments
-              │
-              ├─[ <rk-stdlib>/Selection.st:936:11 ]
-              │
-          936 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── a candidate is declared here
-              │ 
-          987 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── a candidate is declared here
-              │ 
-         1038 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── a candidate is declared here
-              │ 
-         1089 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── a candidate is declared here
-              │ 
-              │ Help: pick one with a typed literal or a conversion, such as `DINT#5` or `INT_TO_DINT(x)`
-              │ 
-              │ Note: an argument widens to each overload
-        ──────╯
-        [E0810] Error: no matching overload
-              ╭─[ src/main.st:32:9 ]
-              │
-           32 │   mb := MUX(k, b0, b1, b2);
-              │         ─┬─  
-              │          ╰─── no overload of 'MUX' accepts (INT, BYTE, BYTE, BYTE)
-              │
-              ├─[ <rk-stdlib>/Selection.st:820:11 ]
-              │
-          820 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL)
-              │ 
-          834 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL, BOOL)
-              │ 
-          851 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL, BOOL, BOOL)
-              │ 
-          871 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT)
-              │ 
-          885 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT, INT)
-              │ 
-          902 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT, INT, INT)
-              │ 
-          922 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT)
-              │ 
-          936 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT, DINT)
-              │ 
-          953 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT, DINT, DINT)
-              │ 
-          973 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT)
-              │ 
-          987 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT, LINT)
-              │ 
-         1004 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT, LINT, LINT)
-              │ 
-         1024 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL)
-              │ 
-         1038 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL, REAL)
-              │ 
-         1055 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL, REAL, REAL)
-              │ 
-         1075 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL)
-              │ 
-         1089 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL, LREAL)
-              │ 
-         1106 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL, LREAL, LREAL)
-              │ 
-         1126 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME)
-              │ 
-         1140 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME, TIME)
-              │ 
-         1157 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME, TIME, TIME)
-              │ 
-         1177 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING)
-              │ 
-         1191 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING, STRING)
-              │ 
-         1208 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING, STRING, STRING)
-        ──────╯
-        [E0810] Error: no matching overload
-              ╭─[ src/main.st:33:9 ]
-              │
-           33 │   mw := MUX(k, w0, w1, w2);
-              │         ─┬─  
-              │          ╰─── no overload of 'MUX' accepts (INT, WORD, WORD, WORD)
-              │
-              ├─[ <rk-stdlib>/Selection.st:820:11 ]
-              │
-          820 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL)
-              │ 
-          834 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL, BOOL)
-              │ 
-          851 │   FUNCTION MUX: BOOL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, BOOL, BOOL, BOOL, BOOL)
-              │ 
-          871 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT)
-              │ 
-          885 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT, INT)
-              │ 
-          902 │   FUNCTION MUX: INT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, INT, INT, INT, INT)
-              │ 
-          922 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT)
-              │ 
-          936 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT, DINT)
-              │ 
-          953 │   FUNCTION MUX: DINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, DINT, DINT, DINT, DINT)
-              │ 
-          973 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT)
-              │ 
-          987 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT, LINT)
-              │ 
-         1004 │   FUNCTION MUX: LINT
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LINT, LINT, LINT, LINT)
-              │ 
-         1024 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL)
-              │ 
-         1038 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL, REAL)
-              │ 
-         1055 │   FUNCTION MUX: REAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, REAL, REAL, REAL, REAL)
-              │ 
-         1075 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL)
-              │ 
-         1089 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL, LREAL)
-              │ 
-         1106 │   FUNCTION MUX: LREAL
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, LREAL, LREAL, LREAL, LREAL)
-              │ 
-         1126 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME)
-              │ 
-         1140 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME, TIME)
-              │ 
-         1157 │   FUNCTION MUX: TIME
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, TIME, TIME, TIME, TIME)
-              │ 
-         1177 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING)
-              │ 
-         1191 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING, STRING)
-              │ 
-         1208 │   FUNCTION MUX: STRING[255]
-              │            ─┬─  
-              │             ╰─── overload accepting (INT, STRING, STRING, STRING, STRING)
-        ──────╯
-        compilation failed: 3 error(s) found, cannot compile.
-        
+0 k=0 => mu=10 mb=16#0F mw=16#1234 mx=TRUE mt=T#1000ms
+1 k=1 => mu=65535 mb=16#F0 mw=16#FFFF mx=FALSE mt=T#250ms
+2 k=2 => mu=7 mb=16#AA mw=16#0000 mx=TRUE mt=T#0ms
+3 k=0 => mu=10 mb=16#0F mw=16#1234 mx=TRUE mt=T#1000ms
+PASS    conformance/ops/mux_types.st
 ### conformance/ops/not_compare.st
 0 => q1=TRUE q2=FALSE q3=TRUE q4=FALSE
 1 => q1=TRUE q2=FALSE q3=TRUE q4=FALSE
@@ -1327,46 +710,12 @@ PASS    conformance/ops/real_arith.st
 3 x=3.0 y=-3.0 a=1.0 b=1.0000000001 => r_lt=FALSE r_eq=FALSE r_ge=TRUE l_lt=TRUE l_eq=FALSE l_ne=TRUE
 PASS    conformance/ops/real_compare.st
 ### conformance/ops/real_conversions.st
-FAIL    conformance/ops/real_conversions.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:21:10 ]
-            │
-         21 │   i2r := INT_TO_REAL(i);
-            │          ─────┬─────  
-            │               ╰─────── no item 'INT_TO_REAL' found in scope
-            │ 
-            │ Note: items with similar names are in scope:
-            │       - DINT_TO_REAL
-            │       - LINT_TO_LREAL
-            │       - LINT_TO_REAL
-            │       - UDINT_TO_REAL
-            │       - ULINT_TO_LREAL
-            │         ...
-        ────╯
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:22:10 ]
-            │
-         22 │   d2l := DINT_TO_LREAL(d);
-            │          ──────┬──────  
-            │                ╰──────── no item 'DINT_TO_LREAL' found in scope
-        ────╯
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:23:10 ]
-            │
-         23 │   u2r := UINT_TO_REAL(u);
-            │          ──────┬─────  
-            │                ╰─────── no item 'UINT_TO_REAL' found in scope
-        ────╯
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:25:10 ]
-            │
-         25 │   r2l := REAL_TO_LREAL(x);
-            │          ──────┬──────  
-            │                ╰──────── no item 'REAL_TO_LREAL' found in scope
-        ────╯
-        compilation failed: 4 error(s) found, cannot compile.
-        
+0 i=7 d=-100000 u=65535 x=2.25 l=123456.75 => i2r=7.0 d2l=-100000.0 u2r=65535.0 r2i=2 r2l=2.25 l2r=123456.75 l2d=123457
+1 i=-32768 d=2147483647 u=0 x=-2.75 l=-1.25 => i2r=-32768.0 d2l=2147483647.0 u2r=0.0 r2i=-3 r2l=-2.75 l2r=-1.25 l2d=-1
+2 i=0 d=0 u=1 x=0.125 l=1.0E6 => i2r=0.0 d2l=0.0 u2r=1.0 r2i=0 r2l=0.125 l2r=1000000.0 l2d=1000000
+3 i=100 d=-1 u=40000 x=2.75 l=2.75 => i2r=100.0 d2l=-1.0 u2r=40000.0 r2i=3 r2l=2.75 l2r=2.75 l2d=3
+4 i=1 d=1 u=2 x=-0.75 l=-123456.125 => i2r=1.0 d2l=1.0 u2r=2.0 r2i=-1 r2l=-0.75 l2r=-123456.125 l2d=-123456
+PASS    conformance/ops/real_conversions.st
 ### conformance/ops/real_functions.st
 0 x=4.0 => o_sqrt=2.0 o_abs=4.0 o_exp=54.598152 o_ln=1.3862944 o_sin=-0.7568025 o_cos=-0.6536436
 1 x=1.0 => o_sqrt=1.0 o_abs=1.0 o_exp=2.7182817 o_ln=0.0 o_sin=0.84147096 o_cos=0.5403023
@@ -1389,10 +738,95 @@ PASS    conformance/ops/real_power.st
 4 b=16#00 w=16#0010 => b_back=16#00 b_rol=16#00 w_back=16#0000 w_ror=16#0010 b_or=16#44
 PASS    conformance/ops/shl_width.st
 ### conformance/ops/std_formal_order.st
-0 i0=5 g=TRUE => l1=5 l2=5 s1=20 m1=200 x1=3
-1 i0=-4 g=FALSE => l1=0 l2=0 s1=10 m1=200 x1=3
-2 i0=42 g=TRUE => l1=10 l2=10 s1=20 m1=200 x1=3
-PASS    conformance/ops/std_formal_order.st
+FAIL    conformance/ops/std_formal_order.st
+        rk failed to compile the program:
+        [E0810] Error: no matching overload
+              ╭─[ src/main.st:19:9 ]
+              │
+           19 │   m1 := MUX(IN1 := 200, IN0 := 100, K := 1, IN2 := 300);
+              │         ─┬─
+              │          ╰─── no overload of 'MUX' accepts (INT, INT, INT, INT)
+              │
+              ├─[ <rk-stdlib>/Selection.st:1325:11 ]
+              │
+         1325 │   FUNCTION MUX: BOOL
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, BOOL)
+              │
+         1334 │   FUNCTION MUX: SINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, SINT)
+              │
+         1343 │   FUNCTION MUX: INT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, INT)
+              │
+         1352 │   FUNCTION MUX: DINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, DINT)
+              │
+         1361 │   FUNCTION MUX: LINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, LINT)
+              │
+         1370 │   FUNCTION MUX: USINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, USINT)
+              │
+         1379 │   FUNCTION MUX: UINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, UINT)
+              │
+         1388 │   FUNCTION MUX: UDINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, UDINT)
+              │
+              │ Note: 8 of its 27 overloads are listed
+        ──────╯
+        [E0810] Error: no matching overload
+              ╭─[ src/main.st:20:9 ]
+              │
+           20 │   x1 := MUX(IN2 := 3, K := 2, IN0 := 1, IN1 := 2);
+              │         ─┬─
+              │          ╰─── no overload of 'MUX' accepts (INT, INT, INT, INT)
+              │
+              ├─[ <rk-stdlib>/Selection.st:1325:11 ]
+              │
+         1325 │   FUNCTION MUX: BOOL
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, BOOL)
+              │
+         1334 │   FUNCTION MUX: SINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, SINT)
+              │
+         1343 │   FUNCTION MUX: INT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, INT)
+              │
+         1352 │   FUNCTION MUX: DINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, DINT)
+              │
+         1361 │   FUNCTION MUX: LINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, LINT)
+              │
+         1370 │   FUNCTION MUX: USINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, USINT)
+              │
+         1379 │   FUNCTION MUX: UINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, UINT)
+              │
+         1388 │   FUNCTION MUX: UDINT
+              │            ─┬─
+              │             ╰─── overload accepting (LINT, UDINT)
+              │
+              │ Note: 8 of its 27 overloads are listed
+        ──────╯
+        compilation failed: 2 error(s) found, cannot compile.
 ### conformance/ops/std_functions.st
 0 a=-5 b=3 c=9 k=0 g=FALSE da=-100000 db=7 => o_abs=5 o_min=-5 o_max=3 o_limit=3 o_sel=-5 o_mux=-5 d_abs=100000 d_min=-100000
 1 a=12 b=-4 c=20 k=1 g=TRUE da=2147483647 db=-2147483648 => o_abs=12 o_min=-4 o_max=12 o_limit=12 o_sel=-4 o_mux=-4 d_abs=2147483647 d_min=-2147483648
@@ -1409,101 +843,13 @@ PASS    conformance/ops/std_functions_expr.st
 ### conformance/ops/std_functions_ext.st
 FAIL    conformance/ops/std_functions_ext.st
         rk failed to compile the program:
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:19:11 ]
-            │
-         19 │   max3 := MAX(a, b, c);
-            │           ─┬─  
-            │            ╰─── no overload of 'MAX' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:19:11 ]
-            │
-         12 │     max3 : INT;
-            │     ──┬─  
-            │       ╰─── 'max3' is declared here
-            │ 
-         19 │   max3 := MAX(a, b, c);
-            │           ──────┬─────  
-            │                 ╰─────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:19:15 ]
-             │
-          19 │   max3 := MAX(a, b, c);
-             │               ┬  
-             │               ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:796:4 ]
-             │
-         796 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:19:18 ]
-             │
-          19 │   max3 := MAX(a, b, c);
-             │                  ┬  
-             │                  ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:797:4 ]
-             │
-         797 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:20:11 ]
-            │
-         20 │   min3 := MIN(a, b, c);
-            │           ─┬─  
-            │            ╰─── no overload of 'MIN' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:20:11 ]
-            │
-         13 │     min3 : INT;
-            │     ──┬─  
-            │       ╰─── 'min3' is declared here
-            │ 
-         20 │   min3 := MIN(a, b, c);
-            │           ──────┬─────  
-            │                 ╰─────── expected 'INT', got 'LTIME'
-        ────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:20:15 ]
-             │
-          20 │   min3 := MIN(a, b, c);
-             │               ┬  
-             │               ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:629:4 ]
-             │
-         629 │      IN1: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN1' is declared here
-        ─────╯
-        [E0301] Error: type mismatch
-             ╭─[ src/main.st:20:18 ]
-             │
-          20 │   min3 := MIN(a, b, c);
-             │                  ┬  
-             │                  ╰── expected 'LTIME', got 'INT'
-             │
-             ├─[ <rk-stdlib>/Selection.st:630:4 ]
-             │
-         630 │      IN2: LTIME;
-             │      ─┬─  
-             │       ╰─── 'IN2' is declared here
-        ─────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:21:11 ]
             │
          21 │   add3 := ADD(a, b, c);
-            │           ─┬─  
+            │           ─┬─
             │            ╰─── no item 'ADD' found in scope
-            │ 
+            │
             │ Note: 'ADD' has a item with a similar name:
             │       - add3
         ────╯
@@ -1511,17 +857,16 @@ FAIL    conformance/ops/std_functions_ext.st
             ╭─[ src/main.st:22:11 ]
             │
          22 │   mul3 := MUL(a, b, c);
-            │           ─┬─  
+            │           ─┬─
             │            ╰─── no item 'MUL' found in scope
-            │ 
+            │
             │ Note 1: 'MUL' has a item with a similar name:
             │         - mul3
-            │ 
+            │
             │ Note 2: an item with a similar name is in scope:
             │         - MUX
         ────╯
-        compilation failed: 10 error(s) found, cannot compile.
-        
+        compilation failed: 2 error(s) found, cannot compile.
 ### conformance/ops/time_arith.st
 0 t1=T#1500ms t2=T#500ms => sum=T#2000ms diff=T#1000ms is_lt=FALSE is_gt=TRUE is_le=FALSE is_eq=FALSE lit1=T#90000ms lit2=T#3723004ms lit3=T#1500ms lit4=T#500ms lit5=T#172800000ms
 1 t1=T#0ms t2=T#0ms => sum=T#0ms diff=T#0ms is_lt=FALSE is_gt=FALSE is_le=TRUE is_eq=TRUE lit1=T#90000ms lit2=T#3723004ms lit3=T#1500ms lit4=T#500ms lit5=T#172800000ms
@@ -1531,41 +876,25 @@ PASS    conformance/ops/time_arith.st
 ### conformance/ops/time_functions.st
 FAIL    conformance/ops/time_functions.st
         rk failed to compile the program:
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:22:10 ]
-            │
-         22 │   hi  := MAX(a, b, T#1s);
-            │          ─┬─  
-            │           ╰─── no overload of 'MAX' takes 3 parameters
-        ────╯
-        [E0301] Error: type mismatch
-            ╭─[ src/main.st:22:10 ]
-            │
-         15 │     hi  : TIME;   (* MAX(a, b, T#1s) *)
-            │     ─┬  
-            │      ╰── 'hi' is declared here
-            │ 
-         22 │   hi  := MAX(a, b, T#1s);
-            │          ───────┬───────  
-            │                 ╰───────── expected 'TIME', got 'LTIME'
-            │ 
-            │ Help: insert explicit cast 'LTIME_TO_TIME(MAX(a, b, T#1s))'
-        ────╯
         [E0201] Error: unknown name
             ╭─[ src/main.st:26:12 ]
             │
          26 │   less  := LT(a, b);
-            │            ─┬  
+            │            ─┬
             │             ╰── no item 'LT' found in scope
-            │ 
+            │
             │ Note 1: 'LT' has a item with a similar name:
             │         - lo
-            │ 
+            │
             │ Note 2: an item with a similar name is in scope:
             │         - LN
+            │
+            │ Note 3: items with similar names are available, but need to be imported:
+            │         - 'GT' via USING Std.Comparison
+            │         - 'LE' via USING Std.Comparison
+            │         - 'LT' via USING Std.Comparison
         ────╯
-        compilation failed: 3 error(s) found, cannot compile.
-        
+        compilation failed: 1 error(s) found, cannot compile.
 ### conformance/ops/time_literal_ms.st
 0 => t1=T#4748ms t2=T#3496ms t3=T#4ms t4=T#4219ms t5=T#1263ms
 1 => t1=T#4748ms t2=T#3496ms t3=T#4ms t4=T#4219ms t5=T#1263ms
@@ -1577,98 +906,97 @@ FAIL    conformance/ops/time_mul.st
             ╭─[ src/main.st:18:11 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          18 │   p    := t * n;
-            │           ──┬──  
+            │           ──┬──
             │             ╰──── operator '*' cannot be applied to type 'TIME'
         ────╯
         [E0304] Error: types not multiplicable
             ╭─[ src/main.st:18:15 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          18 │   p    := t * n;
-            │               ┬  
+            │               ┬
             │               ╰── cannot multiply 'TIME' with 'INT'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:19:11 ]
             │
          19 │   p4   := T#700ms * 4;
-            │           ─────┬─────  
+            │           ─────┬─────
             │                ╰─────── operator '*' cannot be applied to type 'TIME'
         ────╯
         [E0304] Error: types not multiplicable
             ╭─[ src/main.st:19:21 ]
             │
          19 │   p4   := T#700ms * 4;
-            │                     ┬  
+            │                     ┬
             │                     ╰── cannot multiply 'TIME' with 'INT'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:20:11 ]
             │
          20 │   p44  := T#71s487ms * 44;
-            │           ───────┬───────  
+            │           ───────┬───────
             │                  ╰───────── operator '*' cannot be applied to type 'TIME'
         ────╯
         [E0304] Error: types not multiplicable
             ╭─[ src/main.st:20:24 ]
             │
          20 │   p44  := T#71s487ms * 44;
-            │                        ─┬  
+            │                        ─┬
             │                         ╰── cannot multiply 'TIME' with 'INT'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:21:12 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          21 │   back := (t * n) - t = t * (n - 1);
-            │            ──┬──  
+            │            ──┬──
             │              ╰──── operator '*' cannot be applied to type 'TIME'
         ────╯
         [E0304] Error: types not multiplicable
             ╭─[ src/main.st:21:16 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          21 │   back := (t * n) - t = t * (n - 1);
-            │                ┬  
+            │                ┬
             │                ╰── cannot multiply 'TIME' with 'INT'
         ────╯
         [E0305] Error: operator not supported by the type
             ╭─[ src/main.st:21:25 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          21 │   back := (t * n) - t = t * (n - 1);
-            │                         ─────┬─────  
+            │                         ─────┬─────
             │                              ╰─────── operator '*' cannot be applied to type 'TIME'
         ────╯
         [E0304] Error: types not multiplicable
             ╭─[ src/main.st:21:29 ]
             │
           9 │     t : TIME;
-            │     ┬  
+            │     ┬
             │     ╰── 't' is declared here
-            │ 
+            │
          21 │   back := (t * n) - t = t * (n - 1);
-            │                             ───┬───  
+            │                             ───┬───
             │                                ╰───── cannot multiply 'TIME' with 'INT'
         ────╯
         compilation failed: 10 error(s) found, cannot compile.
-        
 ### conformance/ops/trunc.st
 0 r=3.7 => t=3
 1 r=-3.7 => t=-3
@@ -1750,25 +1078,13 @@ PASS    conformance/pou/fb_two_instances.st
 3 x=-5 => y=-5
 PASS    conformance/pou/fb_var_temp.st
 ### conformance/pou/function_call.st
-FAIL    conformance/pou/function_call.st
-        rk failed to compile the program:
-        [E0201] Error: unknown name
-            ╭─[ src/main.st:42:20 ]
-            │
-         42 │   e := DOUBLE_PLUS(INT_TO_DINT(CLAMP(x, 0, 100)), d);
-            │                    ─────┬─────  
-            │                         ╰─────── no item 'INT_TO_DINT' found in scope
-            │ 
-            │ Note: items with similar names are in scope:
-            │       - BYTE_TO_DINT
-            │       - DATE_TO_DINT
-            │       - DINT_TO_INT
-            │       - DINT_TO_SINT
-            │       - DINT_TO_UDINT
-            │         ...
-        ────╯
-        compilation failed: 1 error(s) found, cannot compile.
-        
+0 x=5 d=1 => y=5 e=11
+1 x=50 d=-4 => y=10 e=96
+2 x=-50 d=0 => y=-10 e=0
+3 x=-10 d=1000000 => y=-10 e=1000000
+4 x=200 d=-200 => y=10 e=0
+5 x=0 d=2147483647 => y=0 e=2147483647
+PASS    conformance/pou/function_call.st
 ### conformance/pou/function_input_default.st
 0 x=4 => dflt=11 with_k=39 all=13
 1 x=0 => dflt=-1 with_k=-1 all=5
@@ -1829,36 +1145,20 @@ FAIL    conformance/strings/concat_assign.st
             ╭─[ src/main.st:19:8 ]
             │
          10 │     n    : INT;
-            │     ┬  
+            │     ┬
             │     ╰── 'n' is declared here
-            │ 
+            │
          19 │   n := LEN(acc);
-            │        ────┬───  
+            │        ────┬───
             │            ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(acc))'
         ────╯
         compilation failed: 1 error(s) found, cannot compile.
-        
 ### conformance/strings/concat_ext.st
-FAIL    conformance/strings/concat_ext.st
-        rk failed to compile the program:
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:15:14 ]
-            │
-         15 │   joined3 := CONCAT(a, b, c);
-            │              ───┬──  
-            │                 ╰──── 'CONCAT' expects 2 parameters, but got 3
-        ────╯
-        [E0801] Error: wrong number of arguments
-            ╭─[ src/main.st:16:14 ]
-            │
-         16 │   joined4 := CONCAT(a, b, c, d);
-            │              ───┬──  
-            │                 ╰──── 'CONCAT' expects 2 parameters, but got 4
-        ────╯
-        compilation failed: 2 error(s) found, cannot compile.
-        
+0 => joined3='abCDef' joined4='abCDefGH' nested='abCDef'
+1 => joined3='abCDef' joined4='abCDefGH' nested='abCDef'
+PASS    conformance/strings/concat_ext.st
 ### conformance/strings/declared_length.st
 FAIL    conformance/strings/declared_length.st
         rk failed to compile the program:
@@ -1866,125 +1166,123 @@ FAIL    conformance/strings/declared_length.st
             ╭─[ src/main.st:20:10 ]
             │
          13 │     n3  : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n3' is declared here
-            │ 
+            │
          20 │   n3  := LEN(s3);
-            │          ───┬───  
+            │          ───┬───
             │             ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s3))'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:21:10 ]
             │
          14 │     n4  : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n4' is declared here
-            │ 
+            │
          21 │   n4  := LEN(s4);
-            │          ───┬───  
+            │          ───┬───
             │             ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s4))'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:22:10 ]
             │
          15 │     n5  : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n5' is declared here
-            │ 
+            │
          22 │   n5  := LEN(s5);
-            │          ───┬───  
+            │          ───┬───
             │             ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s5))'
         ────╯
         compilation failed: 3 error(s) found, cannot compile.
-        
 ### conformance/strings/find_int.st
 FAIL    conformance/strings/find_int.st
         rk failed to compile the program:
         [E0809] Error: ambiguous overloaded call
-             ╭─[ src/main.st:19:8 ]
-             │
-          19 │   m := MAX(FIND(src, part), i0);
-             │        ─┬─  
-             │         ╰─── call to 'MAX' is ambiguous: 2 overloads accept these arguments
-             │
-             ├─[ <rk-stdlib>/Selection.st:690:11 ]
-             │
-         690 │   FUNCTION MAX: LINT
-             │            ─┬─  
-             │             ╰─── a candidate is declared here
-             │ 
-         768 │   FUNCTION MAX: LREAL
-             │            ─┬─  
-             │             ╰─── a candidate is declared here
-             │ 
-             │ Help: pick one with a typed literal or a conversion, such as `DINT#5` or `INT_TO_DINT(x)`
-             │ 
-             │ Note: an argument widens to each overload
-        ─────╯
+              ╭─[ src/main.st:19:8 ]
+              │
+           19 │   m := MAX(FIND(src, part), i0);
+              │        ─┬─
+              │         ╰─── call to 'MAX' is ambiguous: 2 overloads accept these arguments
+              │
+              ├─[ <rk-stdlib>/Selection.st:1100:11 ]
+              │
+         1100 │   FUNCTION MAX: LINT
+              │            ─┬─
+              │             ╰─── a candidate is declared here
+              │
+         1180 │   FUNCTION MAX: LREAL
+              │            ─┬─
+              │             ╰─── a candidate is declared here
+              │
+              │ Help: pick one with a typed literal, such as `DINT#5`, or a variable of that type
+              │
+              │ Note: an argument widens to each overload
+        ──────╯
         [E0809] Error: ambiguous overloaded call
              ╭─[ src/main.st:20:8 ]
              │
           20 │   n := MIN(FIND(src, part), i0);
-             │        ─┬─  
+             │        ─┬─
              │         ╰─── call to 'MIN' is ambiguous: 2 overloads accept these arguments
              │
-             ├─[ <rk-stdlib>/Selection.st:523:11 ]
+             ├─[ <rk-stdlib>/Selection.st:849:11 ]
              │
-         523 │   FUNCTION MIN: LINT
-             │            ─┬─  
+         849 │   FUNCTION MIN: LINT
+             │            ─┬─
              │             ╰─── a candidate is declared here
-             │ 
-         601 │   FUNCTION MIN: LREAL
-             │            ─┬─  
+             │
+         929 │   FUNCTION MIN: LREAL
+             │            ─┬─
              │             ╰─── a candidate is declared here
-             │ 
-             │ Help: pick one with a typed literal or a conversion, such as `DINT#5` or `INT_TO_DINT(x)`
-             │ 
+             │
+             │ Help: pick one with a typed literal, such as `DINT#5`, or a variable of that type
+             │
              │ Note: an argument widens to each overload
         ─────╯
         [E0302] Error: types not comparable
             ╭─[ src/main.st:21:26 ]
             │
          21 │   c := FIND(src, part) > i0;
-            │                          ─┬  
+            │                          ─┬
             │                           ╰── cannot compare 'UDINT' with 'INT'
-            │ 
+            │
             │ Help: insert explicit cast 'INT_TO_UDINT(i0)'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:22:8 ]
             │
          11 │     d : INT;
-            │     ┬  
+            │     ┬
             │     ╰── 'd' is declared here
-            │ 
+            │
          22 │   d := FIND(src, part) - 5;
-            │        ─────────┬─────────  
+            │        ─────────┬─────────
             │                 ╰─────────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(FIND(src, part) - 5)'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:23:13 ]
             │
          12 │     absent : INT;
-            │     ───┬──  
+            │     ───┬──
             │        ╰──── 'absent' is declared here
-            │ 
+            │
          23 │   absent := FIND(src, missing);
-            │             ─────────┬────────  
+            │             ─────────┬────────
             │                      ╰────────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(FIND(src, missing))'
         ────╯
         compilation failed: 5 error(s) found, cannot compile.
-        
 ### conformance/strings/functions.st
 FAIL    conformance/strings/functions.st
         rk failed to compile the program:
@@ -1992,133 +1290,132 @@ FAIL    conformance/strings/functions.st
             ╭─[ src/main.st:19:16 ]
             │
           8 │     o_len     : INT;
-            │     ──┬──  
+            │     ──┬──
             │       ╰──── 'o_len' is declared here
-            │ 
+            │
          19 │   o_len     := LEN('hello');
-            │                ──────┬─────  
+            │                ──────┬─────
             │                      ╰─────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN('hello'))'
         ────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:21:30 ]
              │
           21 │   o_left    := LEFT('hello', n);              (* L := n *)
-             │                              ┬  
+             │                              ┬
              │                              ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:117:4 ]
+             ├─[ <rk-stdlib>/Strings.st:213:4 ]
              │
-         117 │      N: UDINT;
-             │      ┬  
-             │      ╰── 'N' is declared here
-             │ 
+         213 │      L: UDINT;
+             │      ┬
+             │      ╰── 'L' is declared here
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:22:31 ]
              │
           22 │   o_right   := RIGHT('hello', n);             (* L := n *)
-             │                               ┬  
+             │                               ┬
              │                               ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:136:4 ]
+             ├─[ <rk-stdlib>/Strings.st:232:4 ]
              │
-         136 │      N: UDINT;
-             │      ┬  
-             │      ╰── 'N' is declared here
-             │ 
+         232 │      L: UDINT;
+             │      ┬
+             │      ╰── 'L' is declared here
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:23:29 ]
              │
           23 │   o_mid     := MID('hello', n, 2);            (* L := n, P := 2 *)
-             │                             ┬  
+             │                             ┬
              │                             ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:157:4 ]
+             ├─[ <rk-stdlib>/Strings.st:253:4 ]
              │
-         157 │      N: UDINT;
-             │      ┬  
-             │      ╰── 'N' is declared here
-             │ 
+         253 │      L: UDINT;
+             │      ┬
+             │      ╰── 'L' is declared here
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:24:38 ]
              │
           24 │   o_insert  := INSERT('hello', 'XX', n);      (* after character P := n *)
-             │                                      ┬  
+             │                                      ┬
              │                                      ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:180:4 ]
+             ├─[ <rk-stdlib>/Strings.st:276:4 ]
              │
-         180 │      P: UDINT;
-             │      ┬  
+         276 │      P: UDINT;
+             │      ┬
              │      ╰── 'P' is declared here
-             │ 
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:25:32 ]
              │
           25 │   o_delete  := DELETE('hello', n, 2);         (* L := n from P := 2 *)
-             │                                ┬  
+             │                                ┬
              │                                ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:200:4 ]
+             ├─[ <rk-stdlib>/Strings.st:296:4 ]
              │
-         200 │      N: UDINT;
-             │      ┬  
-             │      ╰── 'N' is declared here
-             │ 
+         296 │      L: UDINT;
+             │      ┬
+             │      ╰── 'L' is declared here
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
              ╭─[ src/main.st:26:39 ]
              │
           26 │   o_replace := REPLACE('hello', 'YY', n, 2);  (* L := n at P := 2 *)
-             │                                       ┬  
+             │                                       ┬
              │                                       ╰── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:224:4 ]
+             ├─[ <rk-stdlib>/Strings.st:320:4 ]
              │
-         224 │      N: UDINT;
-             │      ┬  
-             │      ╰── 'N' is declared here
-             │ 
+         320 │      L: UDINT;
+             │      ┬
+             │      ╰── 'L' is declared here
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(n)'
         ─────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:27:16 ]
             │
          16 │     o_find    : INT;
-            │     ───┬──  
+            │     ───┬──
             │        ╰──── 'o_find' is declared here
-            │ 
+            │
          27 │   o_find    := FIND('hello', 'll');
-            │                ─────────┬─────────  
+            │                ─────────┬─────────
             │                         ╰─────────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(FIND('hello', 'll'))'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:28:16 ]
             │
          17 │     o_find0   : INT;
-            │     ───┬───  
+            │     ───┬───
             │        ╰───── 'o_find0' is declared here
-            │ 
+            │
          28 │   o_find0   := FIND('hello', 'zz');
-            │                ─────────┬─────────  
+            │                ─────────┬─────────
             │                         ╰─────────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(FIND('hello', 'zz'))'
         ────╯
         compilation failed: 9 error(s) found, cannot compile.
-        
 ### conformance/strings/insert_positions.st
 FAIL    conformance/strings/insert_positions.st
         rk failed to compile the program:
@@ -2126,88 +1423,86 @@ FAIL    conformance/strings/insert_positions.st
              ╭─[ src/main.st:15:33 ]
              │
           15 │   inserted := INSERT(src, part, pos);
-             │                                 ─┬─  
+             │                                 ─┬─
              │                                  ╰─── expected 'UDINT', got 'INT'
              │
-             ├─[ <rk-stdlib>/Strings.st:180:4 ]
+             ├─[ <rk-stdlib>/Strings.st:276:4 ]
              │
-         180 │      P: UDINT;
-             │      ┬  
+         276 │      P: UDINT;
+             │      ┬
              │      ╰── 'P' is declared here
-             │ 
+             │
              │ Help: insert explicit cast 'INT_TO_UDINT(pos)'
         ─────╯
         compilation failed: 1 error(s) found, cannot compile.
-        
 ### conformance/strings/len_int.st
 FAIL    conformance/strings/len_int.st
         rk failed to compile the program:
         [E0809] Error: ambiguous overloaded call
-             ╭─[ src/main.st:17:8 ]
-             │
-          17 │   m := MAX(LEN(s), i0);
-             │        ─┬─  
-             │         ╰─── call to 'MAX' is ambiguous: 2 overloads accept these arguments
-             │
-             ├─[ <rk-stdlib>/Selection.st:690:11 ]
-             │
-         690 │   FUNCTION MAX: LINT
-             │            ─┬─  
-             │             ╰─── a candidate is declared here
-             │ 
-         768 │   FUNCTION MAX: LREAL
-             │            ─┬─  
-             │             ╰─── a candidate is declared here
-             │ 
-             │ Help: pick one with a typed literal or a conversion, such as `DINT#5` or `INT_TO_DINT(x)`
-             │ 
-             │ Note: an argument widens to each overload
-        ─────╯
+              ╭─[ src/main.st:17:8 ]
+              │
+           17 │   m := MAX(LEN(s), i0);
+              │        ─┬─
+              │         ╰─── call to 'MAX' is ambiguous: 2 overloads accept these arguments
+              │
+              ├─[ <rk-stdlib>/Selection.st:1100:11 ]
+              │
+         1100 │   FUNCTION MAX: LINT
+              │            ─┬─
+              │             ╰─── a candidate is declared here
+              │
+         1180 │   FUNCTION MAX: LREAL
+              │            ─┬─
+              │             ╰─── a candidate is declared here
+              │
+              │ Help: pick one with a typed literal, such as `DINT#5`, or a variable of that type
+              │
+              │ Note: an argument widens to each overload
+        ──────╯
         [E0809] Error: ambiguous overloaded call
              ╭─[ src/main.st:18:8 ]
              │
           18 │   n := MIN(LEN(abc), i0);
-             │        ─┬─  
+             │        ─┬─
              │         ╰─── call to 'MIN' is ambiguous: 2 overloads accept these arguments
              │
-             ├─[ <rk-stdlib>/Selection.st:523:11 ]
+             ├─[ <rk-stdlib>/Selection.st:849:11 ]
              │
-         523 │   FUNCTION MIN: LINT
-             │            ─┬─  
+         849 │   FUNCTION MIN: LINT
+             │            ─┬─
              │             ╰─── a candidate is declared here
-             │ 
-         601 │   FUNCTION MIN: LREAL
-             │            ─┬─  
+             │
+         929 │   FUNCTION MIN: LREAL
+             │            ─┬─
              │             ╰─── a candidate is declared here
-             │ 
-             │ Help: pick one with a typed literal or a conversion, such as `DINT#5` or `INT_TO_DINT(x)`
-             │ 
+             │
+             │ Help: pick one with a typed literal, such as `DINT#5`, or a variable of that type
+             │
              │ Note: an argument widens to each overload
         ─────╯
         [E0302] Error: types not comparable
             ╭─[ src/main.st:19:17 ]
             │
          19 │   c := LEN(s) > i0;
-            │                 ─┬  
+            │                 ─┬
             │                  ╰── cannot compare 'UDINT' with 'INT'
-            │ 
+            │
             │ Help: insert explicit cast 'INT_TO_UDINT(i0)'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:20:8 ]
             │
          11 │     d : INT;
-            │     ┬  
+            │     ┬
             │     ╰── 'd' is declared here
-            │ 
+            │
          20 │   d := LEN(abc) - 5;
-            │        ──────┬─────  
+            │        ──────┬─────
             │              ╰─────── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(abc) - 5)'
         ────╯
         compilation failed: 4 error(s) found, cannot compile.
-        
 ### conformance/strings/literals_escapes.st
 FAIL    conformance/strings/literals_escapes.st
         rk failed to compile the program:
@@ -2215,307 +1510,20 @@ FAIL    conformance/strings/literals_escapes.st
             ╭─[ src/main.st:23:9 ]
             │
          13 │     n1 : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n1' is declared here
-            │ 
+            │
          23 │   n1 := LEN(s1);
-            │         ───┬───  
+            │         ───┬───
             │            ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s1))'
         ────╯
         compilation failed: 1 error(s) found, cannot compile.
-        
 ### conformance/strings/min_max_limit.st
-FAIL    conformance/strings/min_max_limit.st
-        rk failed to compile the program:
-        [E0810] Error: no matching overload
-             ╭─[ src/main.st:16:9 ]
-             │
-          16 │   lo := MIN(a, b);
-             │         ─┬─  
-             │          ╰─── no overload of 'MIN' accepts (STRING, STRING)
-             │
-             ├─[ <rk-stdlib>/Selection.st:484:11 ]
-             │
-         484 │   FUNCTION MIN: SINT
-             │            ─┬─  
-             │             ╰─── overload accepting (SINT, SINT)
-             │ 
-         497 │   FUNCTION MIN: INT
-             │            ─┬─  
-             │             ╰─── overload accepting (INT, INT)
-             │ 
-         510 │   FUNCTION MIN: DINT
-             │            ─┬─  
-             │             ╰─── overload accepting (DINT, DINT)
-             │ 
-         523 │   FUNCTION MIN: LINT
-             │            ─┬─  
-             │             ╰─── overload accepting (LINT, LINT)
-             │ 
-         536 │   FUNCTION MIN: USINT
-             │            ─┬─  
-             │             ╰─── overload accepting (USINT, USINT)
-             │ 
-         549 │   FUNCTION MIN: UINT
-             │            ─┬─  
-             │             ╰─── overload accepting (UINT, UINT)
-             │ 
-         562 │   FUNCTION MIN: UDINT
-             │            ─┬─  
-             │             ╰─── overload accepting (UDINT, UDINT)
-             │ 
-         575 │   FUNCTION MIN: ULINT
-             │            ─┬─  
-             │             ╰─── overload accepting (ULINT, ULINT)
-             │ 
-         588 │   FUNCTION MIN: REAL
-             │            ─┬─  
-             │             ╰─── overload accepting (REAL, REAL)
-             │ 
-         601 │   FUNCTION MIN: LREAL
-             │            ─┬─  
-             │             ╰─── overload accepting (LREAL, LREAL)
-             │ 
-         614 │   FUNCTION MIN: TIME
-             │            ─┬─  
-             │             ╰─── overload accepting (TIME, TIME)
-             │ 
-         627 │   FUNCTION MIN: LTIME
-             │            ─┬─  
-             │             ╰─── overload accepting (LTIME, LTIME)
-        ─────╯
-        [E0810] Error: no matching overload
-             ╭─[ src/main.st:17:9 ]
-             │
-          17 │   hi := MAX(a, b);
-             │         ─┬─  
-             │          ╰─── no overload of 'MAX' accepts (STRING, STRING)
-             │
-             ├─[ <rk-stdlib>/Selection.st:651:11 ]
-             │
-         651 │   FUNCTION MAX: SINT
-             │            ─┬─  
-             │             ╰─── overload accepting (SINT, SINT)
-             │ 
-         664 │   FUNCTION MAX: INT
-             │            ─┬─  
-             │             ╰─── overload accepting (INT, INT)
-             │ 
-         677 │   FUNCTION MAX: DINT
-             │            ─┬─  
-             │             ╰─── overload accepting (DINT, DINT)
-             │ 
-         690 │   FUNCTION MAX: LINT
-             │            ─┬─  
-             │             ╰─── overload accepting (LINT, LINT)
-             │ 
-         703 │   FUNCTION MAX: USINT
-             │            ─┬─  
-             │             ╰─── overload accepting (USINT, USINT)
-             │ 
-         716 │   FUNCTION MAX: UINT
-             │            ─┬─  
-             │             ╰─── overload accepting (UINT, UINT)
-             │ 
-         729 │   FUNCTION MAX: UDINT
-             │            ─┬─  
-             │             ╰─── overload accepting (UDINT, UDINT)
-             │ 
-         742 │   FUNCTION MAX: ULINT
-             │            ─┬─  
-             │             ╰─── overload accepting (ULINT, ULINT)
-             │ 
-         755 │   FUNCTION MAX: REAL
-             │            ─┬─  
-             │             ╰─── overload accepting (REAL, REAL)
-             │ 
-         768 │   FUNCTION MAX: LREAL
-             │            ─┬─  
-             │             ╰─── overload accepting (LREAL, LREAL)
-             │ 
-         781 │   FUNCTION MAX: TIME
-             │            ─┬─  
-             │             ╰─── overload accepting (TIME, TIME)
-             │ 
-         794 │   FUNCTION MAX: LTIME
-             │            ─┬─  
-             │             ╰─── overload accepting (LTIME, LTIME)
-        ─────╯
-        [E0810] Error: no matching overload
-             ╭─[ src/main.st:18:13 ]
-             │
-          18 │   at_low := LIMIT(b, a, c);
-             │             ──┬──  
-             │               ╰──── no overload of 'LIMIT' accepts (STRING, STRING, STRING)
-             │
-             ├─[ <rk-stdlib>/Selection.st:268:11 ]
-             │
-         268 │   FUNCTION LIMIT: SINT
-             │            ──┬──  
-             │              ╰──── overload accepting (SINT, SINT, SINT)
-             │ 
-         285 │   FUNCTION LIMIT: INT
-             │            ──┬──  
-             │              ╰──── overload accepting (INT, INT, INT)
-             │ 
-         302 │   FUNCTION LIMIT: DINT
-             │            ──┬──  
-             │              ╰──── overload accepting (DINT, DINT, DINT)
-             │ 
-         319 │   FUNCTION LIMIT: LINT
-             │            ──┬──  
-             │              ╰──── overload accepting (LINT, LINT, LINT)
-             │ 
-         336 │   FUNCTION LIMIT: USINT
-             │            ──┬──  
-             │              ╰──── overload accepting (USINT, USINT, USINT)
-             │ 
-         353 │   FUNCTION LIMIT: UINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UINT, UINT, UINT)
-             │ 
-         370 │   FUNCTION LIMIT: UDINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UDINT, UDINT, UDINT)
-             │ 
-         387 │   FUNCTION LIMIT: ULINT
-             │            ──┬──  
-             │              ╰──── overload accepting (ULINT, ULINT, ULINT)
-             │ 
-         404 │   FUNCTION LIMIT: REAL
-             │            ──┬──  
-             │              ╰──── overload accepting (REAL, REAL, REAL)
-             │ 
-         421 │   FUNCTION LIMIT: LREAL
-             │            ──┬──  
-             │              ╰──── overload accepting (LREAL, LREAL, LREAL)
-             │ 
-         438 │   FUNCTION LIMIT: TIME
-             │            ──┬──  
-             │              ╰──── overload accepting (TIME, TIME, TIME)
-             │ 
-         455 │   FUNCTION LIMIT: LTIME
-             │            ──┬──  
-             │              ╰──── overload accepting (LTIME, LTIME, LTIME)
-        ─────╯
-        [E0810] Error: no matching overload
-             ╭─[ src/main.st:19:13 ]
-             │
-          19 │   within := LIMIT(a, b, c);
-             │             ──┬──  
-             │               ╰──── no overload of 'LIMIT' accepts (STRING, STRING, STRING)
-             │
-             ├─[ <rk-stdlib>/Selection.st:268:11 ]
-             │
-         268 │   FUNCTION LIMIT: SINT
-             │            ──┬──  
-             │              ╰──── overload accepting (SINT, SINT, SINT)
-             │ 
-         285 │   FUNCTION LIMIT: INT
-             │            ──┬──  
-             │              ╰──── overload accepting (INT, INT, INT)
-             │ 
-         302 │   FUNCTION LIMIT: DINT
-             │            ──┬──  
-             │              ╰──── overload accepting (DINT, DINT, DINT)
-             │ 
-         319 │   FUNCTION LIMIT: LINT
-             │            ──┬──  
-             │              ╰──── overload accepting (LINT, LINT, LINT)
-             │ 
-         336 │   FUNCTION LIMIT: USINT
-             │            ──┬──  
-             │              ╰──── overload accepting (USINT, USINT, USINT)
-             │ 
-         353 │   FUNCTION LIMIT: UINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UINT, UINT, UINT)
-             │ 
-         370 │   FUNCTION LIMIT: UDINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UDINT, UDINT, UDINT)
-             │ 
-         387 │   FUNCTION LIMIT: ULINT
-             │            ──┬──  
-             │              ╰──── overload accepting (ULINT, ULINT, ULINT)
-             │ 
-         404 │   FUNCTION LIMIT: REAL
-             │            ──┬──  
-             │              ╰──── overload accepting (REAL, REAL, REAL)
-             │ 
-         421 │   FUNCTION LIMIT: LREAL
-             │            ──┬──  
-             │              ╰──── overload accepting (LREAL, LREAL, LREAL)
-             │ 
-         438 │   FUNCTION LIMIT: TIME
-             │            ──┬──  
-             │              ╰──── overload accepting (TIME, TIME, TIME)
-             │ 
-         455 │   FUNCTION LIMIT: LTIME
-             │            ──┬──  
-             │              ╰──── overload accepting (LTIME, LTIME, LTIME)
-        ─────╯
-        [E0810] Error: no matching overload
-             ╭─[ src/main.st:20:14 ]
-             │
-          20 │   at_high := LIMIT(a, c, b);
-             │              ──┬──  
-             │                ╰──── no overload of 'LIMIT' accepts (STRING, STRING, STRING)
-             │
-             ├─[ <rk-stdlib>/Selection.st:268:11 ]
-             │
-         268 │   FUNCTION LIMIT: SINT
-             │            ──┬──  
-             │              ╰──── overload accepting (SINT, SINT, SINT)
-             │ 
-         285 │   FUNCTION LIMIT: INT
-             │            ──┬──  
-             │              ╰──── overload accepting (INT, INT, INT)
-             │ 
-         302 │   FUNCTION LIMIT: DINT
-             │            ──┬──  
-             │              ╰──── overload accepting (DINT, DINT, DINT)
-             │ 
-         319 │   FUNCTION LIMIT: LINT
-             │            ──┬──  
-             │              ╰──── overload accepting (LINT, LINT, LINT)
-             │ 
-         336 │   FUNCTION LIMIT: USINT
-             │            ──┬──  
-             │              ╰──── overload accepting (USINT, USINT, USINT)
-             │ 
-         353 │   FUNCTION LIMIT: UINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UINT, UINT, UINT)
-             │ 
-         370 │   FUNCTION LIMIT: UDINT
-             │            ──┬──  
-             │              ╰──── overload accepting (UDINT, UDINT, UDINT)
-             │ 
-         387 │   FUNCTION LIMIT: ULINT
-             │            ──┬──  
-             │              ╰──── overload accepting (ULINT, ULINT, ULINT)
-             │ 
-         404 │   FUNCTION LIMIT: REAL
-             │            ──┬──  
-             │              ╰──── overload accepting (REAL, REAL, REAL)
-             │ 
-         421 │   FUNCTION LIMIT: LREAL
-             │            ──┬──  
-             │              ╰──── overload accepting (LREAL, LREAL, LREAL)
-             │ 
-         438 │   FUNCTION LIMIT: TIME
-             │            ──┬──  
-             │              ╰──── overload accepting (TIME, TIME, TIME)
-             │ 
-         455 │   FUNCTION LIMIT: LTIME
-             │            ──┬──  
-             │              ╰──── overload accepting (LTIME, LTIME, LTIME)
-        ─────╯
-        compilation failed: 5 error(s) found, cannot compile.
-        
+0 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+1 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+PASS    conformance/strings/min_max_limit.st
 ### conformance/timers/tof.st
 0 in=FALSE => q=FALSE et=T#0ms
 1 in=TRUE => q=TRUE et=T#0ms
@@ -2576,15 +1584,12 @@ SAME    conformance/undefined/abs_int_min.st (implementation-defined)
 SAME    conformance/undefined/array_out_of_bounds.st (implementation-defined)
 ### conformance/undefined/ctu_pv_zero.st
 0 cu=FALSE r=FALSE => q=TRUE cv=0
-1 cu=TRUE => q=TRUE cv=0
-2 cu=FALSE => q=TRUE cv=0
-3 cu=TRUE => q=TRUE cv=0
+1 cu=TRUE => q=TRUE cv=1
+2 cu=FALSE => q=TRUE cv=1
+3 cu=TRUE => q=TRUE cv=2
 4 r=TRUE => q=TRUE cv=0
 5 r=FALSE cu=FALSE => q=TRUE cv=0
-DIFFERS conformance/undefined/ctu_pv_zero.st (implementation-defined)
-        cycle 1 (trace line 22): cv expected 1, got 0
-        cycle 2 (trace line 23): cv expected 1, got 0
-        cycle 3 (trace line 24): cv expected 2, got 0
+SAME    conformance/undefined/ctu_pv_zero.st (implementation-defined)
 ### conformance/undefined/dint_to_int_overflow.st
 0 d=100 i=100 u=100 => d2i=100 d2u=100 i2u=100 u2i=100
 1 d=40000 i=-1 u=65535 => d2i=-25536 d2u=40000 i2u=65535 u2i=-1
@@ -2595,7 +1600,7 @@ SAME    conformance/undefined/dint_to_int_overflow.st (implementation-defined)
 ### conformance/undefined/div_zero.st
 0 a=7 b=2 => q=3 m=1
 1 a=-7 b=2 => q=-3 m=-1
-2 a=7 b=0 => trap   # integer divide by zero
+2 a=7 b=0 => trap   # thrown Wasm exception
 SAME    conformance/undefined/div_zero.st (implementation-defined)
 ### conformance/undefined/eval_order.st
 0 reset=TRUE => y=-19 c=2
@@ -2655,11 +1660,10 @@ DIFFERS conformance/undefined/string_conversions.st (implementation-defined)
             ╭─[ src/main.st:13:11 ]
             │
          13 │   back := STRING_TO_INT('42');
-            │           ──────┬──────  
+            │           ──────┬──────
             │                 ╰──────── no item 'STRING_TO_INT' found in scope
         ────╯
         compilation failed: 1 error(s) found, cannot compile.
-        
 ### conformance/undefined/string_truncate.st
 DIFFERS conformance/undefined/string_truncate.st (implementation-defined)
         rk failed to compile the program:
@@ -2667,39 +1671,38 @@ DIFFERS conformance/undefined/string_truncate.st (implementation-defined)
             ╭─[ src/main.st:10:9 ]
             │
          10 │   s3 := 'abcdef';
-            │         ────┬───  
+            │         ────┬───
             │             ╰───── the literal is 6 bytes, over the capacity of 3
-            │ 
+            │
             │ Help: declare it STRING[6], or shorten the literal
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:11:9 ]
             │
           6 │     n3 : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n3' is declared here
-            │ 
+            │
          11 │   n3 := LEN(s3);
-            │         ───┬───  
+            │         ───┬───
             │            ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(s3))'
         ────╯
         [E0301] Error: type mismatch
             ╭─[ src/main.st:13:9 ]
             │
           8 │     n2 : INT;
-            │     ─┬  
+            │     ─┬
             │      ╰── 'n2' is declared here
-            │ 
+            │
          13 │   n2 := LEN(c2);
-            │         ───┬───  
+            │         ───┬───
             │            ╰───── expected 'INT', got 'UDINT'
-            │ 
+            │
             │ Help: insert explicit cast 'UDINT_TO_INT(LEN(c2))'
         ────╯
         compilation failed: 3 error(s) found, cannot compile.
-        
 ### conformance/undefined/subrange_out_of_range.st
 0 v=7 => s=7
 1 v=20 => trap   # thrown Wasm exception
@@ -2742,5 +1745,5 @@ DIFFERS conformance/undefined/ton_pt_change.st (implementation-defined)
         cycle 7 (trace line 33): et expected T#600ms, got T#800ms
         cycle 8 (trace line 34): et expected T#700ms, got T#800ms
 
-117 tests: 69 pass, 30 fail, 10 same, 8 differs, 0 error
+117 tests: 81 pass, 18 fail, 11 same, 7 differs, 0 error
 exit 1
