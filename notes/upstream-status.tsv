@@ -18,7 +18,7 @@ PLC-lang/rusty	2036	issue	open	2026-11-01				rusty-5	EN := and .ENO are not avai
 PLC-lang/rusty	2037	issue	open	2026-11-01				rusty-6	Untyped real literals assigned to an LREAL are evaluated in REAL: 1.0E15 + 1.0 gives 999999986991104
 PLC-lang/rusty	2039	issue	open	2026-11-01				rusty-7	A subrange variable without an initial value starts at 0 instead of its lower limit
 PLC-lang/rusty	2040	issue	open	2026-11-01				rusty-8	LIMIT with MN > MX returns MN instead of MIN(MAX(IN, MN), MX)
-adclz/rk	114	issue	closed	2026-11-02	2026-11-04			rk-8	MUX has no overload for unsigned integers, SINT, bit strings or dates (SEL has them)
+adclz/rk	114	issue	closed	2026-11-02	2026-11-04			rk-9	MUX has no overload for unsigned integers, SINT, bit strings or dates (SEL has them)
 adclz/rk	115	issue	closed	2026-11-02	2026-11-02			rk-8	-16#10 is a syntax error (unary minus before a based literal)
 adclz/rk	116	issue	closed	2026-11-02	2026-11-03			rk-5	MIN/MAX are not extensible, and the comparison functions GT/GE/EQ/LE/LT/NE are missing
 adclz/rk	117	issue	closed	2026-11-02	2026-11-02			ironplc-6 rk-10 rk-11	CTU/CTD/CTUD and F_TRIG follow the 2001 FDIS bodies, not ed.3
@@ -44,25 +44,26 @@ eclipse-4diac/4diac-ide	3130	issue	open	2026-11-01				4diac-4	an input omitted f
 eclipse-4diac/4diac-ide	3131	issue	open	2026-11-01				4diac-6 4diac-7	ST lexer: T#1.5s is not accepted, and an identifier named t is taken for a T# literal prefix
 eclipse-4diac/4diac-ide	3132	issue	open	2026-11-01				4diac-5 4diac-8 4diac-9	ST standard functions: LIMIT/SEL formal parameter names, TRUNC, *_TO_STRING
 ironplc/ironplc	1163	issue	open	2026-07-12				ironplc-19	MCP run: implement stimuli (time-ordered input drives)
-ironplc/ironplc	1471	issue	open	2026-08-29				ironplc-13 ironplc-30	Whole-element assignment of an array-of-struct element is not implemented
+ironplc/ironplc	1471	issue	closed	2026-08-29	2026-11-30			ironplc-13 ironplc-30	Whole-element assignment of an array-of-struct element is not implemented
 ironplc/ironplc	1613	issue	open	2026-09-03				ironplc-18	Support more than one PROGRAM in a compiled container
 ironplc/ironplc	1618	issue	closed	2026-09-03	2026-09-05			ironplc-11	Extensible standard functions (ADD, MUL, AND, OR, XOR) accept only two inputs
 ironplc/ironplc	1813	issue	open	2026-09-26				ironplc-16	REAL_TO_INT truncates instead of rounding
+ironplc/ironplc	1898	pr	merged	2026-09-29	2026-09-30	2026-09-30	ironplc/ironplc#1819	ironplc-20	Support the CONTINUE statement (IEC 61131-3 Edition 3)
 ironplc/ironplc	1969	issue	closed	2026-10-01	2026-11-16			ironplc-10	A VAR_TEMP variable of a function block passes check but fails to compile
 ironplc/ironplc	2332	issue	closed	2026-10-16	2026-10-17			ironplc-9	CTU, CTD and CTUD of INT count past the range of INT, so CV wraps when stored in an INT
-ironplc/ironplc	2545	issue	open	2026-11-01				ironplc-1	TOF starts an off-delay at power-up although IN was never TRUE
-ironplc/ironplc	2546	issue	open	2026-11-01				ironplc-2 ironplc-3	TP retriggers while IN stays TRUE, and holds ET = PT after the pulse with IN FALSE
+ironplc/ironplc	2545	issue	closed	2026-11-01	2026-12-05			ironplc-1	TOF starts an off-delay at power-up although IN was never TRUE
+ironplc/ironplc	2546	issue	closed	2026-11-01	2026-12-07			ironplc-2 ironplc-3	TP retriggers while IN stays TRUE, and holds ET = PT after the pulse with IN FALSE
 ironplc/ironplc	2547	issue	open	2026-11-01				ironplc-19	Proposal: an open, runtime-agnostic IEC 61131-3 conformance trace suite (67 tests, CC0)
 ironplc/ironplc	2548	issue	closed	2026-11-01	2026-11-01			ironplc-11	MAX and MIN accept only two inputs although they are extensible (table 31); ADD and MUL accept three
 ironplc/ironplc	2549	issue	open	2026-11-01				ironplc-14	EN := in a function block invocation is a syntax error (P0002), so EN/ENO cannot be used on function blocks
-ironplc/ironplc	2550	issue	open	2026-11-01				ironplc-13	Assigning a structure to a structure-typed field (r.tl := q) is P9999 not implemented, while q := p compiles
+ironplc/ironplc	2550	issue	closed	2026-11-01	2026-11-30			ironplc-13	Assigning a structure to a structure-typed field (r.tl := q) is P9999 not implemented, while q := p compiles
 ironplc/ironplc	2551	pr	merged	2026-11-01	2026-11-01	2026-11-01	ironplc/ironplc#2548	ironplc-11	Make MIN and MAX extensible, folding three or more inputs from the left
-ironplc/ironplc	2552	issue	open	2026-11-01				ironplc-23	an input omitted from a formal function call is rejected (P4018) instead of taking its initial value
-ironplc/ironplc	2553	issue	open	2026-11-01				ironplc-25	SHL on BYTE/WORD keeps the bits shifted beyond the width (SHR/OR of a SHL result sees them)
-ironplc/ironplc	2554	issue	open	2026-11-01				ironplc-26	An untyped based literal (16#A5) is ANY_INT and cannot be assigned to or combined with a BYTE/WORD
+ironplc/ironplc	2552	issue	closed	2026-11-01	2026-11-28			ironplc-23	an input omitted from a formal function call is rejected (P4018) instead of taking its initial value
+ironplc/ironplc	2553	issue	closed	2026-11-01	2026-12-03			ironplc-25	SHL on BYTE/WORD keeps the bits shifted beyond the width (SHR/OR of a SHL result sees them)
+ironplc/ironplc	2554	issue	closed	2026-11-01	2026-12-03			ironplc-26	An untyped based literal (16#A5) is ANY_INT and cannot be assigned to or combined with a BYTE/WORD
 ironplc/ironplc	2555	issue	closed	2026-11-01	2026-11-17			ironplc-27	MIN, MAX and LIMIT reject TIME operands (expected=ANY_NUM) although they are declared on ANY_ELEMENTARY
-ironplc/ironplc	2565	issue	open	2026-11-06				ironplc-6	F_TRIG reports no edge on its first execution with CLK FALSE (ed.3 table 45 gives Q = TRUE)
+ironplc/ironplc	2565	issue	closed	2026-11-06	2026-12-05			ironplc-6	F_TRIG reports no edge on its first execution with CLK FALSE (ed.3 table 45 gives Q = TRUE)
 ironplc/ironplc	2615	issue	open	2026-11-15				ironplc-29	An array element as the VAR_IN_OUT argument of a function is P9999 (only a named variable is passed by reference)
-ironplc/ironplc	2624	issue	open	2026-11-17				ironplc-28	CONCAT accepts only two inputs (P4018), although it is extensible like MIN and MAX
+ironplc/ironplc	2624	issue	closed	2026-11-17	2026-11-28			ironplc-28	CONCAT accepts only two inputs (P4018), although it is extensible like MIN and MAX
 johannesPettersson80/trust-platform	629	pr	merged	2026-11-19	2026-11-19	2026-11-19			Take an untyped based literal as a bit string where one goes (G224)
 johannesPettersson80/trust-platform	640	pr	merged	2026-11-20	2026-11-20	2026-11-20			A periodic task runs at its start, then every interval (G223)
