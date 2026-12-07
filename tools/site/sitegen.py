@@ -9,6 +9,9 @@ pages are derived from conformance/, notes/, the evidence files and the CI
 pins on every build, so they cannot drift from them. See tools/site/build.sh.
 """
 import argparse
+import csv
+import io
+import json
 import pathlib
 import posixpath
 import re
@@ -537,8 +540,9 @@ Plain `.st` programs paired with plain-text expected input/output traces, one re
 
 {{{{< stats >}}}}{{{{< stat value="{t['tests']}" label="tests" href="/tests" >}}}}{{{{< stat value="{t['conformant']}" label="with a conformant trace" href="/results" >}}}}{{{{< stat value="{len(RUNTIMES)}" label="runtimes pinned in CI" href="/runtimes" >}}}}{{{{< stat value="{len(self.refs)}" label="upstream issues cited" href="/upstream" >}}}}{{{{< /stats >}}}}
 
-[Browse the results →]({{{{< relref "/results" >}}}}) · [Findings →]({{{{< relref "/findings" >}}}}) · [Read a test →]({{{{< relref "/tests" >}}}}) · [Methodology →]({{{{< relref "/methodology" >}}}}) · [Statuses →]({{{{< relref "/statuses" >}}}})
+[Browse the results →]({{{{< relref "/results" >}}}}) · [Runtimes →]({{{{< relref "/runtimes" >}}}}) · [Findings →]({{{{< relref "/findings" >}}}}) · [Read a test →]({{{{< relref "/tests" >}}}}) · [Methodology →]({{{{< relref "/methodology" >}}}}) · [Statuses →]({{{{< relref "/statuses" >}}}})
 
+{self.ci_status()}
 ## Conformant tests passed
 
 Counts are recomputed from `notes/comparison.md` on every build. They are not a ranking: the runtimes target different editions and scopes, and some failures are missing features rather than wrong answers.
@@ -564,10 +568,44 @@ The newest issues and pull requests the notes cite, with their state in the snap
 {cite_md}
 """
 
+    def history_rows(self):
+        if not hasattr(self, "_history_rows"):
+            self._history_rows = history(self.root)
+        return self._history_rows
+
+    def exported_results(self):
+        """One observation per test and runtime, with its trace status and full pin."""
+        rows = []
+        try:
+            suite_revision = git(self.root, "rev-parse", "HEAD").strip()
+            recorded_at = {rt: git(self.root, "log", "-1", "--format=%cI", "--", f"notes/evidence/{rt}-run.txt").strip() for rt in RUNTIMES}
+        except (OSError, subprocess.CalledProcessError):
+            suite_revision, recorded_at = "", {}
+        for path in self.tests:
+            trace = self.read(path[:-3] + ".trace")
+            match = re.search(r"(?m)^status:\s*(\S+)", trace)
+            status = match.group(1) if match else "unknown"
+            for rt, (name, pin_key, _) in RUNTIMES.items():
+                evidence = self.evidence[rt].get(path)
+                rows.append({"test": path[12:-3], "category": path.split("/")[1],
+                             "trace_status": status, "runtime_id": rt, "runtime": name,
+                             "runtime_revision": self.pins.get(pin_key, ""),
+                             "suite_revision": suite_revision, "evidence_last_committed_at": recorded_at.get(rt, ""),
+                             "verdict": evidence["verdict"] if evidence else ""})
+        return rows
+
     def results(self):
         table = results_rows(between_markers(self.comparison))
-        return (front("Results", 1) + self.stamp + "Every test on every runtime, from `notes/comparison.md` (regenerated from the evidence files by `harness/summarize.py`; the note column is written by hand). Type in the field to filter the rows, click a heading to sort.\n\n"
-                + filterable(rewrite_links(table.strip(), "notes/comparison.md")))
+        return (front("Results", 1) + self.stamp + "Every test on every runtime, from `notes/comparison.md` (regenerated from the evidence files by `harness/summarize.py`; the note column is written by hand). Use the global and column filters together, click a heading to sort, and export all matching rows as CSV.\n\n"
+                + '[Browse by runtime]({{< relref "/runtimes" >}}) · [History]({{< relref "/history" >}}) · [All results CSV](../exports/results.csv) · [All results JSON](../exports/results.json)\n\n'
+                + self.ci_status() + filterable(rewrite_links(table.strip(), "notes/comparison.md")))
+
+    def ci_status(self, runtime=""):
+        return ("## Latest CI run on main\n\n"
+                "This live GitHub Actions status is separate from the recorded results shown on this site; "
+                "a run does not update the pinned evidence. Some jobs, including RuSTy, do not run on every push.\n\n"
+                f'<div data-ci-status="{runtime}">Live status requires JavaScript; see the GitHub Actions link below.</div>\n\n'
+                f'[Open CI runs on GitHub]({REPO}/actions/workflows/ci.yml)\n\n')
 
     def test_page(self, path):
         st = self.read(path)
@@ -638,11 +676,12 @@ The newest issues and pull requests the notes cite, with their state in the snap
         out = [front("Tests", 9) + self.stamp, f"{len(self.tests)} tests in {len({p.split('/')[1] for p in self.tests})} directories. Each page shows the program, its expected trace and what every pinned runtime produced.\n"]
         short = {rt: RUNTIMES[rt][0] for rt in RUNTIMES}
         for cat in sorted({p.split("/")[1] for p in self.tests}):
-            out.append(f"\n## {cat}\n\n| Test | " + " | ".join(short.values()) + " |\n|---|" + "---|" * len(short))
-            for p in (p for p in self.tests if p.split("/")[1] == cat):
-                stem = pathlib.Path(p).stem
-                cells = " | ".join(badge(self.evidence[rt].get(p, {}).get("verdict", "ERROR")) for rt in RUNTIMES)
-                out.append(f"| [{stem}]({{{{< relref \"/tests/{cat}/{stem}\" >}}}}) | {cells} |")
+            lines = ["| Test | " + " | ".join(short.values()) + " |", "|---|" + "---|" * len(short)]
+            for path in (path for path in self.tests if path.split("/")[1] == cat):
+                stem = pathlib.Path(path).stem
+                cells = " | ".join(badge(self.evidence[rt].get(path, {}).get("verdict", "ERROR")) for rt in RUNTIMES)
+                lines.append(f'| [{stem}]({{{{< relref "/tests/{cat}/{stem}" >}}}}) | {cells} |')
+            out.append(f"\n## {cat}\n\n" + filterable("\n".join(lines)))
         return "\n".join(out) + "\n"
 
     def runtime_page(self, rt, weight):
@@ -653,12 +692,32 @@ The newest issues and pull requests the notes cite, with their state in the snap
             heading, body = section(self.comparison, src)
         ev = self.read(f"notes/evidence/{rt}-run.txt")
         summary = re.search(r"(?m)^\d+ tests: .*$", ev)
-        return (front(name, weight) + f"Pinned: `{self.pins.get(RUNTIMES[rt][1], '?')}` · conformant tests passed: {self.passed(rt)} / {self.totals['conformant']} · "
+        labels = {"openplc": "OpenPLC matiec fork", "4diac": "4diac"}
+        rows = []
+        for path in self.tests:
+            item = self.evidence[rt].get(path)
+            verdict = badge(item["verdict"]) if item else "Not recorded"
+            name_path = path[12:-3]
+            rows.append(f'| [{name_path}]({{{{< relref "/tests/{name_path}" >}}}}) | {path.split("/")[1]} | {verdict} |')
+        result_table = "| Test | Category | Result |\n|---|---|---|\n" + "\n".join(rows)
+        history_rows = self.history_rows()
+        points = [(i, round(100 * r["passed"][name] / r["conformant"])) for i, r in enumerate(history_rows)
+                  if name in r["passed"] and r["conformant"]]
+        chart = (line_svg(history_rows, [(name, "--viz-1", points)], ymax=100, unit="%",
+                          title=f"{name}: conformant tests passed", direct_labels=False) if points else "")
+        timeline = ("\n## History\n\nThe share of conformant tests passed at each recorded commit. "
+                    "A change can reflect a different test set as well as a runtime update. "
+                    "[Full history and data]({{< relref \"/history\" >}}).\n\n"
+                    + '<div class="viz">' + chart + "</div>\n\n") if chart else ""
+        return (front(name, weight) + self.stamp + f"Pinned: `{self.pins.get(RUNTIMES[rt][1], '?')}` · conformant tests passed: {self.passed(rt)} / {self.totals['conformant']} · "
                 f"[evidence]({BLOB}/notes/evidence/{rt}-run.txt) (`{summary.group(0) if summary else ''}`)\n\n"
-                f"## {heading}\n\n" + demote(rewrite_links(body, src if src.endswith(".md") else "notes/comparison.md")))
+                + self.ci_status(labels.get(rt, name)) + timeline
+                + "## Results by test\n\nFilter by test, category or result; export the matching rows as CSV.\n\n"
+                + filterable(result_table)
+                + f"\n## {heading}\n\n" + demote(rewrite_links(body, src if src.endswith(".md") else "notes/comparison.md")))
 
     def history_page(self):
-        rows = history(self.root)
+        rows = self.history_rows()
         head = front("History", 4) + self.stamp + ("The suite and its results over time, one point per commit of `main` that changed "
                                       "`notes/comparison.md`, read from the git history at build time (times in UTC). Hover a chart, or tab to it and "
                                       "use the arrow keys, for the values, date and commit; the table below has every value.\n\n")
@@ -687,7 +746,7 @@ The newest issues and pull requests the notes cite, with their state in the snap
                 "passed, at its pinned commit; a runtime starts when it joined the suite. The share drops when new tests "
                 "that it fails are added, not only when it regresses.\n\n"
                 '<div class="viz-multiples">' + "".join(panels) + "</div>\n\n## Upstream issues cited\n\nDistinct issues and pull "
-                "requests of other projects that the notes cite.\n\n" + refs + "\n\n</div>\n\n## Data\n\n"
+                "requests of other projects that the notes cite.\n\n" + refs + "\n\n</div>\n\n## Data\n\n[Download history CSV](../exports/history.csv). Each point records the suite and pinned runtimes at that commit; changes to the suite affect the denominator.\n\n"
                 + filterable("\n".join(table)))
 
     def upstream(self):
@@ -705,7 +764,7 @@ The newest issues and pull requests the notes cite, with their state in the snap
                 snap = self.snapshot.get((r, n), {})
                 rows.append(f"| [#{n}](https://github.com/{r}/issues/{n}) | {snap.get('kind', '')} |{state_badge(snap) or ' '} | "
                             f"{snap.get('created', '')} | {snap.get('closed', '')} | {md_text(snap.get('title', ''))} |")
-            out.append(f"\n## {repo}\n\n| # | Kind | State | Opened | Closed | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows))
+            out.append(f"\n## {repo}\n\n" + filterable("| # | Kind | State | Opened | Closed | Title |\n|---|---|---|---|---|---|\n" + "\n".join(rows)))
         return "\n".join(out) + "\n"
 
     def methodology(self):
@@ -836,7 +895,10 @@ def generate(root, out):
         write(c / "tests" / cat / "_index.md", front(cat))
     for p in site.tests:
         write(c / "tests" / p.split("/")[1] / (pathlib.Path(p).stem + ".md"), site.test_page(p))
-    write(c / "runtimes/_index.md", front("Runtimes", 10) + "Each pinned runtime, how it was run, and the deviations the suite found, from the notes.\n")
+    runtime_rows = [f'| [{name}]({{{{< relref "/runtimes/{rt}" >}}}}) | `{site.pin(rt)}` | {site.passed(rt)} / {site.totals["conformant"]} |' for rt, (name, _, _) in RUNTIMES.items()]
+    write(c / "runtimes/_index.md", front("Runtimes", 10) + site.stamp
+          + "Browse each pinned runtime, its test results and recorded deviations.\n\n"
+          + site.ci_status() + filterable("| Runtime | Revision | Conformant tests passed |\n|---|---|---:|\n" + "\n".join(runtime_rows)))
     for i, rt in enumerate(RUNTIMES):
         write(c / "runtimes" / f"{rt}.md", site.runtime_page(rt, i + 1))
     write(c / "upstream.md", site.upstream())
@@ -853,6 +915,24 @@ def generate(root, out):
     for k, text in site.docs().items():
         write(c / "docs" / f"{k}.md", text)
     short, full = site.llms()
+    observations = site.exported_results()
+    fields = ["test", "category", "trace_status", "runtime_id", "runtime", "runtime_revision", "suite_revision", "evidence_last_committed_at", "verdict"]
+    csv_out = io.StringIO(newline="")
+    writer = csv.DictWriter(csv_out, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(observations)
+    write(out / "static/exports/results.csv", csv_out.getvalue())
+    write(out / "static/exports/results.json", json.dumps({"description": "Recorded evidence at pinned revisions; an empty verdict means no record. The evidence date is the last commit of its file, not necessarily the last run.", "results": observations}, ensure_ascii=False, indent=2) + "\n")
+    history_rows = site.history_rows()
+    history_fields = ["date_utc", "suite_commit", "tests", "conformant_tests", "runtime", "passed"]
+    history_out = io.StringIO(newline="")
+    writer = csv.DictWriter(history_out, fieldnames=history_fields, lineterminator="\n")
+    writer.writeheader()
+    for point in history_rows:
+        for name, count in point["passed"].items():
+            writer.writerow({"date_utc": point["date"], "suite_commit": point["sha"], "tests": point["tests"],
+                             "conformant_tests": point["conformant"], "runtime": name, "passed": count})
+    write(out / "static/exports/history.csv", history_out.getvalue())
     write(out / "static/llms.txt", short)
     write(out / "static/llms-full.txt", full)
 

@@ -200,6 +200,23 @@ and `llms-full.txt`. The state of the cited upstream issues comes from
 `python3 -I tools/site/upstream_status.py` refreshes (it needs `gh`); the
 build itself does not go online.
 
+The results, per-runtime, test-index, finding, upstream and history tables
+can be filtered by text and by column, sorted, and exported as CSV. The
+filtered export includes every matching row, including rows on other pages.
+Results are also available as complete CSV and JSON files, with the full
+runtime pin, suite commit and date the evidence file was last committed;
+the History page exports its points as CSV. Each runtime page shows its own
+results and history. A changing test set changes the historical denominator,
+so a percentage change alone does not establish a runtime regression.
+
+The homepage and results pages also query GitHub Actions in the browser for
+the latest CI run on `main`, its start time and job states. Runtime pages
+show the corresponding job; when RuSTy was skipped on the latest push they
+also try to find its latest scheduled or manual execution. This is live CI
+status, distinct from the committed evidence and from its commit date. If
+GitHub's API is unavailable or rate-limited, follow the Actions link instead.
+The static site and its exports do not depend on that API.
+
 The pages are not stored in the repository. `tools/site/sitegen.py` derives
 them on every build from `conformance/`, `notes/` and the CI pins, and
 `.github/workflows/site.yml` builds them with Hugo (Extended, version pinned
