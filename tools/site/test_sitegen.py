@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the site generator. Run with python3 -I tools/site/test_sitegen.py."""
+import csv
+import json
 import pathlib
 import re
 import shutil
@@ -262,6 +264,29 @@ class Quality(unittest.TestCase):
         cls.out = scratch(cls)
         sitegen.generate(ROOT, cls.out)
         cls.c = cls.out / "content"
+
+    def test_exports_match_evidence_and_full_revision(self):
+        path = self.out / "static/exports/results.csv"
+        with path.open(newline="") as f:
+            rows = list(csv.DictReader(f))
+        site = sitegen.Site(ROOT)
+        self.assertEqual(len(rows), len(site.tests) * len(sitegen.RUNTIMES))
+        row = next(r for r in rows if r["test"] == "timers/ton" and r["runtime_id"] == "ironplc")
+        self.assertEqual(row["verdict"], site.evidence["ironplc"]["conformance/timers/ton.st"]["verdict"])
+        self.assertEqual(row["runtime_revision"], site.pins["IRONPLC_SHA"])
+        self.assertEqual(row["trace_status"], "conformant")
+        payload = json.loads((self.out / "static/exports/results.json").read_text())
+        self.assertEqual(payload["results"], rows)
+        self.assertIn("date_utc,suite_commit,tests,conformant_tests,runtime,passed", (self.out / "static/exports/history.csv").read_text())
+
+    def test_runtime_index_and_live_ci_are_discoverable(self):
+        index = (self.c / "runtimes/_index.md").read_text()
+        self.assertIn('relref "/runtimes/ironplc"', index)
+        page = (self.c / "runtimes/ironplc.md").read_text()
+        self.assertIn('data-ci-status="IronPLC"', page)
+        self.assertIn('relref "/tests/timers/ton"', page)
+        self.assertIn('class="filterable"', page)
+        self.assertIn("exports/history.csv", (self.c / "history.md").read_text())
 
     def test_issue_titles_are_plain_text(self):
         self.assertEqual(sitegen.md_text("emitted outside #ifndef __POUS_INIT_ONLY__ | x"), "emitted outside #ifndef \\_\\_POUS\\_INIT\\_ONLY\\_\\_ \\| x")
