@@ -6,7 +6,7 @@ ed.3 dialect; current outputs are in `notes/evidence/ironplc-run.txt`. A
 passing reproducer shows that the observed case no longer fails, but does
 not by itself establish the cause or scope of a fix.
 
-## 1. TOF produces an off-delay at power-up although IN was never TRUE
+## 1. (Resolved in 0.259.0) TOF produces an off-delay at power-up although IN was never TRUE
 
 **0.259.0 update:** The suite now passes `timers/tof`. The description below is historical.
 
@@ -26,7 +26,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2545
   off-delayed output (a fan, a brake release, ...) energised for PT after
   power-up.
 
-## 2. TP retriggers while IN stays TRUE (free-running oscillator)
+## 2. (Resolved in 0.259.0) TP retriggers while IN stays TRUE (free-running oscillator)
 
 **0.259.0 update:** The suite now passes `timers/tp`. The description below is historical.
 
@@ -43,7 +43,7 @@ Reported together with item 3: https://github.com/ironplc/ironplc/issues/2546
   `running` is 0 and IN is 1, with no rising-edge detection. matiec's TP has
   a third state (`STATE = 2`, "set") that is left only when IN is FALSE.
 
-## 3. TP keeps ET = PT after the pulse when IN is already FALSE
+## 3. (Resolved in 0.259.0) TP keeps ET = PT after the pulse when IN is already FALSE
 
 **0.259.0 update:** The suite now passes `timers/tp`. The description below is historical.
 
@@ -76,9 +76,11 @@ Reported together with item 3: https://github.com/ironplc/ironplc/issues/2546
   documentation; a `--trap-on-overflow` compile option would make the
   behaviour explicit.
 
-## 6. (Resolved 2026-11-02) F_TRIG initial state
+## 6. (Resolved in 0.259.0) F_TRIG initial state
 
-**0.259.0 update:** The suite now passes `edge/f_trig`. The description below is historical.
+**0.259.0 update:** The suite now passes `edge/f_trig`; issue #2565 was
+closed on 2026-12-05. The 2026-11-02 correction below concerned the suite's
+expected trace, not the subsequent IronPLC fix. The behavior below is historical.
 
 Reported: https://github.com/ironplc/ironplc/issues/2565
 
@@ -145,7 +147,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2565
   is correct per the standard (EN/ENO are reserved), noted only because the
   first draft of `fb_two_instances.st` hit it.
 
-## 9. CTD and CTUD of INT wrap at the INT bounds instead of saturating
+## 9. (Resolved in 0.259.0) CTD and CTUD of INT wrap at the INT bounds instead of saturating
 
 **0.259.0 update:** The suite now passes `counters/ctd_bounds` and `counters/ctud_bounds`. The description below is historical.
 
@@ -162,7 +164,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2565
   still says `CTU` and `CTU_INT` count with the 32-bit id.
   Reported there: https://github.com/ironplc/ironplc/issues/2332#issuecomment-6555649250
 
-## 10. VAR_TEMP in a function block does not compile
+## 10. (Resolved in 0.259.0) VAR_TEMP in a function block does not compile
 
 **0.259.0 update:** The suite now passes `pou/fb_var_temp`. The description below is historical.
 
@@ -170,7 +172,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2565
   implemented (yet!) / Starting value code generation does not support
   yet` on the `VAR_TEMP` declaration. The same semantics for a FUNCTION's
   VAR section (`pou/function_var_not_retained`) compile and pass.
-- Known: ironplc#1969 (open).
+- Upstream issue ironplc#1969 was closed on 2026-11-16; the reproducer
+  passes on the pinned 0.259.0.
 
 ## 11. (Resolved in 0.252.0) MAX and MIN accept only two inputs
 
@@ -195,7 +198,7 @@ Fixed by https://github.com/ironplc/ironplc/pull/2551 (merged; in 0.252.0,
   is what matiec does (the only difference between the two, apart from
   item 1 at power-up). Recorded as implementation-defined.
 
-## 13. Assigning a structure to a structure-typed field is not implemented
+## 13. (Resolved in 0.259.0) Assigning a structure to a structure-typed field is not implemented
 
 **0.259.0 update:** The suite now passes `data/struct_internal`. The description below is historical.
 
@@ -205,9 +208,9 @@ Reported: https://github.com/ironplc/ironplc/issues/2550
   with `r : RECT` whose field `tl : POINT`: `P9999 Statement code
   generation does not support yet`. The whole-variable copy `q := p;` on
   line 33 of the same program is accepted, so it is the nested target that
-  is missing. Neighbouring open issues: ironplc#1471 (array-of-struct
-  element), #2331 (structure output of an FB), #2523 (structure input
-  field read).
+  was missing in 0.252.0. Related reports include ironplc#1471
+  (array-of-struct element), #2331 (structure output of an FB), and #2523
+  (structure input field read).
 
 ## 14. `EN :=` in a function block invocation is a syntax error
 
@@ -237,7 +240,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   follows the array (`v=4`). Both are permitted (annex E); recorded as
   implementation-defined with IronPLC's trap.
 
-## 16. REAL_TO_INT and LREAL_TO_DINT truncate toward zero
+## 16. (Resolved in 0.259.0) REAL_TO_INT and LREAL_TO_DINT truncate toward zero
 
 **0.259.0 update:** The suite now passes `ops/real_conversions`. The description below is historical.
 
@@ -246,8 +249,10 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
 - Expected: ed.3 table 22 (ed.2 2.5.1.5.1): conversion from a real type to
   an integer type rounds to the nearest integer. matiec rounds (and, on
   ties, to the even integer, `__real_round` in `lib/C/iec_std_lib.h`).
-- Known: ironplc#1813 (open). `undefined/real_to_int_ties` records the
-  truncating behaviour on .5 values.
+- Upstream issue ironplc#1813 remains open as of 2026-12-07. The pinned
+  0.259.0 passes `ops/real_conversions`; in `undefined/real_to_int_ties` it
+  now rounds 3.5 to 4 and -3.5 to -4, unlike the historical trace. Running
+  the exact #1813 program on 0.259.0 gives `a=4`, `b=-4`, `c=4`.
 
 ## 17. (Not a defect) REAL division by zero gives inf / -inf / NaN
 
@@ -281,7 +286,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   MCP `stimuli` (ironplc#1163).
 - Asked for on the proposal: https://github.com/ironplc/ironplc/issues/2547#issuecomment-6558044129
 
-## 20. (Limitation) Edition 3 syntax: a function block body after its METHODs
+## 20. (Resolved in 0.259.0) Edition 3 syntax: a function block body after its METHODs
 
 **0.259.0 update:** The suite now passes `control-flow/continue` and `pou/fb_method`. The description below is historical.
 
@@ -310,7 +315,9 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
 
 ## 22. (Limitation) Array initialisers with structured elements
 
-**0.259.0 update:** The suite now passes `data/array_of_struct`. The description below is historical.
+**0.259.0 update:** `data/array_of_struct` passes, but `data/array_2d`
+still fails on the nested array initialiser. This finding is only partially
+resolved; the description below records the earlier behavior.
 
 - Reproducers: `data/array_of_struct.st`, `[(x := 1, y := 10), ...]`, and
   `data/array_2d.st`, `[[10, 20, 30], [40, 50, 60]]` for an array of a named
@@ -318,7 +325,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   6.4.4.4.2, table 14). The flat initialiser of a two-dimensional array in
   the same test is accepted (the test fails only on the nested one).
 
-## 23. (Defect) An input omitted from a formal function call is an error
+## 23. (Resolved in 0.259.0) An input omitted from a formal function call is an error
 
 **0.259.0 update:** The suite now passes `pou/function_input_default`. The description below is historical.
 
@@ -341,7 +348,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   (full evaluation), as do STruC++ and RuSTy; both matiecs short-circuit.
   Both are allowed by ed.3 7.3.2.
 
-## 25. (Defect) SHL keeps the bits shifted beyond the width of its input
+## 25. (Resolved in 0.259.0) SHL keeps the bits shifted beyond the width of its input
 
 **0.259.0 update:** The suite now passes `ops/shl_width`. The description below is historical.
 
@@ -354,7 +361,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   does `SHL` alone (`ops/bit_ops`). Ed.3 table 30 / ed.2 table 25: the
   result of `SHL(IN, N)` has the type of `IN`. Found by `tools/fuzz`.
 
-## 26. (Defect) An untyped based literal is ANY_INT, not usable as a bit string
+## 26. (Resolved in 0.259.0) An untyped based literal is ANY_INT, not usable as a bit string
 
 **0.259.0 update:** The suite now passes `ops/bit_literals`. The description below is historical.
 
@@ -369,7 +376,7 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   accepted. matiec, its fork and STruC++ accept the untyped form. Found
   by `tools/fuzz`.
 
-## 27. (Defect) MIN, MAX and LIMIT do not accept TIME or STRING
+## 27. (Resolved in 0.259.0) MIN, MAX and LIMIT do not accept TIME or STRING
 
 **0.259.0 update:** The suite now passes `ops/time_functions` and `strings/min_max_limit`. The description below is historical.
 
@@ -388,11 +395,10 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   variables are P4026, expected ANY_NUM. Equal-length strings 'abc', 'abd',
   'abe' avoid any prefix-order corner. matiec, its OpenPLC fork and 4diac
   compute the trace. This extends the same finding, not a separate cause.
-- Fixed upstream after the pinned `6e40df2`: #2555 is closed, and on `main`
-  (f3eff1d, 2026-11-17) `stdlib_function.rs` declares MIN, MAX and LIMIT on
-  `ANY_ELEMENTARY`. Not rerun yet: the pin is unchanged.
+- #2555 was closed on 2026-11-17. On the pinned 0.259.0 both
+  `ops/time_functions` and `strings/min_max_limit` pass.
 
-## 28. (Defect) CONCAT accepts only two inputs
+## 28. (Resolved in 0.259.0) CONCAT accepts only two inputs
 
 **0.259.0 update:** The suite now passes `strings/concat_ext`. The description below is historical.
 
@@ -437,11 +443,12 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   (`pou/output_struct_field`) pass. Found by `tools/fuzz` (profile
   `struct_calls`).
 
-## 30. (Limitation) A whole element of an array of structures cannot be assigned
+## 30. (Resolved in 0.259.0) A whole element of an array of structures cannot be assigned
 
 **0.259.0 update:** The suite now passes `data/struct_element_copy`. The description below is historical.
 
-- Upstream: https://github.com/ironplc/ironplc/issues/1471 (open, not ours).
+- Upstream: https://github.com/ironplc/ironplc/issues/1471 (closed on
+  2026-11-30; not ours).
 - Reproducer: `conformance/data/struct_element_copy.st` / `.trace`.
 - `pts[i] := p` and `c := pts[i]`, with `pts : ARRAY[1..3] OF POINT`, are
   P9999 "Statement code generation does not support yet" on `6e40df2`

@@ -302,7 +302,9 @@ counters stopping at PV / 0 (permitted), rounding to even, the `/` operator ungu
 ## STruC++ deviations (commit `72dfcb8`, v0.7.0)
 
 The descriptions below are historical observations from v0.7.0. The
-results table and evidence above record v1.0.0; some cases now pass.
+results table and evidence above record v1.0.0. Findings marked resolved
+have their cited reproducer passing on that pinned version; the original
+upstream issue may have a broader scope.
 
 The timers, `R_TRIG` and the bistables pass every trace; `F_TRIG` starts with
 its `M` at TRUE, so it reports no edge on a first evaluation with CLK FALSE
@@ -310,20 +312,24 @@ where ed.3 table 45 and its NOTE give one (`edge/f_trig`); the counters
 stop at PV and 0, as matiec's do, which the implementer-specific limits of
 ed.3 table 46 permit. The failures are in the front end and the string codegen:
 
-1. **A typed literal with a negative value is not lexed** (Autonomy-Logic/STruCpp#255): `INT#-5` and
+1. **(Resolved in 1.0.0) A typed literal with a negative value is not lexed** (Autonomy-Logic/STruCpp#255): `INT#-5` and
    `DINT#-2147483648` stop the lexer with "unexpected character `#`"
    (`ops/literals`, `undefined/string_conversions`); the `TypedLiteral` token
    (`src/frontend/lexer.ts:536`) has no sign in its pattern. `UINT#65535`,
    `DINT#16#7FFF_FFFF`, `16#FF`, `2#1010_1010`, `8#17` and `1_000_000` are
    fine. Related: Autonomy-Logic/STruCpp#216 (qualified enum literals).
-2. **`STRING[n]` is not parsed** (STruCpp#256), neither in a `VAR` section nor in a `TYPE`
-   (`strings/declared_length`, `undefined/string_truncate`).
-3. **String literals reach the C++ as `const char[]`** (STruCpp#257): `LEN('hello')`,
+   On 1.0.0 `ops/literals` passes; `undefined/string_conversions` reaches
+   C++ compilation but fails there for a different STRING conversion.
+2. **(Resolved in 1.0.0) `STRING[n]` is not parsed** (STruCpp#256), neither in a `VAR` section nor in a `TYPE`
+   (`strings/declared_length`, `undefined/string_truncate`). On 1.0.0 both
+   compile; `strings/declared_length` still fails because its concatenated
+   value is truncated to `xyzi` rather than `xyzinit`.
+3. **(Resolved in 1.0.0) String literals reach the C++ as `const char[]`** (STruCpp#257): `LEN('hello')`,
    `CONCAT('ab', 'cd')` and `e < 'a'` are emitted as `LEN("hello")`,
    `CONCAT("ab", "cd")`, `E < "a"`, which the runtime's `IECString`
    templates do not accept, so g++ fails (`strings/functions`,
    `strings/compare`); the same operations on string variables compile.
-4. **`VAR_TEMP` is a member of the function block** (STruCpp#258), so it keeps its value
+4. **(Resolved in 1.0.0) `VAR_TEMP` is a member of the function block** (STruCpp#258), so it keeps its value
    between calls: `t := t + x` accumulates (`pou/fb_var_temp`, 7 where 4 is
    expected); a FUNCTION's `VAR` is a local and is not retained
    (`pou/function_var_not_retained` passes).
@@ -358,29 +364,29 @@ ed.3 table 46 permit. The failures are in the front end and the string codegen:
    so `(TOD#12:00:00 + T#90m) - TOD#00:00:00` assigned to a TIME is rejected
    with "Cannot assign TIME_OF_DAY to TIME" (`ops/date_time`); IronPLC and
    the OpenPLC fork compute the test.
-9. **A subrange variable starts at 0, not at its lower limit** (STruCpp#260):
+9. **(Resolved in 1.0.0) A subrange variable starts at 0, not at its lower limit** (STruCpp#260):
    `sm : SMALL` with `SMALL : INT (5..10)` reads 0 (`data/defaults`, 5
    expected per ed.3 6.4.4.4.3; IronPLC and both matiecs give 5). An
    out-of-range assignment is stored unchecked, like the others
    (`undefined/subrange_out_of_range`).
-10. **No `CONTINUE`** (STruCpp#261, ed.3 7.3.3.4.2): "Unexpected identifier `CONTINUE`
+10. **(Resolved in 1.0.0) No `CONTINUE`** (STruCpp#261, ed.3 7.3.3.4.2): "Unexpected identifier `CONTINUE`
    after `THEN`" (`control-flow/continue`). `METHOD` is supported
    (`pou/fb_method` passes).
-11. **`MUX` with expression inputs does not compile** (STruCpp#262): `MUX(k, a + b, a * 2, MAX(a, b))`
+11. **(Resolved in 1.0.0) `MUX` with expression inputs does not compile** (STruCpp#262): `MUX(k, a + b, a * 2, MAX(a, b))`
     is emitted as is, and C++ integer promotion makes `A + B` an `int` while
     `MAX(A, B)` is an `IEC_INT`, so the `MUX(IEC_INT k, T in0, T in1, ...)`
     template cannot deduce `T` ("no matching function for call to 'MUX'",
     `ops/std_functions_expr`; `ops/std_functions` with variable inputs
     passes). Found by `tools/fuzz`, where it hit a third of the programs.
-12. **`NOT` of an AND/OR/XOR of comparisons does not compile** (STruCpp#263):
+12. **(Resolved in 1.0.0) `NOT` of an AND/OR/XOR of comparisons does not compile** (STruCpp#263):
     `NOT ((a < b) AND (b < 10))` becomes `NOT((A < B) & (B < 10))`, whose
     operand is an `int` (`bool & bool`), which the `NOT` template refuses;
     `NOT (a = b)` and `NOT (p XOR q)` on BOOL variables compile
     (`ops/std_functions_expr`).
-13. **`LIMIT` with MN > MX returns MN** (`IN < MN ? MN : ...`), like matiec
+13. **(Resolved in 1.0.0) `LIMIT` with MN > MX returns MN** (`IN < MN ? MN : ...`), like matiec
     item 14 (`ops/limit_inverted`); `LIMIT(0, 0, -16)` is -16 here where
     matiec gives 0 (`IN <= MN`).
-14. **Formal calls of standard functions ignore the parameter names**: the
+14. **(Resolved in 1.0.0) Formal calls of standard functions ignore the parameter names**: the
     arguments are passed in the order they are written, so
     `LIMIT(MX := 10, IN := i0, MN := 0)` is `LIMIT(10, i0, 0)` (10 for
     i0 = 5), `SEL(IN1 := 20, G := g, IN0 := 10)` gives 10 whatever g, and
@@ -389,7 +395,7 @@ ed.3 table 46 permit. The failures are in the front end and the string codegen:
     maps standard-function arguments in written order; the reordering of
     named arguments is done for user functions only (still so on `fcccfbd`).
     Found by `tools/fuzz` (profile `calls`).
-15. **`LEN` and `FIND` return `size_t`**: the runtime's functions
+15. **(Resolved in 1.0.0) `LEN` and `FIND` return `size_t`**: the runtime's functions
     (`iec_string.hpp`) are unsigned while the registry types them `INT`, so C++
     compares and selects in unsigned arithmetic: `MAX(LEN(''), -11)` is
     -11, `MIN(LEN('abc'), -11)` is 3, `LEN('') > -11` is FALSE
@@ -398,18 +404,18 @@ ed.3 table 46 permit. The failures are in the front end and the string codegen:
     `MAX(FIND(src,part),i0)` is -11, MIN is 2 and `FIND(src,part)>i0`
     is FALSE (`strings/find_int`). Found by `tools/fuzz` (profile
     `strings`) and a follow-up of the unsigned-result finding.
-16. **No `<=` / `>=` between two STRING variables**: the free operators on
+16. **(Resolved in 1.0.0) No `<=` / `>=` between two STRING variables**: the free operators on
     `IECStringVar` exist for `<` and `>` only, so `a <= b` does not compile
     ("no match for operator<=", `strings/compare_le_ge`). Still so on
     `fcccfbd`. Found by `tools/fuzz` (profile `strings`).
-17. **`INSERT` inserts before character P instead of after it**:
+17. **(Resolved in 1.0.0) `INSERT` inserts before character P instead of after it**:
     `INSERT(src, part, 2)` with `src='abcde'`, `part='XY'` gives
     `'aXYbcde'`, expected `'abXYcde'` (`strings/insert_positions`).
     `iec_string.hpp` passes `P - 1` to its zero-based `insert`, as for
     DELETE/REPLACE, although INSERT's P names the last preceding character
     (ed.3 table 34). Variable arguments expose the result hidden by the
     literal-argument build failure in `strings/functions`.
-18. **MIN/MAX/LIMIT do not compile on STRING variables**: their C++
+18. **(Resolved in 1.0.0) MIN/MAX/LIMIT do not compile on STRING variables**: their C++
     templates require `is_any_elementary`, but neither `IECString` nor
     `IECStringVar` has that trait (`iec_traits.hpp`,
     `strings/min_max_limit`). Ed.3 table 32 includes STRING through
@@ -419,7 +425,7 @@ ed.3 table 46 permit. The failures are in the front end and the string codegen:
     only the two-input overloads accept `IECStringVar`, while the variadic
     one requires `IECString` (`strings/concat_ext`, ed.3 table 34).
     Nested two-input CONCAT works; matiec accepts the extensible call.
-20. **Extensible MIN/MAX with expressions depend on argument position**:
+20. **(Resolved in 1.0.0) Extensible MIN/MAX with expressions depend on argument position**:
     `MAX(a*2,b,c)` and `MIN(a,a-10,c)` do not build, although all inputs
     are INT (`ops/minmax_ext_expr`, ed.3 table 32). The variadic C++
     overload requires its first two arguments to share a C++ type;
@@ -493,7 +499,10 @@ under `xvfb-run`; the evidence file is that run's output.
 ## rk (commit `20761dd`)
 
 The findings below were recorded at `20761dd`. The current `84b343d`
-results are in the table and evidence above; several cases now pass.
+results are in the table and evidence above. Findings marked resolved have
+their cited reproducer passing on that pinned version. The `ops/mux_types`
+reproducer of item 9 also passes (UINT, BYTE, WORD, BOOL and TIME); its
+remaining listed types were not covered by that test.
 
 rk is strict by design (220+ diagnostics, no implicit narrowing) and says
 so; several of its refusals are documented choices that differ from the
@@ -509,7 +518,7 @@ Task order is rk's own contract: the `rk.schedule` section lists the tasks
 
 Documented choices that make a conformant test fail to compile:
 
-1. **Widening conversions exist only implicitly**: `INT_TO_DINT`,
+1. **(Resolved in 84b343d) Widening conversions exist only implicitly**: `INT_TO_DINT`,
    `UINT_TO_DINT`, `INT_TO_REAL` ... are not declared (`docs/strict-casts.md`
    lists them as implicit only), while ed.3 table 22 has every `*_TO_**`
    (`ops/conversions`, `ops/real_conversions`, `control-flow/for_exit`,
@@ -529,13 +538,12 @@ Documented choices that make a conformant test fail to compile:
    parameters"), where table 32 makes them extensible; and `LT`, `GT`, ...
    exist only as operators (`ops/std_functions_ext`, `ops/time_functions`).
 6. **EN/ENO on a function block**: the implicit form is an optional feature (ed.2 2.5.2.1a); declared in the function block, as `pou/fb_en_eno` does since issue #16, they are taken as plain variables: the body runs whatever EN is and ENO stays FALSE, where ed.2 2.5.2.1a applies the EN/ENO rules "when these variables are used".
-7. **No SINGLE tasks**: "event-driven tasks (SINGLE) are not supported"
+7. **(Resolved in 84b343d) No SINGLE tasks**: "event-driven tasks (SINGLE) are not supported"
    (`E1410`, `config/event_single`).
-8. **A negative based literal is a syntax error** (adclz/rk#115): `-16#10` gives
+8. **(Resolved in 84b343d) A negative based literal is a syntax error** (adclz/rk#115): `-16#10` gives
    "unexpected token(s): '# 1 0'" (`ops/literals`); `-(16#10)` is accepted.
    Not documented, and the only lexer defect met.
-9. **`MUX` has no overload for unsigned integers, `SINT`, bit strings or
-   dates** (adclz/rk#114) (`stdlib/Selection.st`: BOOL, INT, DINT, LINT, REAL, LREAL, TIME,
+9. **`MUX` has no overload for unsigned integers, `SINT`, bit strings or dates** (adclz/rk#114) (`stdlib/Selection.st`: BOOL, INT, DINT, LINT, REAL, LREAL, TIME,
    STRING), while `SEL` has them all and table 32 declares both on ANY;
    `MUX(k, a, b)` on UINT is `E0809` "ambiguous overloaded call"
    (`ops/mux_types`, found by `tools/fuzz`). The help text of that error
@@ -551,11 +559,11 @@ restriction as item 3.
 
 Semantic differences in what runs:
 
-10. **The counters stop at PV and 0** (`CV < PV`, `CV > 0`), as matiec and
+10. **(Not a defect) The counters stop at PV and 0** (`CV < PV`, `CV > 0`), as matiec and
    STruC++ do: permitted, since the NOTE under ed.3 table 46 leaves PVmax and
    PVmin to the implementer (raised on adclz/rk#117, withdrawn; only
    `undefined/ctu_pv_zero` still differs from the IronPLC record).
-11. **`F_TRIG` is the standard's**: rk's body is ed.3 table 45's, with `M`
+11. **(Not a defect) `F_TRIG` is the standard's**: rk's body is ed.3 table 45's, with `M`
     initially FALSE and Q = TRUE on a first evaluation with CLK FALSE as the
     table's NOTE says; adclz pointed this out on adclz/rk#117, and the suite's
     `edge/f_trig` trace was corrected (`notes/findings.md` #6).

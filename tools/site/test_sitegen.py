@@ -181,6 +181,16 @@ class Findings(unittest.TestCase):
         self.assertIn(("beremiz/matiec", 54), f["matiec-19"]["refs"])
         self.assertEqual(f["matiec-19"]["status"], "reported")
         self.assertEqual(f["ironplc-6"]["status"], "fixed")
+        for n in (1, 2, 3, 9, 10, 13, 16, 20, 23, 25, 26, 27, 28, 30):
+            self.assertEqual(f[f"ironplc-{n}"]["status"], "fixed", n)
+        self.assertEqual(f["ironplc-22"]["status"], "limitation")  # array_2d still fails
+        self.assertEqual(f["ironplc-29"]["status"], "reported")
+        for n in (1, 2, 3, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20):
+            self.assertEqual(f[f"strucpp-{n}"]["status"], "fixed", n)
+        for n in (1, 7, 8):
+            self.assertEqual(f[f"rk-{n}"]["status"], "fixed", n)
+        self.assertEqual(f["rk-9"]["refs"], [("adclz/rk", 114)])
+        self.assertEqual(f["rk-10"]["status"], "not a defect")
         self.assertEqual(f["ironplc-7"]["status"], "not a defect")
         self.assertIn("ops/mux_nested_selector", f["rusty-10"]["tests"])
         self.assertNotIn("matiec-1", f)                       # an IronPLC behaviour, finding ironplc-1
