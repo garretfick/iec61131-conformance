@@ -4,19 +4,20 @@ All run from the suite root unless noted. Checkouts live in a sibling
 `scratch/` directory; `ironplc-src` is a symlink to `scratch/ironplc`.
 
 ```sh
-# IronPLC 6e40df2 (0.252.0, 2026-11-06)
-git clone --depth 1 https://github.com/ironplc/ironplc scratch/ironplc
+# IronPLC cc3768e (0.259.0, 2026-12-07)
+git clone https://github.com/ironplc/ironplc scratch/ironplc
+git -C scratch/ironplc checkout cc3768e1a9d396834a3862b0539dcbbf1b569aac
 (cd scratch/ironplc/compiler && cargo build --release --bin ironplcc)
 ln -s $PWD/scratch/ironplc ironplc-src
-(cd harness/ironplc && cargo build --release)
+(cd harness/ironplc && cargo +1.100.1 build --release)
 ./harness/ironplc/target/release/iec61131-conformance-ironplc \
     --ironplcc ironplc-src/compiler/target/release/ironplcc --record conformance \
     > notes/evidence/ironplc-run.txt
 
-# matiec c316fe5 (2026-11-09)
+# matiec dd35fae (2026-11-15)
 apt-get install -y flex
 git clone https://github.com/beremiz/matiec scratch/matiec
-git -C scratch/matiec checkout c316fe57e335381cbe91f61c7366857198580ac7
+git -C scratch/matiec checkout dd35fae5004b5c678a8e31d0afe96fd504f7166b
 (cd scratch/matiec && autoreconf -i && ./configure && make -j4)
 python3 -I harness/matiec/run.py --iec2c scratch/matiec/iec2c \
     --matiec-lib scratch/matiec/lib --record conformance > notes/evidence/matiec-run.txt
@@ -27,19 +28,20 @@ git clone --depth 1 https://github.com/thiagoralves/OpenPLC_v3 scratch/openplc
 python3 -I harness/matiec/run.py --iec2c scratch/openplc/utils/matiec_src/iec2c \
     --matiec-lib scratch/openplc/utils/matiec_src/lib --record conformance > notes/evidence/openplc-run.txt
 
-# STruC++ 72dfcb8 (v0.7.0, built from source with Node 22; 2026-11-01)
+# STruC++ 225c93e (v1.0.0, built from source with Node 22; 2026-12-04)
 git clone https://github.com/Autonomy-Logic/STruCpp scratch/strucpp
-(cd scratch/strucpp && git checkout 72dfcb8 && npm ci --ignore-scripts && npx tsc && node scripts/rebuild-libs.mjs)
+(cd scratch/strucpp && git checkout 225c93eb973d8b670e5bb9c4627ea8c1acd67fac && npm ci --ignore-scripts && npx tsc && node scripts/rebuild-libs.mjs)
 python3 -I harness/strucpp/run.py --strucpp "node scratch/strucpp/dist/node/cli.js" \
     --runtime-include scratch/strucpp/src/runtime/include --record conformance > notes/evidence/strucpp-run.txt
 
-# RuSTy e911ee5 (LLVM 21 from apt.llvm.org)
+# RuSTy 1c4371b (LLVM 21 from apt.llvm.org)
 curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | gpg --dearmor -o /etc/apt/trusted.gpg.d/llvm.gpg
 echo "deb https://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" > /etc/apt/sources.list.d/llvm.list
 apt-get update && apt-get install -y llvm-21-dev libpolly-21-dev liblld-21-dev clang-21 lld-21 libzstd-dev
-git clone --depth 1 https://github.com/PLC-lang/rusty scratch/rusty
+git clone https://github.com/PLC-lang/rusty scratch/rusty
+git -C scratch/rusty checkout 1c4371b2351ad19de2726dd8bc74412186b6476f
 export LLVM_SYS_211_PREFIX=/usr/lib/llvm-21 LLVM_CONFIG=/usr/lib/llvm-21/bin/llvm-config PATH=/usr/lib/llvm-21/bin:$PATH
-(cd scratch/rusty && cargo build --release && cargo build --release -p iec61131std --features mock_time)
+(cd scratch/rusty && rustup toolchain install 1.100.1 --profile minimal && cargo +1.100.1 build --release && cargo +1.100.1 build --release -p iec61131std --features mock_time)
 python3 -I harness/rusty/run.py --plc scratch/rusty/target/release/plc \
     --rusty-src scratch/rusty --record conformance > notes/evidence/rusty-run.txt
 
@@ -55,16 +57,16 @@ cmake -S scratch/4diac-forte -B scratch/4diac-forte/build -DFORTE_ARCHITECTURE=P
 xvfb-run -a python3 -I harness/4diac/run.py --ide scratch/4diac-ide --forte-src scratch/4diac-forte \
     --forte-build scratch/4diac-forte/build --record conformance > notes/evidence/4diac-run.txt
 
-# rk 20761dd (adclz/rk, Rust 1.97.1 from its rust-toolchain.toml; 2026-11-02)
+# rk 84b343d (adclz/rk, Rust 1.97.1 from its rust-toolchain.toml; 2026-12-06)
 git clone https://github.com/adclz/rk scratch/rk
-(cd scratch/rk && git checkout 20761dd5c3e559ef5962055490c42cf05dc3e43e && cargo build --release -p rk)
+(cd scratch/rk && git checkout 84b343dde9df002fa2910c0e29d6503b09392e2c && cargo build --release -p rk)
 (cd harness/rk && cargo build --release)
 ./harness/rk/target/release/iec61131-conformance-rk --rk scratch/rk/target/release/rk --record conformance \
     > notes/evidence/rk-run.txt
 
-# truST d9ac48c (2026-11-20; Rust 1.99.0 from its rust-toolchain.toml)
+# truST a41c95a (2026-12-07; Rust 1.99.0 from its rust-toolchain.toml)
 git init -q scratch/trust
-git -C scratch/trust fetch -q --depth 1 https://github.com/johannesPettersson80/trust-platform d9ac48cfcdda898d94d7b59e71d66a0aab8f738a
+git -C scratch/trust fetch -q --depth 1 https://github.com/johannesPettersson80/trust-platform a41c95a7cb5cde206377feae992d24cabe9d5c66
 git -C scratch/trust checkout -q FETCH_HEAD
 (cd scratch/trust && rustup toolchain install && cargo fetch --locked \
     && cargo build --release --locked -p trust-runtime --example conformance_driver \
@@ -163,3 +165,57 @@ Only the blocks of seven tests and the summary line changed:
 to PASS (45f5f27), and `ops/time_mul` ERROR to FAIL (it builds now, and
 shows the `__time_mul` overflow of comparison item 15). The OpenPLC fork's
 pin and evidence are unchanged.
+
+## Batch 1 of 2026-11-20
+
+Eight tests were added (`pou/fb_edge_inputs`, `ops/compare_extensible`,
+`ops/mod_negative`, `data/long_types`, `ops/bcd_conversions`, `ops/move`,
+`data/enum_qualified`, `data/var_constant`). Their blocks come from the CI
+run of pull request #26 at the pinned commits of all eight runtimes (run
+44689825668, the CI jobs' own commands above). They were normalised as
+`check-evidence.sh` does (ANSI codes stripped, the runner's checkout and
+temporary directory written `<root>` and `<tmp>`, `<tmpdir>`, `<forte>`)
+and inserted in each file in test order, with the summary line recounted.
+The blocks already recorded are unchanged.
+
+## matiec refresh of 2026-12-07
+
+matiec was built at dd35fae and run over the 117 tests on Linux with
+GCC 12.2. The verdicts are unchanged from c316fe5. The diagnostics of four
+C build errors changed; rerunning those four cases at c316fe5 with GCC 12
+reproduced the previous evidence. CI uses GCC 13 and checks the new output.
+
+## IronPLC refresh of 2026-12-07
+
+IronPLC cc3768e (0.259.0) and its VM were built with Rust 1.100.1. The
+full suite was run with the ed.3 dialect from PR 34. Compared with 6e40df2
+run with the same dialect, 18 conformant tests changed from FAIL to PASS,
+and two implementation-defined tests changed from SAME to DIFFERS.
+
+## STruC++ refresh of 2026-12-07
+
+STruC++ 225c93e (v1.0.0) was built with Node 24.7.0 and run over the 117
+tests on Linux with Node 22.23.5 and GCC 12.2. The same results were
+reproduced with Node 24.7.0.
+CI uses Node 22 and GCC 13, and checks for platform-dependent diagnostics.
+
+## RuSTy refresh of 2026-12-07
+
+RuSTy 1c4371b was built with Rust 1.100.1, LLVM 21.1.8 from Homebrew
+and the mock-time standard library. The 117 test verdicts are unchanged
+from e911ee5; two diagnostics changed. CI uses Ubuntu LLVM 21 and checks
+for platform-dependent diagnostic differences.
+
+## truST refresh of 2026-12-07
+
+truST a41c95a was built with Rust 1.99.0 and run over all 117 tests. Its
+recorded output is byte-for-byte identical to the evidence from d9ac48c.
+
+## rk refresh of 2026-12-07
+
+rk 84b343d was built with Rust 1.97.1. The harness extracts the scheduled
+core module from the emitted component, uses its exported memory, and drives
+SINGLE task edges from the schedule. Of 117 tests, 81 conformant tests
+pass, 18 fail, 11 implementation-defined tests are SAME and 7 DIFFERS.
+Compared with 20761dd, 13 conformant tests changed from FAIL to PASS, one
+from PASS to FAIL, and one implementation-defined test from DIFFERS to SAME.

@@ -198,6 +198,16 @@ FAIL    conformance/data/defaults.st
 4 pick=0 => code=1 is_green=FALSE same=FALSE
 5 pick=7 => code=1 is_green=FALSE same=TRUE
 PASS    conformance/data/enum.st
+### conformance/data/enum_qualified.st
+0 pick=0 => ccode=3 lcode=2 is_green=FALSE
+1 pick=1 => ccode=2 lcode=1 is_green=TRUE
+2 pick=0 => ccode=2 lcode=1 is_green=TRUE
+3 pick=2 => ccode=1 lcode=0 is_green=FALSE
+PASS    conformance/data/enum_qualified.st
+### conformance/data/long_types.st
+0 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+1 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+PASS    conformance/data/long_types.st
 ### conformance/data/struct_element_copy.st
 0 i=1 k=3 => s1=13 s2=0 s3=0 cs=14
 1 i=3 k=-2 => s1=13 s2=0 s3=28 cs=29
@@ -215,6 +225,11 @@ PASS    conformance/data/struct_init.st
 2 a=0 b=0 => qx=0 qy=0 px=0 area=0
 3 a=100 b=100 => qx=100 qy=100 px=0 area=10000
 PASS    conformance/data/struct_internal.st
+### conformance/data/var_constant.st
+0 x=1 => sum=10 scaled=1000 limit_hit=FALSE period=T#2000ms
+1 x=2 => sum=10 scaled=2000 limit_hit=TRUE period=T#2000ms
+2 x=-3 => sum=10 scaled=-3000 limit_hit=FALSE period=T#2000ms
+PASS    conformance/data/var_constant.st
 ### conformance/edge/f_trig.st
 0 clk=FALSE => q=FALSE
 1 clk=TRUE => q=FALSE
@@ -277,6 +292,36 @@ error[E048]: Could not resolve reference to S
 error: Compilation aborted due to critical errors.
 Hint: You can use `plc explain <ErrorCode>` for more information
 
+### conformance/ops/bcd_conversions.st
+FAIL    conformance/ops/bcd_conversions.st
+        plc failed to compile the program:
+error[E048]: Could not resolve reference to UINT_TO_BCD_WORD
+   ┌─ <tmpdir>/prog.st:16:13
+   │
+16 │   to_bcd := UINT_TO_BCD_WORD(n);
+   │             ^^^^^^^^^^^^^^^^ Could not resolve reference to UINT_TO_BCD_WORD
+
+error[E048]: Could not resolve reference to WORD_BCD_TO_UINT
+   ┌─ <tmpdir>/prog.st:17:15
+   │
+17 │   from_bcd := WORD_BCD_TO_UINT(w);
+   │               ^^^^^^^^^^^^^^^^ Could not resolve reference to WORD_BCD_TO_UINT
+
+error[E048]: Could not resolve reference to WORD_BCD_TO_UINT
+   ┌─ <tmpdir>/prog.st:18:17
+   │
+18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
+   │                 ^^^^^^^^^^^^^^^^ Could not resolve reference to WORD_BCD_TO_UINT
+
+error[E048]: Could not resolve reference to UINT_TO_BCD_WORD
+   ┌─ <tmpdir>/prog.st:18:34
+   │
+18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
+   │                                  ^^^^^^^^^^^^^^^^ Could not resolve reference to UINT_TO_BCD_WORD
+
+error: Compilation aborted due to critical errors.
+Hint: You can use `plc explain <ErrorCode>` for more information
+
 ### conformance/ops/bit_expr_operands.st
 0 a=16#3C b=16#0F w=16#1234 n=0 => n_xor=16#CC n_and=16#FFCB s_or=16#3F r_xor=16#33 r_w=16#EDCB same=TRUE
 1 a=16#F0 b=16#F0 w=16#0000 n=4 => n_xor=16#FF n_and=16#FFFF s_or=16#00 r_xor=16#FF r_w=16#FFFF same=TRUE
@@ -296,6 +341,10 @@ PASS    conformance/ops/bit_literals.st
 3 b=16#0F m=16#0F w=16#0001 d=16#80000000 n=15 => o_and=16#0F o_or=16#0F o_xor=16#00 o_not=16#F0 w_shl=16#8000 w_shr=16#0000 w_rol=16#8000 w_ror=16#0002 d_shl=16#00000000 d_shr=16#00010000 d_rol=16#00004000 d_ror=16#00010000
 4 b=16#00 m=16#00 w=16#1234 d=16#12345678 n=16 => o_and=16#00 o_or=16#00 o_xor=16#00 o_not=16#FF w_shl=16#0000 w_shr=16#0000 w_rol=16#1234 w_ror=16#1234 d_shl=16#56780000 d_shr=16#00001234 d_rol=16#56781234 d_ror=16#56781234
 PASS    conformance/ops/bit_ops.st
+### conformance/ops/compare_extensible.st
+0 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+1 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+PASS    conformance/ops/compare_extensible.st
 ### conformance/ops/conversions.st
 0 i=100 ip=100 d=-1000 dp=1000 u=30000 ub=30000 => i2d=100 i2u=100 d2i=-1000 d2u=1000 u2i=30000 u2d=30000
 1 i=0 ip=0 d=0 dp=0 u=0 ub=0 => i2d=0 i2u=0 d2i=0 d2u=0 u2i=0 u2d=0
@@ -340,6 +389,22 @@ FAIL    conformance/ops/lreal_precision.st
 1 a=-5 b=2 => max_first=2 max_second=2 max_last=2 min_first=-15 min_second=-15 min_last=-15
 2 a=8 b=-3 => max_first=16 max_second=16 max_last=16 min_first=-2 min_second=-2 min_last=-2
 PASS    conformance/ops/minmax_ext_expr.st
+### conformance/ops/mod_negative.st
+0 a=7 b=2 ad=7 bd=2 => q=3 m=1 qd=3 md=1
+1 a=-7 b=2 ad=-7 bd=2 => q=-3 m=-1 qd=-3 md=-1
+2 a=7 b=-2 ad=7 bd=-2 => q=-3 m=1 qd=-3 md=1
+3 a=-7 b=-2 ad=-7 bd=-2 => q=3 m=-1 qd=3 md=-1
+4 a=-6 b=3 ad=-6 bd=3 => q=-2 m=0 qd=-2 md=0
+5 a=-1 b=5 ad=-1 bd=5 => q=0 m=-1 qd=0 md=-1
+PASS    conformance/ops/mod_negative.st
+### conformance/ops/move.st
+FAIL    conformance/ops/move.st
+        plc failed to compile the program:
+
+thread 'main' (<tid>) panicked at src/codegen/generators/expression_generator.rs:3110:89:
+Found ArrayValue(ArrayValue { name: "load_s", address: <addr>, is_const: false, is_const_array: false, is_const_data_array: false, is_null: false, llvm_value: "  %load_s = load [81 x i8], ptr %s, align 1", llvm_type: ArrayType { array_type: Type { address: <addr>, llvm_type: "[81 x i8]" } } }) but expected PointerValue variant
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
 ### conformance/ops/mux_nested_selector.st
 FAIL    conformance/ops/mux_nested_selector.st
         plc failed to compile the program:
@@ -518,6 +583,24 @@ PASS    conformance/ops/time_mul.st
 5 r=-0.99 => t=0
 6 r=100.0 => t=100
 PASS    conformance/ops/trunc.st
+### conformance/pou/fb_edge_inputs.st
+FAIL    conformance/pou/fb_edge_inputs.st
+        plc failed to compile the program:
+error[E007]: Unexpected token: expected KeywordSemicolon but found 'R_EDGE'
+  ┌─ <tmpdir>/prog.st:9:14
+  │
+9 │     r : BOOL R_EDGE;
+  │              ^^^^^^ Unexpected token: expected KeywordSemicolon but found 'R_EDGE'
+
+error[E007]: Unexpected token: expected KeywordSemicolon but found 'F_EDGE'
+   ┌─ <tmpdir>/prog.st:10:14
+   │
+10 │     f : BOOL F_EDGE;
+   │              ^^^^^^ Unexpected token: expected KeywordSemicolon but found 'F_EDGE'
+
+error: Compilation aborted due to critical parse errors.
+Hint: You can use `plc explain <ErrorCode>` for more information
+
 ### conformance/pou/fb_en_eno.st
 0 run_it=TRUE inc=5 => total=5 done=FALSE
 1 run_it=FALSE => total=10 done=FALSE
@@ -683,11 +766,11 @@ PASS    conformance/strings/literals_escapes.st
 ERROR   conformance/strings/min_max_limit.st
         gcc failed:
 /usr/bin/ld: prog.o: in function `conf_prog':
-prog.st:(.text+0xfc): undefined reference to `MIN__STRING'
-/usr/bin/ld: prog.st:(.text+0x1f8): undefined reference to `MAX__STRING'
-/usr/bin/ld: prog.st:(.text+0x25b): undefined reference to `LIMIT__STRING'
-/usr/bin/ld: prog.st:(.text+0x2c7): undefined reference to `LIMIT__STRING'
-/usr/bin/ld: prog.st:(.text+0x333): undefined reference to `LIMIT__STRING'
+prog.st:(.text+<off>): undefined reference to `MIN__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `MAX__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
+/usr/bin/ld: prog.st:(.text+<off>): undefined reference to `LIMIT__STRING'
 collect2: error: ld returned 1 exit status
 
 ### conformance/timers/tof.st
@@ -884,5 +967,5 @@ DIFFERS conformance/undefined/ton_pt_change.st
         cycle 8 (trace line 34): q expected TRUE, got FALSE
         cycle 9 (trace line 35): q expected TRUE, got FALSE
 
-109 tests: 73 pass, 12 fail, 13 same, 4 differs, 7 error
+117 tests: 78 pass, 15 fail, 13 same, 4 differs, 7 error
 exit 1

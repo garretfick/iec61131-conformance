@@ -48,41 +48,11 @@ PASS    conformance/config/two_periods.st
 9 x=8 => branch=10 neg=FALSE cnt=5
 PASS    conformance/control-flow/case_expr.st
 ### conformance/control-flow/continue.st
-FAIL    conformance/control-flow/continue.st
-        strucpp failed to compile the program:
-Compiling prog.st...
-
-Compilation failed:
-
-prog.st:21:7: error: Unexpected identifier `CONTINUE` after `THEN` while parsing a statement.
-  21 |       CONTINUE;
-     |       ^
-     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
-
-prog.st:21:7: error: Expected `END_IF`, found identifier `CONTINUE`.
-  21 |       CONTINUE;
-     |       ^
-     | note: IF blocks need `IF <cond> THEN <stmt>; <stmt>; END_IF;`.  ELSIF / ELSE branches are optional.
-
-prog.st:21:7: error: Unexpected identifier `CONTINUE` after `THEN` while parsing a statement.
-  21 |       CONTINUE;
-     |       ^
-     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
-
-prog.st:21:7: error: Expected `END_FOR`, found identifier `CONTINUE`.
-  21 |       CONTINUE;
-     |       ^
-
-prog.st:21:7: error: Unexpected identifier `CONTINUE` after `THEN` while parsing a statement.
-  21 |       CONTINUE;
-     |       ^
-     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
-
-prog.st:21:7: error: Expected `END_PROGRAM`, found identifier `CONTINUE`.
-  21 |       CONTINUE;
-     |       ^
-
-
+0 n=5 => odd_sum=9 w_count=4 inner=6
+1 n=0 => odd_sum=0 w_count=0 inner=6
+2 n=6 => odd_sum=9 w_count=5 inner=6
+3 n=1 => odd_sum=1 w_count=1 inner=6
+PASS    conformance/control-flow/continue.st
 ### conformance/control-flow/for_exit.st
 0 n=0 => sum=0 last=0 count=0 down_count=4 down_sum=22
 1 n=-2 => sum=0 last=0 count=0 down_count=4 down_sum=22
@@ -237,11 +207,9 @@ PASS    conformance/data/array_internal.st
 3 k=-8 => sum_x=4 sum_y=60 px=0 copy_y=30
 PASS    conformance/data/array_of_struct.st
 ### conformance/data/defaults.st
-0 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=0 arr=0 pa=0 pb=FALSE
-1 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=0 arr=0 pa=0 pb=FALSE
-FAIL    conformance/data/defaults.st
-        cycle 0 (trace line 18): lo_lim expected 5, got 0
-        cycle 1 (trace line 19): lo_lim expected 5, got 0
+0 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=5 arr=0 pa=0 pb=FALSE
+1 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=5 arr=0 pa=0 pb=FALSE
+PASS    conformance/data/defaults.st
 ### conformance/data/enum.st
 0 pick=-1 => code=1 is_green=FALSE same=TRUE
 1 pick=1 => code=2 is_green=TRUE same=FALSE
@@ -250,6 +218,16 @@ FAIL    conformance/data/defaults.st
 4 pick=0 => code=1 is_green=FALSE same=FALSE
 5 pick=7 => code=1 is_green=FALSE same=TRUE
 PASS    conformance/data/enum.st
+### conformance/data/enum_qualified.st
+0 pick=0 => ccode=3 lcode=2 is_green=FALSE
+1 pick=1 => ccode=2 lcode=1 is_green=TRUE
+2 pick=0 => ccode=2 lcode=1 is_green=TRUE
+3 pick=2 => ccode=1 lcode=0 is_green=FALSE
+PASS    conformance/data/enum_qualified.st
+### conformance/data/long_types.st
+0 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+1 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+PASS    conformance/data/long_types.st
 ### conformance/data/struct_element_copy.st
 0 i=1 k=3 => s1=13 s2=0 s3=0 cs=14
 1 i=3 k=-2 => s1=13 s2=0 s3=28 cs=29
@@ -267,6 +245,11 @@ PASS    conformance/data/struct_init.st
 2 a=0 b=0 => qx=0 qy=0 px=0 area=0
 3 a=100 b=100 => qx=100 qy=100 px=0 area=10000
 PASS    conformance/data/struct_internal.st
+### conformance/data/var_constant.st
+0 x=1 => sum=10 scaled=1000 limit_hit=FALSE period=T#2000ms
+1 x=2 => sum=10 scaled=2000 limit_hit=TRUE period=T#2000ms
+2 x=-3 => sum=10 scaled=-3000 limit_hit=FALSE period=T#2000ms
+PASS    conformance/data/var_constant.st
 ### conformance/edge/f_trig.st
 0 clk=FALSE => q=FALSE
 1 clk=TRUE => q=FALSE
@@ -312,6 +295,17 @@ PASS    conformance/edge/r_trig.st
 9 s=TRUE => q_sr=TRUE q_rs=TRUE
 10 r=TRUE => q_sr=TRUE q_rs=FALSE
 PASS    conformance/edge/sr_rs.st
+### conformance/ops/bcd_conversions.st
+ERROR   conformance/ops/bcd_conversions.st
+        g++ failed:
+prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
+prog.cpp:43:14: error: ‘UINT_TO_BCD_WORD’ was not declared in this scope
+   43 |     TO_BCD = UINT_TO_BCD_WORD(N);
+      |              ^~~~~~~~~~~~~~~~
+prog.cpp:44:16: error: ‘WORD_BCD_TO_UINT’ was not declared in this scope
+   44 |     FROM_BCD = WORD_BCD_TO_UINT(W);
+      |                ^~~~~~~~~~~~~~~~
+
 ### conformance/ops/bit_expr_operands.st
 0 a=16#3C b=16#0F w=16#1234 n=0 => n_xor=16#CC n_and=16#FFCB s_or=16#3F r_xor=16#33 r_w=16#EDCB same=TRUE
 1 a=16#F0 b=16#F0 w=16#0000 n=4 => n_xor=16#FF n_and=16#FFFF s_or=16#00 r_xor=16#FF r_w=16#FFFF same=TRUE
@@ -331,6 +325,10 @@ PASS    conformance/ops/bit_literals.st
 3 b=16#0F m=16#0F w=16#0001 d=16#80000000 n=15 => o_and=16#0F o_or=16#0F o_xor=16#00 o_not=16#F0 w_shl=16#8000 w_shr=16#0000 w_rol=16#8000 w_ror=16#0002 d_shl=16#00000000 d_shr=16#00010000 d_rol=16#00004000 d_ror=16#00010000
 4 b=16#00 m=16#00 w=16#1234 d=16#12345678 n=16 => o_and=16#00 o_or=16#00 o_xor=16#00 o_not=16#FF w_shl=16#0000 w_shr=16#0000 w_rol=16#1234 w_ror=16#1234 d_shl=16#56780000 d_shr=16#00001234 d_rol=16#56781234 d_ror=16#56781234
 PASS    conformance/ops/bit_ops.st
+### conformance/ops/compare_extensible.st
+0 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+1 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+PASS    conformance/ops/compare_extensible.st
 ### conformance/ops/conversions.st
 0 i=100 ip=100 d=-1000 dp=1000 u=30000 ub=30000 => i2d=100 i2u=100 d2i=-1000 d2u=1000 u2i=30000 u2d=30000
 1 i=0 ip=0 d=0 dp=0 u=0 ub=0 => i2d=0 i2u=0 d2i=0 d2u=0 u2i=0 u2d=0
@@ -338,29 +336,13 @@ PASS    conformance/ops/bit_ops.st
 3 i=-1 ip=1 d=-32768 dp=0 u=0 ub=65535 => i2d=-1 i2u=1 d2i=-32768 d2u=0 u2i=0 u2d=65535
 PASS    conformance/ops/conversions.st
 ### conformance/ops/date_time.st
+0 => d_sub=T#259200000ms tod_sub=T#8069500ms dt_sub=T#45001000ms tod_add=T#48600000ms tod_min=T#1800000ms dt_add=T#90000000ms dt_min=T#84600000ms same_d=FALSE same_t=FALSE before=TRUE
+1 => d_sub=T#259200000ms tod_sub=T#8069500ms dt_sub=T#45001000ms tod_add=T#48600000ms tod_min=T#1800000ms dt_add=T#90000000ms dt_min=T#84600000ms same_d=FALSE same_t=FALSE before=TRUE
 FAIL    conformance/ops/date_time.st
-        strucpp failed to compile the program:
-Compiling prog.st...
-
-Compilation failed:
-
-prog.st:29:14: error: Cannot assign TIME_OF_DAY to TIME
-  29 |   tod_add := (TOD#12:00:00 + T#90m) - TOD#00:00:00;
-     |              ^
-
-prog.st:30:14: error: Cannot assign TIME_OF_DAY to TIME
-  30 |   tod_min := (TOD#01:00:00 - T#30m) - TOD#00:00:00;
-     |              ^
-
-prog.st:31:14: error: Cannot assign DATE_AND_TIME to TIME
-  31 |   dt_add  := (DT#2024-02-28-23:00:00 + T#2h) - DT#2024-02-28-00:00:00;
-     |              ^
-
-prog.st:32:14: error: Cannot assign DATE_AND_TIME to TIME
-  32 |   dt_min  := (DT#2024-03-01-00:30:00 - T#1h) - DT#2024-02-29-00:00:00;
-     |              ^
-
-
+        cycle 0 (trace line 25): same_d expected TRUE, got FALSE
+        cycle 0 (trace line 25): same_t expected TRUE, got FALSE
+        cycle 1 (trace line 26): same_d expected TRUE, got FALSE
+        cycle 1 (trace line 26): same_t expected TRUE, got FALSE
 ### conformance/ops/div_call_divisor.st
 0 a=7 => q=3 m=1 calls=2
 1 a=-7 => q=-3 m=-1 calls=4
@@ -368,24 +350,16 @@ prog.st:32:14: error: Cannot assign DATE_AND_TIME to TIME
 PASS    conformance/ops/div_call_divisor.st
 ### conformance/ops/limit_inverted.st
 0 mn=0 x=0 mx=-16 => l=-16
-1 mn=5 x=3 mx=1 => l=5
+1 mn=5 x=3 mx=1 => l=1
 2 mn=5 x=7 mx=1 => l=1
 3 mn=5 x=10 mx=1 => l=1
 4 mn=1 x=3 mx=5 => l=3
-5 mn=-2 x=-9 mx=-5 => l=-2
-FAIL    conformance/ops/limit_inverted.st
-        cycle 1 (trace line 22): l expected 1, got 5
-        cycle 5 (trace line 26): l expected -5, got -2
+5 mn=-2 x=-9 mx=-5 => l=-5
+PASS    conformance/ops/limit_inverted.st
 ### conformance/ops/literals.st
-FAIL    conformance/ops/literals.st
-        strucpp failed to compile the program:
-Compiling prog.st...
-
-Compilation failed:
-
-prog.st:0:0: error: unexpected character: ->#<- at offset: 340, skipped 1 characters.
-
-
+0 => hex=255 bin=170 oct=15 under=1000000 typed=-5 neg=-16 tu=65535 dh=2147483647
+1 => hex=255 bin=170 oct=15 under=1000000 typed=-5 neg=-16 tu=65535 dh=2147483647
+PASS    conformance/ops/literals.st
 ### conformance/ops/lreal_precision.st
 0 a=0.1 b=0.2 => sum=0.30000000000000004 quot=0.5 prod=0.020000000000000004 sq=0.31622776601683794 big=1000000000000001
 1 a=1.0 b=3.0 => sum=4 quot=0.33333333333333331 prod=3 sq=1 big=1000000000000001
@@ -393,46 +367,22 @@ prog.st:0:0: error: unexpected character: ->#<- at offset: 340, skipped 1 charac
 3 a=1.0E16 b=1.0 => sum=10000000000000000 quot=10000000000000000 prod=10000000000000000 sq=100000000 big=1000000000000001
 PASS    conformance/ops/lreal_precision.st
 ### conformance/ops/minmax_ext_expr.st
-ERROR   conformance/ops/minmax_ext_expr.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:20: error: no matching function for call to ‘MAX(int, strucpp::IEC_INT&, strucpp::IEC_INT&)’
-   43 |     MAX_FIRST = MAX(A * 2, B, C);
-      |                 ~~~^~~~~~~~~~~~~
-In file included from prog.hpp:11,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note: candidate: ‘template<class T, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > T strucpp::MAX(T, T)’
-  389 | inline T MAX(T a, T b) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note:   template argument deduction/substitution failed:
-prog.cpp:43:20: note:   deduced conflicting types for parameter ‘T’ (‘int’ and ‘strucpp::IECVar<short int>’)
-   43 |     MAX_FIRST = MAX(A * 2, B, C);
-      |                 ~~~^~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:416:13: note: candidate: ‘template<class T, class U, typename std::enable_if<(! std::is_same<typename std::decay<_Tp>::type, typename std::decay<_Tp2>::type>::value), int>::type <anonymous> > auto strucpp::MAX(T, U)’
-  416 | inline auto MAX(T a, U b) noexcept {
-      |             ^~~
-<strucpp-runtime>/iec_std_lib.hpp:416:13: note:   template argument deduction/substitution failed:
-prog.cpp:43:20: note:   candidate expects 2 arguments, 3 provided
-   43 |     MAX_FIRST = MAX(A * 2, B, C);
-      |                 ~~~^~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:1368:13: note: candidate: ‘template<class T, class U, class ... Args, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > auto strucpp::MAX(T, T, U, Args ...)’
- 1368 | inline auto MAX(T first, T second, U third, Args... rest) noexcept {
-      |             ^~~
-<strucpp-runtime>/iec_std_lib.hpp:1368:13: note:   template argument deduction/substitution failed:
-prog.cpp:43:20: note:   deduced conflicting types for parameter ‘T’ (‘int’ and ‘strucpp::IECVar<short int>’)
-   43 |     MAX_FIRST = MAX(A * 2, B, C);
-      |                 ~~~^~~~~~~~~~~~~
-prog.cpp:44:21: error: no matching function for call to ‘MAX(strucpp::IEC_INT&, int, strucpp::IEC_INT&)’
-   44 |     MAX_SECOND = MAX(B, A * 2, C);
-      |                  ~~~^~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note: candidate: ‘template<class T, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > T strucpp::MAX(T, T)’
-  389 | inline T MAX(T a, T b) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note:   template argument deduction/substitution failed:
-prog.cpp:44:21: note:   deduced conflicting types for parameter ‘T’ (‘strucpp::IECVar<short int>’ and ‘int’)
-   44 |     MAX_SECOND = MAX(B, A * 2, C);
-      |                  ~~~^~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:416:13: note: candidate: ‘template<class T, class U, typename std::enable_if<(! std::is_same<typename std::decay<_Tp>::type, typename std::decay<_Tp2>::type>::value), int>::type <anonymous> > auto strucpp::MAX(T, 
+0 a=3 b=7 => max_first=7 max_second=7 max_last=7 min_first=-7 min_second=-7 min_last=-7
+1 a=-5 b=2 => max_first=2 max_second=2 max_last=2 min_first=-15 min_second=-15 min_last=-15
+2 a=8 b=-3 => max_first=16 max_second=16 max_last=16 min_first=-2 min_second=-2 min_last=-2
+PASS    conformance/ops/minmax_ext_expr.st
+### conformance/ops/mod_negative.st
+0 a=7 b=2 ad=7 bd=2 => q=3 m=1 qd=3 md=1
+1 a=-7 b=2 ad=-7 bd=2 => q=-3 m=-1 qd=-3 md=-1
+2 a=7 b=-2 ad=7 bd=-2 => q=-3 m=1 qd=-3 md=1
+3 a=-7 b=-2 ad=-7 bd=-2 => q=3 m=-1 qd=3 md=-1
+4 a=-6 b=3 ad=-6 bd=3 => q=-2 m=0 qd=-2 md=0
+5 a=-1 b=5 ad=-1 bd=5 => q=0 m=-1 qd=0 md=-1
+PASS    conformance/ops/mod_negative.st
+### conformance/ops/move.st
+0 i=4 b=FALSE k=4.0 => mi=4 mr=10 mb=TRUE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+1 i=-3 b=TRUE k=-3.0 => mi=-3 mr=-7.5 mb=FALSE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+PASS    conformance/ops/move.st
 ### conformance/ops/mux_nested_selector.st
 0 k=0 => r=20 u=30
 1 k=1 => r=30 u=20
@@ -497,21 +447,10 @@ PASS    conformance/ops/real_power.st
 4 b=16#00 w=16#0010 => b_back=16#00 b_rol=16#00 w_back=16#0000 w_ror=16#0010 b_or=16#44
 PASS    conformance/ops/shl_width.st
 ### conformance/ops/std_formal_order.st
-0 i0=5 g=TRUE => l1=5 l2=10 s1=10 m1=300 x1=2
-1 i0=-4 g=FALSE => l1=0 l2=10 s1=10 m1=300 x1=2
-2 i0=42 g=TRUE => l1=10 l2=0 s1=10 m1=300 x1=2
-FAIL    conformance/ops/std_formal_order.st
-        cycle 0 (trace line 20): l2 expected 5, got 10
-        cycle 0 (trace line 20): s1 expected 20, got 10
-        cycle 0 (trace line 20): m1 expected 200, got 300
-        cycle 0 (trace line 20): x1 expected 3, got 2
-        cycle 1 (trace line 21): l2 expected 0, got 10
-        cycle 1 (trace line 21): m1 expected 200, got 300
-        cycle 1 (trace line 21): x1 expected 3, got 2
-        cycle 2 (trace line 22): l2 expected 10, got 0
-        cycle 2 (trace line 22): s1 expected 20, got 10
-        cycle 2 (trace line 22): m1 expected 200, got 300
-        cycle 2 (trace line 22): x1 expected 3, got 2
+0 i0=5 g=TRUE => l1=5 l2=5 s1=20 m1=200 x1=3
+1 i0=-4 g=FALSE => l1=0 l2=0 s1=10 m1=200 x1=3
+2 i0=42 g=TRUE => l1=10 l2=10 s1=20 m1=200 x1=3
+PASS    conformance/ops/std_formal_order.st
 ### conformance/ops/std_functions.st
 0 a=-5 b=3 c=9 k=0 g=FALSE da=-100000 db=7 => o_abs=5 o_min=-5 o_max=3 o_limit=3 o_sel=-5 o_mux=-5 d_abs=100000 d_min=-100000
 1 a=12 b=-4 c=20 k=1 g=TRUE da=2147483647 db=-2147483648 => o_abs=12 o_min=-4 o_max=12 o_limit=12 o_sel=-4 o_mux=-4 d_abs=2147483647 d_min=-2147483648
@@ -520,39 +459,11 @@ FAIL    conformance/ops/std_formal_order.st
 4 a=-32767 b=-32767 c=-32767 k=0 g=FALSE da=5 db=5 => o_abs=32767 o_min=-32767 o_max=-32767 o_limit=-32767 o_sel=-32767 o_mux=-32767 d_abs=5 d_min=5
 PASS    conformance/ops/std_functions.st
 ### conformance/ops/std_functions_expr.st
-ERROR   conformance/ops/std_functions_expr.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:12: error: no matching function for call to ‘MUX(strucpp::IEC_INT&, strucpp::IECVar<short int>, int, strucpp::IECVar<short int>)’
-   43 |     M = MUX(K, A + B, A * 2, MAX(A, B));
-      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from prog.hpp:11,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_std_lib.hpp:469:10: note: candidate: ‘template<class T> T strucpp::MUX(IEC_INT, T)’
-  469 | inline T MUX([[maybe_unused]] IEC_INT k, T in0) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:469:10: note:   template argument deduction/substitution failed:
-prog.cpp:43:12: note:   candidate expects 2 arguments, 4 provided
-   43 |     M = MUX(K, A + B, A * 2, MAX(A, B));
-      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:474:10: note: candidate: ‘template<class T, class ... Args> T strucpp::MUX(IEC_INT, T, T, Args ...)’
-  474 | inline T MUX(IEC_INT k, T in0, T in1, Args... rest) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:474:10: note:   template argument deduction/substitution failed:
-prog.cpp:43:12: note:   deduced conflicting types for parameter ‘T’ (‘strucpp::IECVar<short int>’ and ‘int’)
-   43 |     M = MUX(K, A + B, A * 2, MAX(A, B));
-      |         ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-prog.cpp:48:16: error: no matching function for call to ‘NOT(int)’
-   48 |     N_AND = NOT(((A < B)) & ((B < 10)));
-      |             ~~~^~~~~~~~~~~~~~~~~~~~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:1298:10: note: candidate: ‘template<class T, typename std::enable_if<is_any_bit_v<T>, int>::type <anonymous> > T strucpp::NOT(T)’
- 1298 | inline T NOT(T value) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:1298:10: note:   template argument deduction/substitution failed:
-<strucpp-runtime>/iec_std_lib.hpp:1297:45: error: no type named ‘type’ in ‘struct std::enable_if<false, int>’
- 1297 | template<typename T, enable_if_any_bit<T> = 0>
-      |                                             ^
-
+0 k=0 a=3 b=5 p=TRUE q=FALSE => m=8 s=2 n_eq=TRUE n_xor=FALSE n_cmp=FALSE n_and=FALSE
+1 k=1 a=3 b=5 p=TRUE q=TRUE => m=6 s=2 n_eq=TRUE n_xor=TRUE n_cmp=FALSE n_and=FALSE
+2 k=2 a=7 b=5 p=FALSE q=TRUE => m=7 s=2 n_eq=TRUE n_xor=FALSE n_cmp=TRUE n_and=TRUE
+3 k=2 a=5 b=5 p=FALSE q=FALSE => m=5 s=0 n_eq=FALSE n_xor=TRUE n_cmp=FALSE n_and=TRUE
+PASS    conformance/ops/std_functions_expr.st
 ### conformance/ops/std_functions_ext.st
 0 a=1 b=2 c=3 g=FALSE => max3=3 min3=1 add3=6 mul3=6 lim=2 selv=1
 1 a=-7 b=-7 c=10 g=TRUE => max3=10 min3=-7 add3=-4 mul3=490 lim=-7 selv=-7
@@ -591,24 +502,53 @@ PASS    conformance/ops/time_mul.st
 5 r=-0.99 => t=0
 6 r=100.0 => t=100
 PASS    conformance/ops/trunc.st
-### conformance/pou/fb_en_eno.st
-ERROR   conformance/pou/fb_en_eno.st
-        g++ failed:
-In file included from prog.cpp:4:
-prog.hpp:75:20: error: redeclaration of ‘strucpp::IEC_BOOL strucpp::COUNT::ENO’
-   75 |     IEC_BOOL ENO = true;
-      |                    ^~~~
-prog.hpp:71:14: note: previous declaration ‘strucpp::IEC_BOOL strucpp::COUNT::ENO’
-   71 |     IEC_BOOL ENO;
-      |              ^~~
-In file included from driver.cpp:9:
-prog.hpp:75:20: error: redeclaration of ‘strucpp::IEC_BOOL strucpp::COUNT::ENO’
-   75 |     IEC_BOOL ENO = true;
-      |                    ^~~~
-prog.hpp:71:14: note: previous declaration ‘strucpp::IEC_BOOL strucpp::COUNT::ENO’
-   71 |     IEC_BOOL ENO;
-      |              ^~~
+### conformance/pou/fb_edge_inputs.st
+FAIL    conformance/pou/fb_edge_inputs.st
+        strucpp failed to compile the program:
+Compiling prog.st...
 
+Compilation failed:
+
+prog.st:9:14: error: Expected `Semicolon`, found identifier `R_EDGE`.
+   9 |     r : BOOL R_EDGE;
+     |              ^
+     | note: Variable declarations look like `name : TYPE := initialValue;` inside a VAR / VAR_INPUT / VAR_OUTPUT block.
+
+prog.st:9:20: error: Expected `Colon`, found `;`.
+   9 |     r : BOOL R_EDGE;
+     |                    ^
+     | note: Variable declarations look like `name : TYPE := initialValue;` inside a VAR / VAR_INPUT / VAR_OUTPUT block.
+
+prog.st:10:5: error: Unexpected identifier `F` after `;` while parsing a statement.
+  10 |     f : BOOL F_EDGE;
+     |     ^
+     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
+
+prog.st:10:5: error: Expected `END_FUNCTION_BLOCK`, found identifier `F`.
+  10 |     f : BOOL F_EDGE;
+     |     ^
+
+prog.st:12:3: error: Unexpected `VAR_OUTPUT` after `END_VAR` while parsing the program.
+  12 |   VAR_OUTPUT
+     |   ^
+
+
+### conformance/pou/fb_en_eno.st
+0 run_it=TRUE inc=5 => total=5 done=TRUE
+1 run_it=FALSE => total=10 done=TRUE
+2 inc=100 => total=110 done=TRUE
+3 run_it=TRUE => total=210 done=TRUE
+4 inc=-5 => total=205 done=TRUE
+5 run_it=FALSE => total=200 done=TRUE
+FAIL    conformance/pou/fb_en_eno.st
+        cycle 1 (trace line 22): total expected 5, got 10
+        cycle 1 (trace line 22): done expected FALSE, got TRUE
+        cycle 2 (trace line 23): total expected 5, got 110
+        cycle 2 (trace line 23): done expected FALSE, got TRUE
+        cycle 3 (trace line 24): total expected 105, got 210
+        cycle 4 (trace line 25): total expected 100, got 205
+        cycle 5 (trace line 26): total expected 100, got 200
+        cycle 5 (trace line 26): done expected FALSE, got TRUE
 ### conformance/pou/fb_in_out.st
 0 inc=5 => total=5 p=2 q=1 ok=TRUE
 1 inc=3 => total=8 p=1 q=2 ok=TRUE
@@ -651,13 +591,10 @@ PASS    conformance/pou/fb_method.st
 PASS    conformance/pou/fb_two_instances.st
 ### conformance/pou/fb_var_temp.st
 0 x=3 => y=3
-1 x=4 => y=7
-2 x=0 => y=7
-3 x=-5 => y=2
-FAIL    conformance/pou/fb_var_temp.st
-        cycle 1 (trace line 15): y expected 4, got 7
-        cycle 2 (trace line 16): y expected 0, got 7
-        cycle 3 (trace line 17): y expected -5, got 2
+1 x=4 => y=4
+2 x=0 => y=0
+3 x=-5 => y=-5
+PASS    conformance/pou/fb_var_temp.st
 ### conformance/pou/function_call.st
 0 x=5 d=1 => y=5 e=11
 1 x=50 d=-4 => y=10 e=96
@@ -708,96 +645,13 @@ PASS    conformance/pou/output_array_element.st
 2 i=2 x=5 => q=1 q2=1 py=1 e1=2 e2=2 e3=3
 PASS    conformance/pou/output_struct_field.st
 ### conformance/strings/compare.st
-ERROR   conformance/strings/compare.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:48:12: error: no match for ‘operator<’ (operand types are ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} and ‘const char [2]’)
-   48 |     L4 = E < "a";
-      |          ~ ^ ~~~
-      |          |   |
-      |          |   const char [2]
-      |          strucpp::IEC_STRING {aka strucpp::IECStringVar<254>}
-In file included from prog.hpp:7,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_var.hpp:438:13: note: candidate: ‘template<class T> bool strucpp::operator<(const IECVar<T>&, const IECVar<T>&)’
-  438 | inline bool operator<(const IECVar<T>& a, const IECVar<T>& b) noexcept {
-      |             ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:438:13: note:   template argument deduction/substitution failed:
-prog.cpp:48:14: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   48 |     L4 = E < "a";
-      |              ^~~
-<strucpp-runtime>/iec_var.hpp:462:34: note: candidate: ‘template<class T> bool strucpp::operator<(const IECVar<T>&, T)’
-  462 | template<typename T> inline bool operator<(const IECVar<T>& a, T b) noexcept { return a.get() < b; }
-      |                                  ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:462:34: note:   template argument deduction/substitution failed:
-prog.cpp:48:14: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   48 |     L4 = E < "a";
-      |              ^~~
-<strucpp-runtime>/iec_var.hpp:463:34: note: candidate: ‘template<class T> bool strucpp::operator<(T, const IECVar<T>&)’
-  463 | template<typename T> inline bool operator<(T a, const IECVar<T>& b) noexcept { return a < b.get(); }
-      |                                  ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:463:34: note:   template argument deduction/substitution failed:
-prog.cpp:48:14: note:   mismatched types ‘const strucpp::IECVar<T>’ and ‘const char [2]’
-   48 |     L4 = E < "a";
-      |              ^~~
-In file included from <strucpp-runtime>/iec_std_lib.hpp:27,
-                 from prog.hpp:11:
-<strucpp-runtime>/iec_string.hpp:595:13: note: candidate: ‘template<long unsigned int Len1, long unsigned int Len2> bool strucpp::operator<(const IECStringVar<Len1>&, const IECStringVar<Len2>&)’
-  595 | inline bool operator<(const IECStringVar<Len1>& a, const IECStringVar<Len2>& b) noexcept {
-      |             ^~~~~~~~
-<strucpp-runtime>/iec_string.hpp:595:13: note:   template argument deduction/substitution failed:
-prog.cpp:48:14: note:   mismatched types ‘const strucpp::IECStringVar<Len2>’ and ‘const char [2]’
-   48 |     L4 = E < "a";
-      |              ^~~
-<strucpp-runtime>/iec_string.hpp:600:13: note: candidate: ‘template<long unsigned int Len1, long unsigned int Len2> bool strucpp::operator<(const IECString<MaxLen>&, const IECStringVar<Len2>&)’
-  600 | inline bool operator<(const IECString<Len1>& a, const IECStringVar<Len2>& b) no
+0 => e1=TRUE e2=FALSE l1=TRUE l2=TRUE l3=TRUE l4=TRUE g1=TRUE n1=TRUE
+1 => e1=TRUE e2=FALSE l1=TRUE l2=TRUE l3=TRUE l4=TRUE g1=TRUE n1=TRUE
+PASS    conformance/strings/compare.st
 ### conformance/strings/compare_le_ge.st
-ERROR   conformance/strings/compare_le_ge.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:13: error: no match for ‘operator<=’ (operand types are ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} and ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’})
-   43 |     LE1 = A <= B;
-      |           ~ ^~ ~
-      |           |    |
-      |           |    IECStringVar<[...]>
-      |           IECStringVar<[...]>
-In file included from prog.hpp:7,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_var.hpp:448:13: note: candidate: ‘template<class T> bool strucpp::operator<=(const IECVar<T>&, const IECVar<T>&)’
-  448 | inline bool operator<=(const IECVar<T>& a, const IECVar<T>& b) noexcept {
-      |             ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:448:13: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   43 |     LE1 = A <= B;
-      |                ^
-<strucpp-runtime>/iec_var.hpp:466:34: note: candidate: ‘template<class T> bool strucpp::operator<=(const IECVar<T>&, T)’
-  466 | template<typename T> inline bool operator<=(const IECVar<T>& a, T b) noexcept { return a.get() <= b; }
-      |                                  ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:466:34: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   43 |     LE1 = A <= B;
-      |                ^
-<strucpp-runtime>/iec_var.hpp:467:34: note: candidate: ‘template<class T> bool strucpp::operator<=(T, const IECVar<T>&)’
-  467 | template<typename T> inline bool operator<=(T a, const IECVar<T>& b) noexcept { return a <= b.get(); }
-      |                                  ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:467:34: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   43 |     LE1 = A <= B;
-      |                ^
-prog.cpp:44:13: error: no match for ‘operator<=’ (operand types are ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} and ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’})
-   44 |     LE2 = A <= D;
-      |           ~ ^~ ~
-      |           |    |
-      |           |    IECStringVar<[...]>
-      |           IECStringVar<[...]>
-<strucpp-runtime>/iec_var.hpp:448:13: note: candidate: ‘template<class T> bool strucpp::operator<=(const IECVar<T>&, const IECVar<T>&)’
-  448 | inline bool operator<=(const IECVar<T>& a, const IECVar<T>& b) noexcept {
-      |             ^~~~~~~~
-<strucpp-runtime>/iec_var.hpp:448:13: note:   template argument deduction/substitution failed:
-prog.cpp:44:16: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECVar<T>’
-   44 |     LE2 = A <= D;
-      |                ^
-<strucpp-runtime
+0 => le1=TRUE le2=TRUE le3=FALSE ge1=FALSE ge2=TRUE ge3=TRUE
+1 => le1=TRUE le2=TRUE le3=FALSE ge1=FALSE ge2=TRUE ge3=TRUE
+PASS    conformance/strings/compare_le_ge.st
 ### conformance/strings/compare_prefix.st
 0 => eq1=FALSE eq2=FALSE eq3=TRUE ne1=TRUE ne2=TRUE ne3=FALSE
 1 => eq1=FALSE eq2=FALSE eq3=TRUE ne1=TRUE ne2=TRUE ne3=FALSE
@@ -809,182 +663,59 @@ PASS    conformance/strings/compare_prefix.st
 3 push=TRUE => acc='xxx' n=3 copy='abzzz'
 PASS    conformance/strings/concat_assign.st
 ### conformance/strings/concat_ext.st
-ERROR   conformance/strings/concat_ext.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:21: error: no matching function for call to ‘CONCAT(strucpp::IEC_STRING&, strucpp::IEC_STRING&, strucpp::IEC_STRING&)’
-   43 |     JOINED3 = CONCAT(A, B, C);
-      |               ~~~~~~^~~~~~~~~
-In file included from <strucpp-runtime>/iec_std_lib.hpp:27,
-                 from prog.hpp:11,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_string.hpp:658:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2> strucpp::IECString<((MaxLen1 > MaxLen2) ? MaxLen1 :  MaxLen2)> strucpp::CONCAT(const IECString<MaxLen>&, const IECString<Len2>&)’
-  658 | CONCAT(const IECString<MaxLen1>& s1, const IECString<MaxLen2>& s2) noexcept {
-      | ^~~~~~
-<strucpp-runtime>/iec_string.hpp:658:1: note:   template argument deduction/substitution failed:
-prog.cpp:43:21: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECString<MaxLen>’
-   43 |     JOINED3 = CONCAT(A, B, C);
-      |               ~~~~~~^~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:668:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2, class ... Args> auto strucpp::CONCAT(const IECString<MaxLen>&, const IECString<Len2>&, const Args& ...)’
-  668 | CONCAT(const IECString<MaxLen1>& s1, const IECString<MaxLen2>& s2, const Args&... rest) noexcept {
-      | ^~~~~~
-<strucpp-runtime>/iec_string.hpp:668:1: note:   template argument deduction/substitution failed:
-prog.cpp:43:21: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECString<MaxLen>’
-   43 |     JOINED3 = CONCAT(A, B, C);
-      |               ~~~~~~^~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:755:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2> strucpp::IECString<((MaxLen1 > MaxLen2) ? MaxLen1 :  MaxLen2)> strucpp::CONCAT(const IECStringVar<Len1>&, const IECStringVar<Len2>&)’
-  755 | CONCAT(const IECStringVar<MaxLen1>& s1, const IECStringVar<MaxLen2>& s2) noexcept {
-      | ^~~~~~
-<strucpp-runtime>/iec_string.hpp:755:1: note:   template argument deduction/substitution failed:
-prog.cpp:43:21: note:   candidate expects 2 arguments, 3 provided
-   43 |     JOINED3 = CONCAT(A, B, C);
-      |               ~~~~~~^~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:761:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2> strucpp::IECString<((MaxLen1 > MaxLen2) ? MaxLen1 :  MaxLen2)> strucpp::CONCAT(const IECStringVar<Len1>&, const IECString<Len2>&)’
-  761 | CONCAT(const IECStringVar<MaxLen1>& s1, const IECString<MaxLen2>& s2) noexcept {
-      | ^~~~~~
-<strucpp-runtime>/iec_string.hpp:761:1: note:   template argument deduction/substitution failed:
-prog.cpp:43:21: note:   ‘strucpp::IEC_STRING’ {aka ‘strucpp::IECStringVar<254>’} is not derived from ‘const strucpp::IECString<Len2>’
-   43 |     JOINED3 = CONCAT(A, B, C);
-      |               ~~~~~~^~~~~~~~~
-<st
-### conformance/strings/declared_length.st
-FAIL    conformance/strings/declared_length.st
+FAIL    conformance/strings/concat_ext.st
         strucpp failed to compile the program:
 Compiling prog.st...
 
 Compilation failed:
 
-prog.st:4:14: error: Expected `END_TYPE`, found `[`.
-   4 |   S5 : STRING[5];
-     |              ^
+prog.st:14:27: error: Too many arguments for function 'CONCAT': it takes 2
+  14 |   joined3 := CONCAT(a, b, c);
+     |                           ^
 
-prog.st:9:17: error: Expected `Semicolon`, found `[`.
-   9 |     s3  : STRING[3];
-     |                 ^
-     | note: Variable declarations look like `name : TYPE := initialValue;` inside a VAR / VAR_INPUT / VAR_OUTPUT block.
+prog.st:15:27: error: Too many arguments for function 'CONCAT': it takes 2
+  15 |   joined4 := CONCAT(a, b, c, d);
+     |                           ^
 
-prog.st:10:5: error: Unexpected identifier `S4` after `;` while parsing a statement.
-  10 |     s4  : STRING[4] := 'init';
-     |     ^
-     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
-
-prog.st:10:5: error: Expected `END_PROGRAM`, found identifier `S4`.
-  10 |     s4  : STRING[4] := 'init';
-     |     ^
+prog.st:15:30: error: Too many arguments for function 'CONCAT': it takes 2
+  15 |   joined4 := CONCAT(a, b, c, d);
+     |                              ^
 
 
+### conformance/strings/declared_length.st
+0 => s3='xyz' s4='init' s5='abcde' n3=3 n4=4 n5=5 cat='xyzi'
+1 => s3='xyz' s4='init' s5='abcde' n3=3 n4=4 n5=5 cat='xyzi'
+FAIL    conformance/strings/declared_length.st
+        cycle 0 (trace line 14): cat expected 'xyzinit', got 'xyzi'
+        cycle 1 (trace line 15): cat expected 'xyzinit', got 'xyzi'
 ### conformance/strings/find_int.st
-0 i0=-11 => m=-11 n=2 c=FALSE d=-3 absent=0
+0 i0=-11 => m=2 n=-11 c=TRUE d=-3 absent=0
 1 i0=7 => m=7 n=2 c=FALSE d=-3 absent=0
-FAIL    conformance/strings/find_int.st
-        cycle 0 (trace line 19): m expected 2, got -11
-        cycle 0 (trace line 19): n expected -11, got 2
-        cycle 0 (trace line 19): c expected TRUE, got FALSE
+PASS    conformance/strings/find_int.st
 ### conformance/strings/functions.st
-ERROR   conformance/strings/functions.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:16: error: no matching function for call to ‘LEN(const char [6])’
-   43 |     O_LEN = LEN("hello");
-      |             ~~~^~~~~~~~~
-In file included from <strucpp-runtime>/iec_std_lib.hpp:27,
-                 from prog.hpp:11,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_string.hpp:629:15: note: candidate: ‘template<long unsigned int MaxLen> size_t strucpp::LEN(const IECString<MaxLen>&)’
-  629 | inline size_t LEN(const IECString<MaxLen>& s) noexcept {
-      |               ^~~
-<strucpp-runtime>/iec_string.hpp:629:15: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   mismatched types ‘const strucpp::IECString<MaxLen>’ and ‘const char [6]’
-   43 |     O_LEN = LEN("hello");
-      |             ~~~^~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:635:15: note: candidate: ‘template<long unsigned int MaxLen> size_t strucpp::LEN(const IECStringVar<Len1>&)’
-  635 | inline size_t LEN(const IECStringVar<MaxLen>& s) noexcept {
-      |               ^~~
-<strucpp-runtime>/iec_string.hpp:635:15: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   mismatched types ‘const strucpp::IECStringVar<Len1>’ and ‘const char [6]’
-   43 |     O_LEN = LEN("hello");
-      |             ~~~^~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:827:15: note: candidate: ‘template<long unsigned int MaxLen> size_t strucpp::LEN(const IECVar<IECString<MaxLen> >&)’
-  827 | inline size_t LEN(const IECVar<IECString<MaxLen>>& s) noexcept {
-      |               ^~~
-<strucpp-runtime>/iec_string.hpp:827:15: note:   template argument deduction/substitution failed:
-prog.cpp:43:16: note:   mismatched types ‘const strucpp::IECVar<strucpp::IECString<MaxLen> >’ and ‘const char [6]’
-   43 |     O_LEN = LEN("hello");
-      |             ~~~^~~~~~~~~
-prog.cpp:44:22: error: no matching function for call to ‘CONCAT(const char [3], const char [3])’
-   44 |     O_CONCAT = CONCAT("ab", "cd");
-      |                ~~~~~~^~~~~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:658:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2> strucpp::IECString<((MaxLen1 > MaxLen2) ? MaxLen1 :  MaxLen2)> strucpp::CONCAT(const IECString<MaxLen>&, const IECString<Len2>&)’
-  658 | CONCAT(const IECString<MaxLen1>& s1, const IECString<MaxLen2>& s2) noexcept {
-      | ^~~~~~
-<strucpp-runtime>/iec_string.hpp:658:1: note:   template argument deduction/substitution failed:
-prog.cpp:44:22: note:   mismatched types ‘const strucpp::IECString<MaxLen>’ and ‘const char [3]’
-   44 |     O_CONCAT = CONCAT("ab", "cd");
-      |                ~~~~~~^~~~~~~~~~~~
-<strucpp-runtime>/iec_string.hpp:668:1: note: candidate: ‘template<long unsigned int MaxLen1, long unsigned int MaxLen2, class ... Args> auto strucpp::CONCAT(const IECString<MaxLen>&, const IECString<Len2>&, const Args& ...)’
-  668 | CONCAT(const IECString<MaxLen1>& s1, const IECString<MaxLen2>& s2, const Args&... r
+0 n=1 => o_len=5 o_concat='abcd' o_left='h' o_right='o' o_mid='e' o_insert='hXXello' o_delete='hllo' o_replace='hYYllo' o_find=3 o_find0=0
+1 n=2 => o_len=5 o_concat='abcd' o_left='he' o_right='lo' o_mid='el' o_insert='heXXllo' o_delete='hlo' o_replace='hYYlo' o_find=3 o_find0=0
+2 n=3 => o_len=5 o_concat='abcd' o_left='hel' o_right='llo' o_mid='ell' o_insert='helXXlo' o_delete='ho' o_replace='hYYo' o_find=3 o_find0=0
+3 n=4 => o_len=5 o_concat='abcd' o_left='hell' o_right='ello' o_mid='ello' o_insert='hellXXo' o_delete='h' o_replace='hYY' o_find=3 o_find0=0
+PASS    conformance/strings/functions.st
 ### conformance/strings/insert_positions.st
-0 pos=1 => inserted='XYabcde'
-1 pos=2 => inserted='aXYbcde'
-2 pos=4 => inserted='abcXYde'
-3 pos=5 => inserted='abcdXYe'
-FAIL    conformance/strings/insert_positions.st
-        cycle 0 (trace line 16): inserted expected 'aXYbcde', got 'XYabcde'
-        cycle 1 (trace line 17): inserted expected 'abXYcde', got 'aXYbcde'
-        cycle 2 (trace line 18): inserted expected 'abcdXYe', got 'abcXYde'
-        cycle 3 (trace line 19): inserted expected 'abcdeXY', got 'abcdXYe'
+0 pos=1 => inserted='aXYbcde'
+1 pos=2 => inserted='abXYcde'
+2 pos=4 => inserted='abcdXYe'
+3 pos=5 => inserted='abcdeXY'
+PASS    conformance/strings/insert_positions.st
 ### conformance/strings/len_int.st
-0 i0=-11 => m=-11 n=3 c=FALSE d=-2
+0 i0=-11 => m=0 n=-11 c=TRUE d=-2
 1 i0=7 => m=7 n=3 c=FALSE d=-2
-FAIL    conformance/strings/len_int.st
-        cycle 0 (trace line 16): m expected 0, got -11
-        cycle 0 (trace line 16): n expected -11, got 3
-        cycle 0 (trace line 16): c expected TRUE, got FALSE
+PASS    conformance/strings/len_int.st
 ### conformance/strings/literals_escapes.st
 0 => s1='abc' s2='' s3='it$'s' s4='$$' s5='a$20b' s6='tab$Tx' s7='nl$Ly' s8='AB' n1=3
 1 => s1='abc' s2='' s3='it$'s' s4='$$' s5='a$20b' s6='tab$Tx' s7='nl$Ly' s8='AB' n1=3
 PASS    conformance/strings/literals_escapes.st
 ### conformance/strings/min_max_limit.st
-ERROR   conformance/strings/min_max_limit.st
-        g++ failed:
-prog.cpp: In member function ‘virtual void strucpp::Program_MAIN::run()’:
-prog.cpp:43:13: error: no matching function for call to ‘MIN(strucpp::IEC_STRING&, strucpp::IEC_STRING&)’
-   43 |     LO = MIN(A, B);
-      |          ~~~^~~~~~
-In file included from prog.hpp:11,
-                 from prog.cpp:4:
-<strucpp-runtime>/iec_std_lib.hpp:398:10: note: candidate: ‘template<class T, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > T strucpp::MIN(T, T)’
-  398 | inline T MIN(T a, T b) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:398:10: note:   template argument deduction/substitution failed:
-<strucpp-runtime>/iec_std_lib.hpp:397:52: error: no type named ‘type’ in ‘struct std::enable_if<false, int>’
-  397 | template<typename T, enable_if_any_elementary<T> = 0>
-      |                                                    ^
-<strucpp-runtime>/iec_std_lib.hpp:425:13: note: candidate: ‘template<class T, class U, typename std::enable_if<(! std::is_same<typename std::decay<_Tp>::type, typename std::decay<_Tp2>::type>::value), int>::type <anonymous> > auto strucpp::MIN(T, U)’
-  425 | inline auto MIN(T a, U b) noexcept {
-      |             ^~~
-<strucpp-runtime>/iec_std_lib.hpp:425:13: note:   template argument deduction/substitution failed:
-<strucpp-runtime>/iec_std_lib.hpp:424:85: error: no type named ‘type’ in ‘struct std::enable_if<false, int>’
-  424 |     std::enable_if_t<!std::is_same<std::decay_t<T>, std::decay_t<U>>::value, int> = 0>
-      |                                                                                     ^
-<strucpp-runtime>/iec_std_lib.hpp:1382:13: note: candidate: ‘template<class T, class U, class ... Args, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > auto strucpp::MIN(T, T, U, Args ...)’
- 1382 | inline auto MIN(T first, T second, U third, Args... rest) noexcept {
-      |             ^~~
-<strucpp-runtime>/iec_std_lib.hpp:1382:13: note:   template argument deduction/substitution failed:
-prog.cpp:43:13: note:   candidate expects at least 3 arguments, 2 provided
-   43 |     LO = MIN(A, B);
-      |          ~~~^~~~~~
-prog.cpp:44:13: error: no matching function for call to ‘MAX(strucpp::IEC_STRING&, strucpp::IEC_STRING&)’
-   44 |     HI = MAX(A, B);
-      |          ~~~^~~~~~
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note: candidate: ‘template<class T, typename std::enable_if<is_any_elementary_v<T>, int>::type <anonymous> > T strucpp::MAX(T, T)’
-  389 | inline T MAX(T a, T b) noexcept {
-      |          ^~~
-<strucpp-runtime>/iec_std_lib.hpp:389:10: note:   template argument deduction/substitution failed:
-<strucpp-runtime>/iec_std_lib.hpp:388:52: error: no type named ‘type’ in ‘struct std::enable_if<false, int>’
-  388 | template<typename T, enable_if_any_elementary<T> = 0>
-      |                                                    ^
-<strucpp-runtime>/iec_std_lib.hpp:416:13: note: candidate: ‘template<class T, class U, typename std::enable_if<(! std::is_same<typename st
+0 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+1 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+PASS    conformance/strings/min_max_limit.st
 ### conformance/timers/tof.st
 0 in=FALSE => q=FALSE et=T#0ms
 1 in=TRUE => q=TRUE et=T#0ms
@@ -1120,37 +851,23 @@ DIFFERS conformance/undefined/real_to_int_ties.st
 2 g=FALSE => a=FALSE o=TRUE n_and=1 n_or=1
 SAME    conformance/undefined/short_circuit.st
 ### conformance/undefined/string_conversions.st
-DIFFERS conformance/undefined/string_conversions.st
-        strucpp failed to compile the program:
-Compiling prog.st...
-
-Compilation failed:
-
-prog.st:0:0: error: unexpected character: ->#<- at offset: 261, skipped 1 characters.
-
+ERROR   conformance/undefined/string_conversions.st
+        g++ failed:
+In file included from prog.hpp:11,
+                 from prog.cpp:4:
+<strucpp-runtime>/iec_std_lib.hpp: In instantiation of ‘ToVal strucpp::detail::iec_convert_value_impl(FromVal, std::false_type) [with ToVal = short int; FromVal = const char*; std::false_type = std::integral_constant<bool, false>]’:
+<strucpp-runtime>/iec_std_lib.hpp:785:49:   required from ‘ToVal strucpp::iec_convert_value(FromVal) [with ToVal = short int; FromVal = const char*]’
+<strucpp-runtime>/iec_std_lib.hpp:797:57:   required from ‘std::enable_if_t<(! std::is_arithmetic<From>::value), To> strucpp::CONVERT(From) [with To = IECVar<short int>; From = const char*; std::enable_if_t<(! std::is_arithmetic<From>::value), To> = IECVar<short int>]’
+<strucpp-runtime>/iec_std_lib.hpp:812:83:   required from ‘strucpp::IEC_INT strucpp::TO_INT(T) [with T = const char*; IEC_INT = IECVar<short int>]’
+prog.cpp:44:18:   required from here
+<strucpp-runtime>/iec_std_lib.hpp:778:12: error: invalid ‘static_cast’ from type ‘const char*’ to type ‘short int’
+  778 |     return static_cast<ToVal>(value);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
 
 ### conformance/undefined/string_truncate.st
-DIFFERS conformance/undefined/string_truncate.st
-        strucpp failed to compile the program:
-Compiling prog.st...
-
-Compilation failed:
-
-prog.st:4:16: error: Expected `Semicolon`, found `[`.
-   4 |     s3 : STRING[3];
-     |                ^
-     | note: Variable declarations look like `name : TYPE := initialValue;` inside a VAR / VAR_INPUT / VAR_OUTPUT block.
-
-prog.st:5:5: error: Unexpected identifier `N3` after `;` while parsing a statement.
-   5 |     n3 : INT;
-     |     ^
-     | note: Statements start with an assignment (`:=`), a function call, or a block keyword (IF / CASE / FOR / WHILE / REPEAT / RETURN / EXIT).  Did you forget `:=` after the identifier?
-
-prog.st:5:5: error: Expected `END_PROGRAM`, found identifier `N3`.
-   5 |     n3 : INT;
-     |     ^
-
-
+0 => s3='abc' n3=3 c2='ab' n2=2
+1 => s3='abc' n3=3 c2='ab' n2=2
+SAME    conformance/undefined/string_truncate.st
 ### conformance/undefined/subrange_out_of_range.st
 0 v=7 => s=7
 1 v=20 => s=20
@@ -1197,5 +914,5 @@ DIFFERS conformance/undefined/ton_pt_change.st
         cycle 10 (trace line 36): et expected T#800ms, got T#200ms
         cycle 11 (trace line 37): et expected T#800ms, got T#200ms
 
-109 tests: 69 pass, 13 fail, 12 same, 6 differs, 9 error
+117 tests: 90 pass, 7 fail, 13 same, 4 differs, 3 error
 exit 1

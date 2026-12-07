@@ -1,14 +1,14 @@
 # Findings: IronPLC behaviours that differ from the standard or from matiec
 
-IronPLC commit `6e40df2` (0.252.0; until 2026-11-06 `5ea0610`, 0.251.0). Every item has a reproducer in
-`conformance/` and the actual output in `notes/evidence/ironplc-run.txt`.
-Classification of the two failing conformant tests: both are **IronPLC
-behaviours**, not harness or test bugs (the same harness passes the other 10
-conformant tests, and the matiec harness passes both tests with the same
-trace files, so the trace files are consistent with a second
-implementation).
+These observations were recorded on IronPLC 6e40df2 (0.252.0) unless
+otherwise stated. On cc3768e (0.259.0), the full suite was rerun with the
+ed.3 dialect; current outputs are in `notes/evidence/ironplc-run.txt`. A
+passing reproducer shows that the observed case no longer fails, but does
+not by itself establish the cause or scope of a fix.
 
 ## 1. TOF produces an off-delay at power-up although IN was never TRUE
+
+**0.259.0 update:** The suite now passes `timers/tof`. The description below is historical.
 
 Reported: https://github.com/ironplc/ironplc/issues/2545
 
@@ -28,6 +28,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2545
 
 ## 2. TP retriggers while IN stays TRUE (free-running oscillator)
 
+**0.259.0 update:** The suite now passes `timers/tp`. The description below is historical.
+
 Reported together with item 3: https://github.com/ironplc/ironplc/issues/2546
 
 - Reproducer: `conformance/timers/tp.st` / `.trace`, cycles 9 to 11 and 16 to 17.
@@ -42,6 +44,8 @@ Reported together with item 3: https://github.com/ironplc/ironplc/issues/2546
   a third state (`STATE = 2`, "set") that is left only when IN is FALSE.
 
 ## 3. TP keeps ET = PT after the pulse when IN is already FALSE
+
+**0.259.0 update:** The suite now passes `timers/tp`. The description below is historical.
 
 - Reproducer: `conformance/timers/tp.st`, cycle 5 (`et` expected `T#0ms`,
   got `T#300ms`).
@@ -73,6 +77,8 @@ Reported together with item 3: https://github.com/ironplc/ironplc/issues/2546
   behaviour explicit.
 
 ## 6. (Resolved 2026-11-02) F_TRIG initial state
+
+**0.259.0 update:** The suite now passes `edge/f_trig`. The description below is historical.
 
 Reported: https://github.com/ironplc/ironplc/issues/2565
 
@@ -141,6 +147,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2565
 
 ## 9. CTD and CTUD of INT wrap at the INT bounds instead of saturating
 
+**0.259.0 update:** The suite now passes `counters/ctd_bounds` and `counters/ctud_bounds`. The description below is historical.
+
 - Reproducer: `conformance/counters/ctd_bounds.st` (LD with PV = -32768,
   then a CD edge: CV = 32767) and `ctud_bounds.st` (LD with PV = 32767,
   then a CU edge: CV = -32768, then -32767).
@@ -155,6 +163,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2565
   Reported there: https://github.com/ironplc/ironplc/issues/2332#issuecomment-6555649250
 
 ## 10. VAR_TEMP in a function block does not compile
+
+**0.259.0 update:** The suite now passes `pou/fb_var_temp`. The description below is historical.
 
 - Reproducer: `conformance/pou/fb_var_temp.st`: `P9999 Capability is not
   implemented (yet!) / Starting value code generation does not support
@@ -186,6 +196,8 @@ Fixed by https://github.com/ironplc/ironplc/pull/2551 (merged; in 0.252.0,
   item 1 at power-up). Recorded as implementation-defined.
 
 ## 13. Assigning a structure to a structure-typed field is not implemented
+
+**0.259.0 update:** The suite now passes `data/struct_internal`. The description below is historical.
 
 Reported: https://github.com/ironplc/ironplc/issues/2550
 
@@ -226,6 +238,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   implementation-defined with IronPLC's trap.
 
 ## 16. REAL_TO_INT and LREAL_TO_DINT truncate toward zero
+
+**0.259.0 update:** The suite now passes `ops/real_conversions`. The description below is historical.
 
 - Reproducer: `conformance/ops/real_conversions.st`: 2.75 -> 2, -2.75 -> -2,
   -0.75 -> 0, 123456.75 -> 123456 (expected 3, -3, -1, 123457).
@@ -269,6 +283,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
 
 ## 20. (Limitation) Edition 3 syntax: a function block body after its METHODs
 
+**0.259.0 update:** The suite now passes `control-flow/continue` and `pou/fb_method`. The description below is historical.
+
 - Reproducers: `control-flow/continue.st` and `pou/fb_method.st`. Both use
   ed.3 additions (7.3.3.4.2, 6.6.3.5); matiec, an ed.2 compiler, has
   CONTINUE but no METHOD; STruC++ has METHOD but no CONTINUE.
@@ -294,6 +310,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
 
 ## 22. (Limitation) Array initialisers with structured elements
 
+**0.259.0 update:** The suite now passes `data/array_of_struct`. The description below is historical.
+
 - Reproducers: `data/array_of_struct.st`, `[(x := 1, y := 10), ...]`, and
   `data/array_2d.st`, `[[10, 20, 30], [40, 50, 60]]` for an array of a named
   array type: both `P0002` at the first `(` or `[` of the initialiser (ed.3
@@ -301,6 +319,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   the same test is accepted (the test fails only on the nested one).
 
 ## 23. (Defect) An input omitted from a formal function call is an error
+
+**0.259.0 update:** The suite now passes `pou/function_input_default`. The description below is historical.
 
 - Reported: https://github.com/ironplc/ironplc/issues/2552
 
@@ -323,6 +343,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
 
 ## 25. (Defect) SHL keeps the bits shifted beyond the width of its input
 
+**0.259.0 update:** The suite now passes `ops/shl_width`. The description below is historical.
+
 - Reported: https://github.com/ironplc/ironplc/issues/2553
 - Reproducer: `ops/shl_width.st`: `SHR(SHL(b, 7), 4)` with `b : BYTE :=
   16#44` gives 16#20 (so `SHL(16#44, 7)` was 16#2200, not 16#00) and
@@ -333,6 +355,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   result of `SHL(IN, N)` has the type of `IN`. Found by `tools/fuzz`.
 
 ## 26. (Defect) An untyped based literal is ANY_INT, not usable as a bit string
+
+**0.259.0 update:** The suite now passes `ops/bit_literals`. The description below is historical.
 
 - Reported: https://github.com/ironplc/ironplc/issues/2554
 - Reproducer: `ops/bit_literals.st`: `ob := 16#A5` with `ob : BYTE` is
@@ -346,6 +370,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   by `tools/fuzz`.
 
 ## 27. (Defect) MIN, MAX and LIMIT do not accept TIME or STRING
+
+**0.259.0 update:** The suite now passes `ops/time_functions` and `strings/min_max_limit`. The description below is historical.
 
 - Reported: https://github.com/ironplc/ironplc/issues/2555
 - Reproducer: `ops/time_functions.st`: `MIN(a, b)` with `a, b : TIME` is
@@ -367,6 +393,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   `ANY_ELEMENTARY`. Not rerun yet: the pin is unchanged.
 
 ## 28. (Defect) CONCAT accepts only two inputs
+
+**0.259.0 update:** The suite now passes `strings/concat_ext`. The description below is historical.
 
 - Reported: https://github.com/ironplc/ironplc/issues/2624 (2026-11-17). Reproducer:
   `conformance/strings/concat_ext.st` / `.trace`.
@@ -410,6 +438,8 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   `struct_calls`).
 
 ## 30. (Limitation) A whole element of an array of structures cannot be assigned
+
+**0.259.0 update:** The suite now passes `data/struct_element_copy`. The description below is historical.
 
 - Upstream: https://github.com/ironplc/ironplc/issues/1471 (open, not ours).
 - Reproducer: `conformance/data/struct_element_copy.st` / `.trace`.

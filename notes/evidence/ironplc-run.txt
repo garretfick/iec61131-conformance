@@ -11,7 +11,7 @@ error[P9999]: Capability is not implemented (yet!)
   │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
   │
   = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -28,7 +28,7 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -51,7 +51,7 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -68,7 +68,7 @@ error[P9999]: Capability is not implemented (yet!)
   │         ^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
   │
   = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -164,15 +164,11 @@ PASS    conformance/counters/ctd.st
 0 cd=FALSE ld=FALSE => q=TRUE cv=0
 1 ld=TRUE => q=TRUE cv=-32768
 2 ld=FALSE => q=TRUE cv=-32768
-3 cd=TRUE => q=TRUE cv=32767
-4 cd=FALSE => q=TRUE cv=32767
-5 cd=TRUE => q=TRUE cv=32766
-6 cd=FALSE => q=TRUE cv=32766
-FAIL    conformance/counters/ctd_bounds.st
-        cycle 3 (trace line 19): cv expected -32768, got 32767
-        cycle 4 (trace line 20): cv expected -32768, got 32767
-        cycle 5 (trace line 21): cv expected -32768, got 32766
-        cycle 6 (trace line 22): cv expected -32768, got 32766
+3 cd=TRUE => q=TRUE cv=-32768
+4 cd=FALSE => q=TRUE cv=-32768
+5 cd=TRUE => q=TRUE cv=-32768
+6 cd=FALSE => q=TRUE cv=-32768
+PASS    conformance/counters/ctd_bounds.st
 ### conformance/counters/ctu.st
 0 cu=FALSE r=FALSE => q=FALSE cv=0
 1 cu=TRUE => q=FALSE cv=1
@@ -215,23 +211,15 @@ PASS    conformance/counters/ctud.st
 0 cu=FALSE cd=FALSE r=FALSE ld=FALSE => qu=FALSE qd=TRUE cv=0
 1 ld=TRUE => qu=TRUE qd=FALSE cv=32767
 2 ld=FALSE => qu=TRUE qd=FALSE cv=32767
-3 cu=TRUE => qu=TRUE qd=FALSE cv=-32768
-4 cu=FALSE => qu=TRUE qd=FALSE cv=-32768
-5 cu=TRUE => qu=TRUE qd=FALSE cv=-32767
-6 cu=FALSE cd=TRUE => qu=TRUE qd=FALSE cv=-32768
-7 cd=FALSE => qu=TRUE qd=FALSE cv=-32768
-8 cu=TRUE => qu=TRUE qd=FALSE cv=-32767
+3 cu=TRUE => qu=TRUE qd=FALSE cv=32767
+4 cu=FALSE => qu=TRUE qd=FALSE cv=32767
+5 cu=TRUE => qu=TRUE qd=FALSE cv=32767
+6 cu=FALSE cd=TRUE => qu=FALSE qd=FALSE cv=32766
+7 cd=FALSE => qu=FALSE qd=FALSE cv=32766
+8 cu=TRUE => qu=TRUE qd=FALSE cv=32767
 9 cu=FALSE r=TRUE => qu=FALSE qd=TRUE cv=0
 10 r=FALSE => qu=FALSE qd=TRUE cv=0
-FAIL    conformance/counters/ctud_bounds.st
-        cycle 3 (trace line 20): cv expected 32767, got -32768
-        cycle 4 (trace line 21): cv expected 32767, got -32768
-        cycle 5 (trace line 22): cv expected 32767, got -32767
-        cycle 6 (trace line 23): qu expected FALSE, got TRUE
-        cycle 6 (trace line 23): cv expected 32766, got -32768
-        cycle 7 (trace line 24): qu expected FALSE, got TRUE
-        cycle 7 (trace line 24): cv expected 32766, got -32768
-        cycle 8 (trace line 25): cv expected 32767, got -32767
+PASS    conformance/counters/ctud_bounds.st
 ### conformance/data/array_2d.st
 FAIL    conformance/data/array_2d.st
         ironplcc failed to compile the program:
@@ -239,9 +227,9 @@ error[P0002]: Syntax error
    ┌─ <root>/conformance/data/array_2d.st:21:32
    │
 21 │     a : ARRAY[0..1] OF ROW := [[10, 20, 30], [40, 50, 60]];
-   │                                ^ Expected "..." (double byte string) | ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | '+' | '-' | '...' (single byte string) | 'ANY' | 'ANY_BIT' | 'ANY_DATE' | 'ANY_DERIVED' | 'ANY_ELEMENTARY' | 'ANY_INT' | 'ANY_MAGNITUDE' | 'ANY_NUM' | 'ANY_REAL' | 'ANY_STRING' | 'BOOL' | 'BYTE' | 'DATE' | 'D' | 'DATE_AND_TIME' | 'DT' | 'DINT' | 'DWORD' | 'FALSE' | 'F_EDGE' | 'INT' | 'LDATE' | 'LDATE_AND_TIME' | 'LDT' | 'LINT' | 'LREAL' | 'LTIME' | 'LTIME_OF_DAY' | 'LTOD' | 'LWORD' | 'ON' | 'REAL' | 'R_EDGE' | 'SINT' | 'STEP' | 'STRING' | 'TIME' | 'TIME_OF_DAY' | 'TOD' | 'TRUE' | 'UDINT' | 'UINT' | 'ULINT' | 'USINT' | 'WORD' | 'WSTRING' | '\n' (new line) | ']' | '{ ... }' (pragma) | (fixed point) | (floating point) | (identifier) | 16#[0-9A-F][0-9A-F_]* (hexadecimal bit string) | 2#[0-1][0-1]* (binary bit string) | 8#[0-7][0-7]* (octal bit string) | D | T | [0-9][0-9_]* (integer). Found text '[' that matched token '['
+   │                                ^ Expected "..." (double byte string) | ' ' (space) | '\t' (tab) | '(' | '(* ... *)' (comment) | '+' | '-' | '...' (single byte string) | 'ANY' | 'ANY_BIT' | 'ANY_DATE' | 'ANY_DERIVED' | 'ANY_ELEMENTARY' | 'ANY_INT' | 'ANY_MAGNITUDE' | 'ANY_NUM' | 'ANY_REAL' | 'ANY_STRING' | 'BOOL' | 'BYTE' | 'DATE' | 'D' | 'DATE_AND_TIME' | 'DT' | 'DINT' | 'DWORD' | 'FALSE' | 'F_EDGE' | 'INT' | 'LDATE' | 'LDATE_AND_TIME' | 'LDT' | 'LINT' | 'LREAL' | 'LTIME' | 'LTIME_OF_DAY' | 'LTOD' | 'LWORD' | 'ON' | 'REAL' | 'R_EDGE' | 'SINT' | 'STEP' | 'STRING' | 'TIME' | 'TIME_OF_DAY' | 'TOD' | 'TRUE' | 'UDINT' | 'UINT' | 'ULINT' | 'USINT' | 'WORD' | 'WSTRING' | '\n' (new line) | ']' | '{ ... }' (pragma) | (fixed point) | (floating point) | (identifier) | 16#[0-9A-F][0-9A-F_]* (hexadecimal bit string) | 2#[0-1][0-1]* (binary bit string) | 8#[0-7][0-7]* (octal bit string) | D | T | [0-9][0-9_]* (integer). Found text '[' that matched token '['
    │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.259.0&channel=cli
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -257,18 +245,11 @@ PASS    conformance/data/array_init.st
 4 idx=4 val=0 => sum=101 at_idx=0 lo=1 hi=0
 PASS    conformance/data/array_internal.st
 ### conformance/data/array_of_struct.st
-FAIL    conformance/data/array_of_struct.st
-        ironplcc failed to compile the program:
-error[P0002]: Syntax error
-   ┌─ <root>/conformance/data/array_of_struct.st:22:36
-   │
-22 │     pts : ARRAY[1..3] OF POINT := [(x := 1, y := 10), (x := 2, y := 20), (x := 3, y := 30)];
-   │                                    ^ Expected "..." (double byte string) | ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | '+' | '-' | '...' (single byte string) | 'ANY' | 'ANY_BIT' | 'ANY_DATE' | 'ANY_DERIVED' | 'ANY_ELEMENTARY' | 'ANY_INT' | 'ANY_MAGNITUDE' | 'ANY_NUM' | 'ANY_REAL' | 'ANY_STRING' | 'BOOL' | 'BYTE' | 'DATE' | 'D' | 'DATE_AND_TIME' | 'DT' | 'DINT' | 'DWORD' | 'FALSE' | 'F_EDGE' | 'INT' | 'LDATE' | 'LDATE_AND_TIME' | 'LDT' | 'LINT' | 'LREAL' | 'LTIME' | 'LTIME_OF_DAY' | 'LTOD' | 'LWORD' | 'ON' | 'REAL' | 'R_EDGE' | 'SINT' | 'STEP' | 'STRING' | 'TIME' | 'TIME_OF_DAY' | 'TOD' | 'TRUE' | 'UDINT' | 'UINT' | 'ULINT' | 'USINT' | 'WORD' | 'WSTRING' | '\n' (new line) | ']' | '{ ... }' (pragma) | (fixed point) | (floating point) | (identifier) | 16#[0-9A-F][0-9A-F_]* (hexadecimal bit string) | 2#[0-1][0-1]* (binary bit string) | 8#[0-7][0-7]* (octal bit string) | D | T | [0-9][0-9_]* (integer). Found text '(' that matched token '('
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 1 problem(s)"
-
+0 k=1 => sum_x=7 sum_y=60 px=3 copy_y=30
+1 k=0 => sum_x=7 sum_y=60 px=3 copy_y=30
+2 k=5 => sum_x=12 sum_y=60 px=8 copy_y=30
+3 k=-8 => sum_x=4 sum_y=60 px=0 copy_y=30
+PASS    conformance/data/array_of_struct.st
 ### conformance/data/defaults.st
 0 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=5 arr=0 pa=0 pb=FALSE
 1 => b=FALSE i=0 d=0 u=0 bt=16#00 w=16#0000 dw=16#00000000 r=0 lr=0 t=T#0ms s='' slen=0 is_red=TRUE lo_lim=5 arr=0 pa=0 pb=FALSE
@@ -281,39 +262,40 @@ PASS    conformance/data/defaults.st
 4 pick=0 => code=1 is_green=FALSE same=FALSE
 5 pick=7 => code=1 is_green=FALSE same=TRUE
 PASS    conformance/data/enum.st
+### conformance/data/enum_qualified.st
+0 pick=0 => ccode=3 lcode=2 is_green=FALSE
+1 pick=1 => ccode=2 lcode=1 is_green=TRUE
+2 pick=0 => ccode=2 lcode=1 is_green=TRUE
+3 pick=2 => ccode=1 lcode=0 is_green=FALSE
+PASS    conformance/data/enum_qualified.st
+### conformance/data/long_types.st
+0 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+1 => max_ok=TRUE min_ok=TRUE u_ok=TRUE p_div=12000000 w_hi=16#01234567 w_lo=16#89ABCDEF r_hi=16#00000000 r_lo=16#00000003
+PASS    conformance/data/long_types.st
 ### conformance/data/struct_element_copy.st
-FAIL    conformance/data/struct_element_copy.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/data/struct_element_copy.st:28:10
-   │
-28 │   pts[i] := p;       (* copies p into the element *)
-   │          ^^ Statement code generation does not support yet
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 1 problem(s)"
-
+0 i=1 k=3 => s1=13 s2=0 s3=0 cs=14
+1 i=3 k=-2 => s1=13 s2=0 s3=28 cs=29
+2 i=1 k=5 => s1=15 s2=0 s3=28 cs=16
+3 i=2 k=0 => s1=15 s2=20 s3=28 cs=21
+PASS    conformance/data/struct_element_copy.st
 ### conformance/data/struct_init.st
 0 i=1 => dn=5 dflag=FALSE dk=0 cn=5 cflag=TRUE ck=4
 1 i=2 => dn=5 dflag=FALSE dk=0 cn=5 cflag=TRUE ck=6
 2 i=-6 => dn=5 dflag=FALSE dk=0 cn=5 cflag=TRUE ck=0
 PASS    conformance/data/struct_init.st
 ### conformance/data/struct_internal.st
-FAIL    conformance/data/struct_internal.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/data/struct_internal.st:37:8
-   │
-37 │   r.tl := q;
-   │        ^^ Statement code generation does not support yet
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 1 problem(s)"
-
+0 a=3 b=4 => qx=3 qy=4 px=0 area=12
+1 a=-2 b=5 => qx=-2 qy=5 px=0 area=-10
+2 a=0 b=0 => qx=0 qy=0 px=0 area=0
+3 a=100 b=100 => qx=100 qy=100 px=0 area=10000
+PASS    conformance/data/struct_internal.st
+### conformance/data/var_constant.st
+0 x=1 => sum=10 scaled=1000 limit_hit=FALSE period=T#2000ms
+1 x=2 => sum=10 scaled=2000 limit_hit=TRUE period=T#2000ms
+2 x=-3 => sum=10 scaled=-3000 limit_hit=FALSE period=T#2000ms
+PASS    conformance/data/var_constant.st
 ### conformance/edge/f_trig.st
-0 clk=FALSE => q=FALSE
+0 clk=FALSE => q=TRUE
 1 clk=TRUE => q=FALSE
 2 clk=FALSE => q=TRUE
 3 => q=FALSE
@@ -323,8 +305,7 @@ Error: "Compile failed with 1 problem(s)"
 7 clk=TRUE => q=FALSE
 8 clk=FALSE => q=TRUE
 9 clk=FALSE => q=FALSE
-FAIL    conformance/edge/f_trig.st
-        cycle 0 (trace line 23): q expected TRUE, got FALSE
+PASS    conformance/edge/f_trig.st
 ### conformance/edge/power_on_clk_true.st
 0 clk=TRUE => qr=TRUE qf=FALSE
 1 => qr=FALSE qf=FALSE
@@ -357,6 +338,43 @@ PASS    conformance/edge/r_trig.st
 9 s=TRUE => q_sr=TRUE q_rs=TRUE
 10 r=TRUE => q_sr=TRUE q_rs=FALSE
 PASS    conformance/edge/sr_rs.st
+### conformance/ops/bcd_conversions.st
+FAIL    conformance/ops/bcd_conversions.st
+        ironplcc failed to compile the program:
+error[P4017]: Function is not declared (function=UINT_TO_BCD_WORD)
+   ┌─ <root>/conformance/ops/bcd_conversions.st:16:13
+   │
+16 │   to_bcd := UINT_TO_BCD_WORD(n);
+   │             ^^^^^^^^^^^^^^^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
+
+error[P4017]: Function is not declared (function=WORD_BCD_TO_UINT)
+   ┌─ <root>/conformance/ops/bcd_conversions.st:17:15
+   │
+17 │   from_bcd := WORD_BCD_TO_UINT(w);
+   │               ^^^^^^^^^^^^^^^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
+
+error[P4017]: Function is not declared (function=WORD_BCD_TO_UINT)
+   ┌─ <root>/conformance/ops/bcd_conversions.st:18:17
+   │
+18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
+   │                 ^^^^^^^^^^^^^^^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
+
+error[P4017]: Function is not declared (function=UINT_TO_BCD_WORD)
+   ┌─ <root>/conformance/ops/bcd_conversions.st:18:34
+   │
+18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
+   │                                  ^^^^^^^^^^^^^^^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
+
+Error: "Compile failed with 4 problem(s)"
+
 ### conformance/ops/bit_expr_operands.st
 0 a=16#3C b=16#0F w=16#1234 n=0 => n_xor=16#CC n_and=16#FFCB s_or=16#3F r_xor=16#33 r_w=16#EDCB same=TRUE
 1 a=16#F0 b=16#F0 w=16#0000 n=4 => n_xor=16#FF n_and=16#FFFF s_or=16#00 r_xor=16#FF r_w=16#FFFF same=TRUE
@@ -364,66 +382,11 @@ PASS    conformance/edge/sr_rs.st
 3 a=16#A5 b=16#5A w=16#8001 n=7 => n_xor=16#00 n_and=16#FFFE s_or=16#80 r_xor=16#55 r_w=16#FCFF same=TRUE
 PASS    conformance/ops/bit_expr_operands.st
 ### conformance/ops/bit_literals.st
-FAIL    conformance/ops/bit_literals.st
-        ironplcc failed to compile the program:
-error[P4035]: Assignment value type does not match assignment target type (target=ob, target_type=byte, value_type=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:24:12
-   │
-24 │   ob    := 16#A5;
-   │            ^^^^^ Assignment value
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4035.html?version=0.252.0&channel=cli
-
-error[P4035]: Assignment value type does not match assignment target type (target=ow, target_type=word, value_type=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:25:12
-   │
-25 │   ow    := 2#1000_0000_0000_0001;
-   │            ^^^^^^^^^^^^^^^^^^^^^ Assignment value
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4035.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=SHL, parameter=IN, expected=ANY_BIT, actual=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:29:12
-   │
-29 │   w_shl := SHL(16#0001, n);
-   │            ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4049]: Operator is not defined for the operand types (operator=AND, expected=ANY_BIT, actual=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:26:18
-   │
-26 │   b_and := b AND 16#0F;
-   │                  ^^^^^ Operand
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4049.html?version=0.252.0&channel=cli
-
-error[P4049]: Operator is not defined for the operand types (operator=OR, expected=ANY_BIT, actual=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:27:17
-   │
-27 │   w_or  := w OR 16#FF00;
-   │                 ^^^^^^^ Operand
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4049.html?version=0.252.0&channel=cli
-
-error[P4049]: Operator is not defined for the operand types (operator=AND, expected=ANY_BIT, actual=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:30:19
-   │
-30 │   lo55  := (w AND 16#00FF) = 16#0055;
-   │                   ^^^^^^^ Operand
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4049.html?version=0.252.0&channel=cli
-
-error[P4049]: Operator is not defined for the operand types (operator==, left=WORD, right=ANY_INT)
-   ┌─ <root>/conformance/ops/bit_literals.st:30:12
-   │
-30 │   lo55  := (w AND 16#00FF) = 16#0055;
-   │            ^^^^^^^^^^^^^^^^^^^^^^^^^ Expression
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4049.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 7 problem(s)"
-
+0 b=16#3C w=16#1255 n=0 => ob=16#A5 ow=16#8001 b_and=16#0C w_or=16#FF55 b_xor=16#C3 w_shl=16#0001 lo55=TRUE tw=FALSE
+1 b=16#F0 w=16#1234 n=4 => ob=16#A5 ow=16#8001 b_and=16#00 w_or=16#FF34 b_xor=16#0F w_shl=16#0010 lo55=FALSE tw=TRUE
+2 b=16#FF w=16#0055 n=15 => ob=16#A5 ow=16#8001 b_and=16#0F w_or=16#FF55 b_xor=16#00 w_shl=16#8000 lo55=TRUE tw=FALSE
+3 b=16#00 w=16#FFFF n=1 => ob=16#A5 ow=16#8001 b_and=16#00 w_or=16#FFFF b_xor=16#FF w_shl=16#0002 lo55=FALSE tw=FALSE
+PASS    conformance/ops/bit_literals.st
 ### conformance/ops/bit_ops.st
 0 b=16#F0 m=16#3C w=16#1234 d=16#80000001 n=4 => o_and=16#30 o_or=16#FC o_xor=16#CC o_not=16#0F w_shl=16#2340 w_shr=16#0123 w_rol=16#2341 w_ror=16#4123 d_shl=16#00000010 d_shr=16#08000000 d_rol=16#00000018 d_ror=16#18000000
 1 b=16#AA m=16#55 w=16#8001 d=16#00000001 n=1 => o_and=16#00 o_or=16#FF o_xor=16#FF o_not=16#55 w_shl=16#0002 w_shr=16#4000 w_rol=16#0003 w_ror=16#C000 d_shl=16#00000002 d_shr=16#00000000 d_rol=16#00000002 d_ror=16#80000000
@@ -431,6 +394,75 @@ Error: "Compile failed with 7 problem(s)"
 3 b=16#0F m=16#0F w=16#0001 d=16#80000000 n=15 => o_and=16#0F o_or=16#0F o_xor=16#00 o_not=16#F0 w_shl=16#8000 w_shr=16#0000 w_rol=16#8000 w_ror=16#0002 d_shl=16#00000000 d_shr=16#00010000 d_rol=16#00004000 d_ror=16#00010000
 4 b=16#00 m=16#00 w=16#1234 d=16#12345678 n=16 => o_and=16#00 o_or=16#00 o_xor=16#00 o_not=16#FF w_shl=16#0000 w_shr=16#0000 w_rol=16#1234 w_ror=16#1234 d_shl=16#56780000 d_shr=16#00001234 d_rol=16#56781234 d_ror=16#56781234
 PASS    conformance/ops/bit_ops.st
+### conformance/ops/compare_extensible.st
+FAIL    conformance/ops/compare_extensible.st
+        ironplcc failed to compile the program:
+error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:25:9
+   │
+25 │   q1 := GT(a, b, c);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:26:9
+   │
+26 │   q2 := GT(a, c, b);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=GE, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:27:9
+   │
+27 │   q3 := GE(a, a, c);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=EQ, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:28:9
+   │
+28 │   q4 := EQ(e, e, e);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=EQ, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:29:9
+   │
+29 │   q5 := EQ(e, e, f);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=LT, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:30:9
+   │
+30 │   q6 := LT(c, b, a);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=LE, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:31:9
+   │
+31 │   q7 := LE(c, a, b);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
+   ┌─ <root>/conformance/ops/compare_extensible.st:32:9
+   │
+32 │   q8 := GT(d, c, a);
+   │         ^^ Function call
+   │
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
+
+Error: "Compile failed with 8 problem(s)"
+
 ### conformance/ops/conversions.st
 0 i=100 ip=100 d=-1000 dp=1000 u=30000 ub=30000 => i2d=100 i2u=100 d2i=-1000 d2u=1000 u2i=30000 u2d=30000
 1 i=0 ip=0 d=0 dp=0 u=0 ub=0 => i2d=0 i2u=0 d2i=0 d2u=0 u2i=0 u2d=0
@@ -469,6 +501,18 @@ PASS    conformance/ops/lreal_precision.st
 1 a=-5 b=2 => max_first=2 max_second=2 max_last=2 min_first=-15 min_second=-15 min_last=-15
 2 a=8 b=-3 => max_first=16 max_second=16 max_last=16 min_first=-2 min_second=-2 min_last=-2
 PASS    conformance/ops/minmax_ext_expr.st
+### conformance/ops/mod_negative.st
+0 a=7 b=2 ad=7 bd=2 => q=3 m=1 qd=3 md=1
+1 a=-7 b=2 ad=-7 bd=2 => q=-3 m=-1 qd=-3 md=-1
+2 a=7 b=-2 ad=7 bd=-2 => q=-3 m=1 qd=-3 md=1
+3 a=-7 b=-2 ad=-7 bd=-2 => q=3 m=-1 qd=3 md=-1
+4 a=-6 b=3 ad=-6 bd=3 => q=-2 m=0 qd=-2 md=0
+5 a=-1 b=5 ad=-1 bd=5 => q=0 m=-1 qd=0 md=-1
+PASS    conformance/ops/mod_negative.st
+### conformance/ops/move.st
+0 i=4 b=FALSE k=4.0 => mi=4 mr=10 mb=TRUE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+1 i=-3 b=TRUE k=-3.0 => mi=-3 mr=-7.5 mb=FALSE mt=T#1500ms mw=16#BEEF ms='move' mx=20
+PASS    conformance/ops/move.st
 ### conformance/ops/mux_nested_selector.st
 0 k=0 => r=20 u=30
 1 k=1 => r=30 u=20
@@ -505,17 +549,12 @@ PASS    conformance/ops/real_arith.st
 3 x=3.0 y=-3.0 a=1.0 b=1.0000000001 => r_lt=FALSE r_eq=FALSE r_ge=TRUE l_lt=TRUE l_eq=FALSE l_ne=TRUE
 PASS    conformance/ops/real_compare.st
 ### conformance/ops/real_conversions.st
-0 i=7 d=-100000 u=65535 x=2.25 l=123456.75 => i2r=7 d2l=-100000 u2r=65535 r2i=2 r2l=2.25 l2r=123456.75 l2d=123456
-1 i=-32768 d=2147483647 u=0 x=-2.75 l=-1.25 => i2r=-32768 d2l=2147483647 u2r=0 r2i=-2 r2l=-2.75 l2r=-1.25 l2d=-1
+0 i=7 d=-100000 u=65535 x=2.25 l=123456.75 => i2r=7 d2l=-100000 u2r=65535 r2i=2 r2l=2.25 l2r=123456.75 l2d=123457
+1 i=-32768 d=2147483647 u=0 x=-2.75 l=-1.25 => i2r=-32768 d2l=2147483647 u2r=0 r2i=-3 r2l=-2.75 l2r=-1.25 l2d=-1
 2 i=0 d=0 u=1 x=0.125 l=1.0E6 => i2r=0 d2l=0 u2r=1 r2i=0 r2l=0.125 l2r=1000000 l2d=1000000
-3 i=100 d=-1 u=40000 x=2.75 l=2.75 => i2r=100 d2l=-1 u2r=40000 r2i=2 r2l=2.75 l2r=2.75 l2d=2
-4 i=1 d=1 u=2 x=-0.75 l=-123456.125 => i2r=1 d2l=1 u2r=2 r2i=0 r2l=-0.75 l2r=-123456.125 l2d=-123456
-FAIL    conformance/ops/real_conversions.st
-        cycle 0 (trace line 15): l2d expected 123457, got 123456
-        cycle 1 (trace line 16): r2i expected -3, got -2
-        cycle 3 (trace line 18): r2i expected 3, got 2
-        cycle 3 (trace line 18): l2d expected 3, got 2
-        cycle 4 (trace line 19): r2i expected -1, got 0
+3 i=100 d=-1 u=40000 x=2.75 l=2.75 => i2r=100 d2l=-1 u2r=40000 r2i=3 r2l=2.75 l2r=2.75 l2d=3
+4 i=1 d=1 u=2 x=-0.75 l=-123456.125 => i2r=1 d2l=1 u2r=2 r2i=-1 r2l=-0.75 l2r=-123456.125 l2d=-123456
+PASS    conformance/ops/real_conversions.st
 ### conformance/ops/real_functions.st
 0 x=4.0 => o_sqrt=2 o_abs=4 o_exp=54.59815 o_ln=1.3862944 o_sin=-0.7568025 o_cos=-0.6536436
 1 x=1.0 => o_sqrt=1 o_abs=1 o_exp=2.7182817 o_ln=0 o_sin=0.84147096 o_cos=0.5403023
@@ -531,24 +570,12 @@ PASS    conformance/ops/real_functions.st
 4 x=0.5 n=4 => o_expt=0.0625 o_pow2=0.25
 PASS    conformance/ops/real_power.st
 ### conformance/ops/shl_width.st
-0 b=16#44 w=16#67CB => b_back=16#20 b_rol=16#04 w_back=16#7CB0 w_ror=16#00CB b_or=16#64
-1 b=16#77 w=16#444A => b_back=16#B8 b_rol=16#07 w_back=16#44A0 w_ror=16#004A b_or=16#FC
-2 b=16#E9 w=16#F0E8 => b_back=16#48 b_rol=16#09 w_back=16#0E80 w_ror=16#00E8 b_or=16#4C
-3 b=16#FF w=16#FFFF => b_back=16#F8 b_rol=16#0F w_back=16#FFF0 w_ror=16#00FF b_or=16#FC
-4 b=16#00 w=16#0010 => b_back=16#00 b_rol=16#00 w_back=16#0100 w_ror=16#0010 b_or=16#44
-FAIL    conformance/ops/shl_width.st
-        cycle 0 (trace line 31): b_back expected 16#00, got 16#20
-        cycle 0 (trace line 31): w_back expected 16#00B0, got 16#7CB0
-        cycle 0 (trace line 31): b_or expected 16#44, got 16#64
-        cycle 1 (trace line 32): b_back expected 16#08, got 16#B8
-        cycle 1 (trace line 32): w_back expected 16#00A0, got 16#44A0
-        cycle 1 (trace line 32): b_or expected 16#4C, got 16#FC
-        cycle 2 (trace line 33): b_back expected 16#08, got 16#48
-        cycle 2 (trace line 33): w_back expected 16#0080, got 16#0E80
-        cycle 3 (trace line 34): b_back expected 16#08, got 16#F8
-        cycle 3 (trace line 34): w_back expected 16#00F0, got 16#FFF0
-        cycle 3 (trace line 34): b_or expected 16#4C, got 16#FC
-        cycle 4 (trace line 35): w_back expected 16#0000, got 16#0100
+0 b=16#44 w=16#67CB => b_back=16#00 b_rol=16#04 w_back=16#00B0 w_ror=16#00CB b_or=16#44
+1 b=16#77 w=16#444A => b_back=16#08 b_rol=16#07 w_back=16#00A0 w_ror=16#004A b_or=16#4C
+2 b=16#E9 w=16#F0E8 => b_back=16#08 b_rol=16#09 w_back=16#0080 w_ror=16#00E8 b_or=16#4C
+3 b=16#FF w=16#FFFF => b_back=16#08 b_rol=16#0F w_back=16#00F0 w_ror=16#00FF b_or=16#4C
+4 b=16#00 w=16#0010 => b_back=16#00 b_rol=16#00 w_back=16#0000 w_ror=16#0010 b_or=16#44
+PASS    conformance/ops/shl_width.st
 ### conformance/ops/std_formal_order.st
 0 i0=5 g=TRUE => l1=5 l2=5 s1=20 m1=200 x1=3
 1 i0=-4 g=FALSE => l1=0 l2=0 s1=10 m1=200 x1=3
@@ -580,74 +607,11 @@ PASS    conformance/ops/std_functions_ext.st
 3 t1=T#3600000ms t2=T#1ms => sum=T#3600001ms diff=T#3599999ms is_lt=FALSE is_gt=TRUE is_le=FALSE is_eq=FALSE lit1=T#90000ms lit2=T#3723004ms lit3=T#1500ms lit4=T#500ms lit5=T#172800000ms
 PASS    conformance/ops/time_arith.st
 ### conformance/ops/time_functions.st
-FAIL    conformance/ops/time_functions.st
-        ironplcc failed to compile the program:
-error[P4026]: Function call argument type does not match parameter type (function=MIN, parameter=IN1, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:20:10
-   │
-20 │   lo  := MIN(a, b);
-   │          ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MIN, parameter=IN2, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:20:10
-   │
-20 │   lo  := MIN(a, b);
-   │          ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MAX, parameter=IN1, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:21:10
-   │
-21 │   hi  := MAX(a, b, T#1s);
-   │          ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MAX, parameter=IN2, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:21:10
-   │
-21 │   hi  := MAX(a, b, T#1s);
-   │          ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MAX, parameter=IN3, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:21:10
-   │
-21 │   hi  := MAX(a, b, T#1s);
-   │          ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MN, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:22:12
-   │
-22 │   clamp := LIMIT(T#100ms, a, T#5s);
-   │            ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=IN, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:22:12
-   │
-22 │   clamp := LIMIT(T#100ms, a, T#5s);
-   │            ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MX, expected=ANY_NUM, actual=time)
-   ┌─ <root>/conformance/ops/time_functions.st:22:12
-   │
-22 │   clamp := LIMIT(T#100ms, a, T#5s);
-   │            ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 8 problem(s)"
-
+0 a=T#2000ms b=T#500ms k=0 => lo=T#500ms hi=T#2000ms clamp=T#2000ms big=T#2000ms pick=T#2000ms less=FALSE
+1 a=T#50ms b=T#3000ms k=1 => lo=T#50ms hi=T#3000ms clamp=T#100ms big=T#3000ms pick=T#3000ms less=TRUE
+2 a=T#9000ms b=T#9000ms k=2 => lo=T#9000ms hi=T#9000ms clamp=T#5000ms big=T#9000ms pick=T#18000ms less=FALSE
+3 a=T#0ms b=T#1ms k=2 => lo=T#0ms hi=T#1000ms clamp=T#100ms big=T#1ms pick=T#1ms less=TRUE
+PASS    conformance/ops/time_functions.st
 ### conformance/ops/time_literal_ms.st
 0 => t1=T#4748ms t2=T#3496ms t3=T#4ms t4=T#4219ms t5=T#1263ms
 1 => t1=T#4748ms t2=T#3496ms t3=T#4ms t4=T#4219ms t5=T#1263ms
@@ -668,6 +632,45 @@ PASS    conformance/ops/time_mul.st
 5 r=-0.99 => t=0
 6 r=100.0 => t=100
 PASS    conformance/ops/trunc.st
+### conformance/pou/fb_edge_inputs.st
+FAIL    conformance/pou/fb_edge_inputs.st
+        ironplcc failed to compile the program:
+error[P4002]: Function invocation assigns named (formal) input that is not defined (invocation=EDGES, undefined input=r)
+   ┌─ <root>/conformance/pou/fb_edge_inputs.st:41:3
+   │  
+ 7 │ ╭ FUNCTION_BLOCK EDGES
+ 8 │ │   VAR_INPUT
+ 9 │ │     r : BOOL R_EDGE;
+10 │ │     f : BOOL F_EDGE;
+   · │
+25 │ │   END_IF;
+26 │ │ END_FUNCTION_BLOCK
+   │ ╰──────────────────' Function block declaration
+   ·  
+41 │     e(r := x, f := x);
+   │     ^^^^^^^^^^^^^^^^^ Function block invocation
+   │  
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4002.html?version=0.259.0&channel=cli
+
+error[P4002]: Function invocation assigns named (formal) input that is not defined (invocation=EDGES, undefined input=f)
+   ┌─ <root>/conformance/pou/fb_edge_inputs.st:41:3
+   │  
+ 7 │ ╭ FUNCTION_BLOCK EDGES
+ 8 │ │   VAR_INPUT
+ 9 │ │     r : BOOL R_EDGE;
+10 │ │     f : BOOL F_EDGE;
+   · │
+25 │ │   END_IF;
+26 │ │ END_FUNCTION_BLOCK
+   │ ╰──────────────────' Function block declaration
+   ·  
+41 │     e(r := x, f := x);
+   │     ^^^^^^^^^^^^^^^^^ Function block invocation
+   │  
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4002.html?version=0.259.0&channel=cli
+
+Error: "Compile failed with 2 problem(s)"
+
 ### conformance/pou/fb_en_eno.st
 FAIL    conformance/pou/fb_en_eno.st
         ironplcc failed to compile the program:
@@ -675,9 +678,9 @@ error[P0002]: Syntax error
   ┌─ <root>/conformance/pou/fb_en_eno.st:7:5
   │
 7 │     EN  : BOOL := TRUE;
-  │     ^^ Expected ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | ';' | 'END_VAR' | 'F_EDGE' | 'NON_RETAIN' | 'ON' | 'RETAIN' | 'R_EDGE' | 'STEP' | '\n' (new line) | '{ ... }' (pragma) | (identifier). Found text 'EN' that matched token 'EN'
+  │     ^^ Expected ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | ';' | 'END_VAR' | 'F_EDGE' | 'NON_RETAIN' | 'ON' | 'PERSISTENT' | 'RETAIN' | 'R_EDGE' | 'STEP' | '\n' (new line) | '{ ... }' (pragma) | (identifier). Found text 'EN' that matched token 'EN'
   │
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
+  = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.259.0&channel=cli
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -688,17 +691,17 @@ error[P9999]: Capability is not implemented (yet!)
    ┌─ <root>/conformance/pou/fb_in_out.st:11:7
    │
 11 │   acc := acc + inc;
-   │       ^^ Not implemented at lowering/src/program.rs#L581
+   │       ^^ Not implemented at lowering/src/program.rs#L610
    │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 error[P9999]: Capability is not implemented (yet!)
    ┌─ <root>/conformance/pou/fb_in_out.st:43:3
    │
 43 │   add_fb(inc := inc, acc := total);
-   │   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Not implemented at lowering/src/program.rs#L581
+   │   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Not implemented at lowering/src/program.rs#L610
    │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 2 problem(s)"
 
@@ -721,18 +724,11 @@ PASS    conformance/pou/fb_input_defaults.st
 10 set_inc=FALSE set_enable=FALSE => total=208
 PASS    conformance/pou/fb_input_retention.st
 ### conformance/pou/fb_method.st
-FAIL    conformance/pou/fb_method.st
-        ironplcc failed to compile the program:
-error[P0002]: Syntax error
-   ┌─ <root>/conformance/pou/fb_method.st:24:3
-   │
-24 │   bodies := bodies + 1;
-   │   ^^^^^^ Expected ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | 'END_FUNCTION_BLOCK' | 'METHOD' | 'PROPERTY' | '\n' (new line) | '{ ... }' (pragma). Found text 'bodies' that matched token (identifier)
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 1 problem(s)"
-
+0 n=2 rst=FALSE => ret=2 cv=2
+1 n=3 rst=FALSE => ret=5 cv=5
+2 n=1 rst=TRUE => ret=1 cv=1
+3 n=0 rst=FALSE => ret=1 cv=1
+PASS    conformance/pou/fb_method.st
 ### conformance/pou/fb_two_instances.st
 0 enable_a=TRUE inc_a=5 enable_b=FALSE inc_b=100 => tot_a=5 tot_b=0 calls_a=1 calls_b=1
 1 => tot_a=10 tot_b=0 calls_a=2 calls_b=2
@@ -744,18 +740,11 @@ Error: "Compile failed with 1 problem(s)"
 7 enable_b=TRUE => tot_a=-2985 tot_b=0 calls_a=8 calls_b=8
 PASS    conformance/pou/fb_two_instances.st
 ### conformance/pou/fb_var_temp.st
-FAIL    conformance/pou/fb_var_temp.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/fb_var_temp.st:11:5
-   │
-11 │     t : INT;
-   │     ^ Starting value code generation does not support yet
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 1 problem(s)"
-
+0 x=3 => y=3
+1 x=4 => y=4
+2 x=0 => y=0
+3 x=-5 => y=-5
+PASS    conformance/pou/fb_var_temp.st
 ### conformance/pou/function_call.st
 0 x=5 d=1 => y=5 e=11
 1 x=50 d=-4 => y=10 e=96
@@ -765,26 +754,10 @@ Error: "Compile failed with 1 problem(s)"
 5 x=0 d=2147483647 => y=0 e=2147483647
 PASS    conformance/pou/function_call.st
 ### conformance/pou/function_input_default.st
-FAIL    conformance/pou/function_input_default.st
-        ironplcc failed to compile the program:
-error[P4018]: Function call has wrong number of arguments (function=SCALE, expected=3, actual=1)
-   ┌─ <root>/conformance/pou/function_input_default.st:22:13
-   │
-22 │   dflt   := SCALE(x := x);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.252.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=SCALE, expected=3, actual=2)
-   ┌─ <root>/conformance/pou/function_input_default.st:23:13
-   │
-23 │   with_k := SCALE(x := x, k := 10);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 2 problem(s)"
-
+0 x=4 => dflt=11 with_k=39 all=13
+1 x=0 => dflt=-1 with_k=-1 all=5
+2 x=-2 => dflt=-7 with_k=-21 all=1
+PASS    conformance/pou/function_input_default.st
 ### conformance/pou/function_var_not_retained.st
 0 x=3 => f=3
 1 x=4 => f=4
@@ -806,7 +779,7 @@ error[P9999]: Capability is not implemented (yet!)
 28 │   r := BUMP(arr[i], 5);
    │     ^^ Statement code generation does not support yet
    │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -823,7 +796,7 @@ error[P9999]: Capability is not implemented (yet!)
 37 │   r1 := BUMP(p.x, 5);
    │      ^^ Statement code generation does not support yet
    │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -856,26 +829,9 @@ PASS    conformance/strings/compare_prefix.st
 3 push=TRUE => acc='xxx' n=3 copy='abzzz'
 PASS    conformance/strings/concat_assign.st
 ### conformance/strings/concat_ext.st
-FAIL    conformance/strings/concat_ext.st
-        ironplcc failed to compile the program:
-error[P4018]: Function call has wrong number of arguments (function=CONCAT, expected=2, actual=3)
-   ┌─ <root>/conformance/strings/concat_ext.st:14:14
-   │
-14 │   joined3 := CONCAT(a, b, c);
-   │              ^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.252.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=CONCAT, expected=2, actual=4)
-   ┌─ <root>/conformance/strings/concat_ext.st:15:14
-   │
-15 │   joined4 := CONCAT(a, b, c, d);
-   │              ^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 2 problem(s)"
-
+0 => joined3='abCDef' joined4='abCDefGH' nested='abCDef'
+1 => joined3='abCDef' joined4='abCDefGH' nested='abCDef'
+PASS    conformance/strings/concat_ext.st
 ### conformance/strings/declared_length.st
 0 => s3='xyz' s4='init' s5='abcde' n3=3 n4=4 n5=5 cat='xyzinit'
 1 => s3='xyz' s4='init' s5='abcde' n3=3 n4=4 n5=5 cat='xyzinit'
@@ -905,116 +861,11 @@ PASS    conformance/strings/len_int.st
 1 => s1='abc' s2='' s3='it$'s' s4='$$' s5='a$20b' s6='tab$Tx' s7='nl$Ly' s8='AB' n1=3
 PASS    conformance/strings/literals_escapes.st
 ### conformance/strings/min_max_limit.st
-FAIL    conformance/strings/min_max_limit.st
-        ironplcc failed to compile the program:
-error[P4026]: Function call argument type does not match parameter type (function=MIN, parameter=IN1, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:15:9
-   │
-15 │   lo := MIN(a, b);
-   │         ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MIN, parameter=IN2, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:15:9
-   │
-15 │   lo := MIN(a, b);
-   │         ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MAX, parameter=IN1, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:16:9
-   │
-16 │   hi := MAX(a, b);
-   │         ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=MAX, parameter=IN2, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:16:9
-   │
-16 │   hi := MAX(a, b);
-   │         ^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:17:13
-   │
-17 │   at_low := LIMIT(b, a, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=IN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:17:13
-   │
-17 │   at_low := LIMIT(b, a, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MX, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:17:13
-   │
-17 │   at_low := LIMIT(b, a, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:18:13
-   │
-18 │   within := LIMIT(a, b, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=IN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:18:13
-   │
-18 │   within := LIMIT(a, b, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MX, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:18:13
-   │
-18 │   within := LIMIT(a, b, c);
-   │             ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:19:14
-   │
-19 │   at_high := LIMIT(a, c, b);
-   │              ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=IN, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:19:14
-   │
-19 │   at_high := LIMIT(a, c, b);
-   │              ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-error[P4026]: Function call argument type does not match parameter type (function=LIMIT, parameter=MX, expected=ANY_NUM, actual=string)
-   ┌─ <root>/conformance/strings/min_max_limit.st:19:14
-   │
-19 │   at_high := LIMIT(a, c, b);
-   │              ^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4026.html?version=0.252.0&channel=cli
-
-Error: "Compile failed with 13 problem(s)"
-
+0 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+1 => lo='abc' hi='abd' at_low='abd' within='abd' at_high='abd'
+PASS    conformance/strings/min_max_limit.st
 ### conformance/timers/tof.st
-0 in=FALSE => q=TRUE et=T#0ms
+0 in=FALSE => q=FALSE et=T#0ms
 1 in=TRUE => q=TRUE et=T#0ms
 2 => q=TRUE et=T#0ms
 3 in=FALSE => q=TRUE et=T#0ms
@@ -1027,8 +878,7 @@ Error: "Compile failed with 13 problem(s)"
 10 in=FALSE => q=TRUE et=T#0ms
 11 => q=TRUE et=T#100ms
 12 => q=FALSE et=T#200ms
-FAIL    conformance/timers/tof.st
-        cycle 0 (trace line 20): q expected FALSE, got TRUE
+PASS    conformance/timers/tof.st
 ### conformance/timers/ton.st
 0 in=FALSE => q=FALSE et=T#0ms
 1 in=TRUE => q=FALSE et=T#0ms
@@ -1047,39 +897,22 @@ PASS    conformance/timers/ton.st
 1 in=TRUE => q=TRUE et=T#0ms
 2 in=FALSE => q=TRUE et=T#100ms
 3 => q=TRUE et=T#200ms
-4 => q=FALSE et=T#300ms
-5 => q=FALSE et=T#300ms
+4 => q=FALSE et=T#0ms
+5 => q=FALSE et=T#0ms
 6 in=TRUE => q=TRUE et=T#0ms
 7 => q=TRUE et=T#100ms
 8 => q=TRUE et=T#200ms
 9 => q=FALSE et=T#300ms
-10 => q=TRUE et=T#0ms
-11 => q=TRUE et=T#100ms
-12 in=FALSE => q=TRUE et=T#200ms
-13 in=TRUE => q=FALSE et=T#300ms
-14 in=FALSE => q=FALSE et=T#300ms
-15 in=TRUE => q=TRUE et=T#0ms
-16 => q=TRUE et=T#100ms
-17 => q=TRUE et=T#200ms
-18 in=FALSE => q=FALSE et=T#300ms
-FAIL    conformance/timers/tp.st
-        cycle 5 (trace line 30): et expected T#0ms, got T#300ms
-        cycle 10 (trace line 37): q expected FALSE, got TRUE
-        cycle 10 (trace line 37): et expected T#300ms, got T#0ms
-        cycle 11 (trace line 38): q expected FALSE, got TRUE
-        cycle 11 (trace line 38): et expected T#300ms, got T#100ms
-        cycle 12 (trace line 39): q expected FALSE, got TRUE
-        cycle 12 (trace line 39): et expected T#0ms, got T#200ms
-        cycle 13 (trace line 41): q expected TRUE, got FALSE
-        cycle 13 (trace line 41): et expected T#0ms, got T#300ms
-        cycle 14 (trace line 42): q expected TRUE, got FALSE
-        cycle 14 (trace line 42): et expected T#100ms, got T#300ms
-        cycle 15 (trace line 43): et expected T#200ms, got T#0ms
-        cycle 16 (trace line 44): q expected FALSE, got TRUE
-        cycle 16 (trace line 44): et expected T#300ms, got T#100ms
-        cycle 17 (trace line 45): q expected FALSE, got TRUE
-        cycle 17 (trace line 45): et expected T#300ms, got T#200ms
-        cycle 18 (trace line 46): et expected T#0ms, got T#300ms
+10 => q=FALSE et=T#300ms
+11 => q=FALSE et=T#300ms
+12 in=FALSE => q=FALSE et=T#0ms
+13 in=TRUE => q=TRUE et=T#0ms
+14 in=FALSE => q=TRUE et=T#100ms
+15 in=TRUE => q=TRUE et=T#200ms
+16 => q=FALSE et=T#300ms
+17 => q=FALSE et=T#300ms
+18 in=FALSE => q=FALSE et=T#0ms
+PASS    conformance/timers/tp.st
 ### conformance/undefined/abs_int_min.st
 0 x=-7 d=-7 => ax=7 nx=7 ad=7 nd=7
 1 x=-32768 d=-2147483648 => ax=-32768 nx=-32768 ad=-2147483648 nd=-2147483648
@@ -1142,11 +975,15 @@ SAME    conformance/undefined/int_overflow.st (implementation-defined)
 SAME    conformance/undefined/real_div_zero.st (implementation-defined)
 ### conformance/undefined/real_to_int_ties.st
 0 x=2.5 l=2.5 => i=2 d=2
-1 x=3.5 l=3.5 => i=3 d=3
+1 x=3.5 l=3.5 => i=4 d=4
 2 x=-2.5 l=-2.5 => i=-2 d=-2
-3 x=-3.5 l=-3.5 => i=-3 d=-3
+3 x=-3.5 l=-3.5 => i=-4 d=-4
 4 x=0.5 l=0.5 => i=0 d=0
-SAME    conformance/undefined/real_to_int_ties.st (implementation-defined)
+DIFFERS conformance/undefined/real_to_int_ties.st (implementation-defined)
+        cycle 1 (trace line 20): i expected 3, got 4
+        cycle 1 (trace line 20): d expected 3, got 4
+        cycle 3 (trace line 22): i expected -3, got -4
+        cycle 3 (trace line 22): d expected -3, got -4
 ### conformance/undefined/short_circuit.st
 0 g=FALSE => a=FALSE o=TRUE n_and=1 n_or=1
 1 g=TRUE => a=TRUE o=TRUE n_and=1 n_or=1
@@ -1180,19 +1017,20 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.252.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
 ### conformance/undefined/timer_pt_zero.st
-0 in=FALSE => q_ton=FALSE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
+0 in=FALSE => q_ton=FALSE et_ton=T#0ms q_tof=FALSE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
 1 in=TRUE => q_ton=FALSE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=TRUE et_tp=T#0ms
 2 => q_ton=TRUE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
 3 in=FALSE => q_ton=FALSE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
 4 => q_ton=FALSE et_ton=T#0ms q_tof=FALSE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
 5 in=TRUE => q_ton=FALSE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=TRUE et_tp=T#0ms
 6 in=FALSE => q_ton=FALSE et_ton=T#0ms q_tof=TRUE et_tof=T#0ms q_tp=FALSE et_tp=T#0ms
-SAME    conformance/undefined/timer_pt_zero.st (implementation-defined)
+DIFFERS conformance/undefined/timer_pt_zero.st (implementation-defined)
+        cycle 0 (trace line 22): q_tof expected TRUE, got FALSE
 ### conformance/undefined/ton_pt_change.st
 0 in=FALSE pt=T#500ms => q=FALSE et=T#0ms
 1 in=TRUE => q=FALSE et=T#0ms
@@ -1209,5 +1047,5 @@ SAME    conformance/undefined/timer_pt_zero.st (implementation-defined)
 12 in=FALSE => q=FALSE et=T#0ms
 SAME    conformance/undefined/ton_pt_change.st (implementation-defined)
 
-109 tests: 65 pass, 26 fail, 17 same, 1 differs, 0 error
+117 tests: 87 pass, 12 fail, 15 same, 3 differs, 0 error
 exit 1

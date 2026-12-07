@@ -118,7 +118,7 @@ harness/
   matiec/      Python: iec2c + generated C driver with simulated time (also
                drives the matiec fork bundled in OpenPLC_v3)
   strucpp/     Python: strucpp (ST -> C++) + generated C++ driver with simulated time
-  rk/          Rust: rk compile -> core.wasm, hosted on wasmtime with a simulated
+  rk/          Rust: rk compile -> component, its core hosted on wasmtime with a simulated
                clock, variables by name through rk's debug_format crate
   4diac/       Python: PROGRAM -> 61499 basic FB (.fbt), 4diac IDE headless export
                to C++ (forte_ng), generated driver against libforte (no clock)
@@ -310,7 +310,7 @@ no runtime; the harness is the host.
 
 ```sh
 git clone https://github.com/adclz/rk scratch/rk
-(cd scratch/rk && git checkout 20761dd && cargo build --release -p rk)
+(cd scratch/rk && git checkout 84b343dde9df002fa2910c0e29d6503b09392e2c && cargo build --release -p rk)
 (cd harness/rk && cargo build --release)
 ./harness/rk/target/release/iec61131-conformance-rk --rk scratch/rk/target/release/rk conformance
 ```
@@ -382,6 +382,19 @@ at `t = cycle * period`).
    text leaves open, and must be justified.
 3. Run it on at least two runtimes before calling it conformant. If they
    disagree, the comment should say which one the trace follows and why.
+4. Add a sheet to `notes/verification.md`: the claim in your own words,
+   where to look, a closed question. Until a sheet is answered, the trace
+   comment says "verification pending" with the sheet's number.
+
+### Verification sheets
+
+`notes/verification.md` holds one sheet per claim, written without the
+text of the standard: the claim, where to look, a closed question. Anyone
+with a licensed copy can answer a sheet, in an issue or a pull request,
+with a verdict and a clause or table number, without quoting the text. A
+verdict then changes the trace: "checked against ed.N, clause" in its
+comment, a corrected value, or `status: implementation-defined` where the
+standard leaves the value open. No sheet has been answered yet.
 
 ## Adding a runtime
 

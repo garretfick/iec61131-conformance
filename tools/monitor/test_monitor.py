@@ -115,8 +115,8 @@ class Repository(unittest.TestCase):
     def test_known_runtime_deviations_are_caught(self):
         report = {(t, src): {v.prop for v in vs} for t, src, vs in monitor.run(ROOT)}
         self.assertIn("TON.Q", report[("timers/ton", "rusty")])           # PLC-lang/rusty#2032
-        self.assertIn("TOF.Q", report[("timers/tof", "ironplc")])         # ironplc#2545
-        self.assertIn("F_TRIG.Q", report[("edge/f_trig", "ironplc")])     # ironplc#2565
+        self.assertEqual(report[("timers/tof", "ironplc")], set())        # ironplc#2545
+        self.assertEqual(report[("edge/f_trig", "ironplc")], set())      # ironplc#2565
         self.assertEqual(report[("timers/ton", "matiec")], set())
 
 
