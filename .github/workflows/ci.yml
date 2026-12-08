@@ -18,7 +18,7 @@ concurrency:
 # Runtime commits the evidence files in notes/evidence/ were recorded with
 # (see notes/evidence/COMMANDS.md). Bump together with the evidence files.
 env:
-  IRONPLC_SHA: cc3768e1a9d396834a3862b0539dcbbf1b569aac
+  IRONPLC_SHA: f94e8e776d0df180fc3d7ec5f442fcac9b79258b
   MATIEC_SHA: dd35fae5004b5c678a8e31d0afe96fd504f7166b
   OPENPLC_SHA: b5d41356dab4aeadca0dd7ca64ba542f870b595d
   STRUCPP_SHA: 225c93eb973d8b670e5bb9c4627ea8c1acd67fac

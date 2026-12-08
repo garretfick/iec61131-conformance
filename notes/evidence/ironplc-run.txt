@@ -221,18 +221,11 @@ PASS    conformance/counters/ctud.st
 10 r=FALSE => qu=FALSE qd=TRUE cv=0
 PASS    conformance/counters/ctud_bounds.st
 ### conformance/data/array_2d.st
-FAIL    conformance/data/array_2d.st
-        ironplcc failed to compile the program:
-error[P0002]: Syntax error
-   ┌─ <root>/conformance/data/array_2d.st:21:32
-   │
-21 │     a : ARRAY[0..1] OF ROW := [[10, 20, 30], [40, 50, 60]];
-   │                                ^ Expected "..." (double byte string) | ' ' (space) | '\t' (tab) | '(' | '(* ... *)' (comment) | '+' | '-' | '...' (single byte string) | 'ANY' | 'ANY_BIT' | 'ANY_DATE' | 'ANY_DERIVED' | 'ANY_ELEMENTARY' | 'ANY_INT' | 'ANY_MAGNITUDE' | 'ANY_NUM' | 'ANY_REAL' | 'ANY_STRING' | 'BOOL' | 'BYTE' | 'DATE' | 'D' | 'DATE_AND_TIME' | 'DT' | 'DINT' | 'DWORD' | 'FALSE' | 'F_EDGE' | 'INT' | 'LDATE' | 'LDATE_AND_TIME' | 'LDT' | 'LINT' | 'LREAL' | 'LTIME' | 'LTIME_OF_DAY' | 'LTOD' | 'LWORD' | 'ON' | 'REAL' | 'R_EDGE' | 'SINT' | 'STEP' | 'STRING' | 'TIME' | 'TIME_OF_DAY' | 'TOD' | 'TRUE' | 'UDINT' | 'UINT' | 'ULINT' | 'USINT' | 'WORD' | 'WSTRING' | '\n' (new line) | ']' | '{ ... }' (pragma) | (fixed point) | (floating point) | (identifier) | 16#[0-9A-F][0-9A-F_]* (hexadecimal bit string) | 2#[0-1][0-1]* (binary bit string) | 8#[0-7][0-7]* (octal bit string) | D | T | [0-9][0-9_]* (integer). Found text '[' that matched token '['
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.259.0&channel=cli
-
-Error: "Compile failed with 1 problem(s)"
-
+0 i=0 j=0 => m_ij=1 a_ij=10 rsum=6 csum=50
+1 i=1 j=2 => m_ij=6 a_ij=60 rsum=15 csum=90
+2 i=0 j=1 => m_ij=2 a_ij=20 rsum=6 csum=70
+3 i=1 j=0 => m_ij=4 a_ij=40 rsum=15 csum=50
+PASS    conformance/data/array_2d.st
 ### conformance/data/array_init.st
 0 => s_list=24 s_rep=20 z=0 f=TRUE
 1 => s_list=24 s_rep=20 z=0 f=TRUE
@@ -1047,5 +1040,5 @@ DIFFERS conformance/undefined/timer_pt_zero.st (implementation-defined)
 12 in=FALSE => q=FALSE et=T#0ms
 SAME    conformance/undefined/ton_pt_change.st (implementation-defined)
 
-117 tests: 87 pass, 12 fail, 15 same, 3 differs, 0 error
+117 tests: 88 pass, 11 fail, 15 same, 3 differs, 0 error
 exit 1

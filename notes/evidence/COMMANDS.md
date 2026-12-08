@@ -4,9 +4,9 @@ All run from the suite root unless noted. Checkouts live in a sibling
 `scratch/` directory; `ironplc-src` is a symlink to `scratch/ironplc`.
 
 ```sh
-# IronPLC cc3768e (0.259.0, 2026-12-07)
+# IronPLC f94e8e7 (0.259.0 and four commits, 2026-12-08)
 git clone https://github.com/ironplc/ironplc scratch/ironplc
-git -C scratch/ironplc checkout cc3768e1a9d396834a3862b0539dcbbf1b569aac
+git -C scratch/ironplc checkout f94e8e776d0df180fc3d7ec5f442fcac9b79258b
 (cd scratch/ironplc/compiler && cargo build --release --bin ironplcc)
 ln -s $PWD/scratch/ironplc ironplc-src
 (cd harness/ironplc && cargo +1.100.1 build --release)
@@ -191,6 +191,13 @@ IronPLC cc3768e (0.259.0) and its VM were built with Rust 1.100.1. The
 full suite was run with the ed.3 dialect from PR 34. Compared with 6e40df2
 run with the same dialect, 18 conformant tests changed from FAIL to PASS,
 and two implementation-defined tests changed from SAME to DIFFERS.
+
+## IronPLC refresh of 2026-12-08
+
+IronPLC f94e8e7 (0.259.0 and four commits, among them ironplc#2751 and
+the `ironplc-vm-variables` crate of ironplc#2753) and its VM were built
+with Rust 1.100.1. Compared with cc3768e, `data/array_2d` changed from
+FAIL to PASS; nothing else changed.
 
 ## STruC++ refresh of 2026-12-07
 

@@ -2,7 +2,8 @@
 
 These observations were recorded on IronPLC 6e40df2 (0.252.0) unless
 otherwise stated. On cc3768e (0.259.0), the full suite was rerun with the
-ed.3 dialect; current outputs are in `notes/evidence/ironplc-run.txt`. A
+ed.3 dialect, and again on f94e8e7 (0.259.0 and four commits); current
+outputs are in `notes/evidence/ironplc-run.txt`. A
 passing reproducer shows that the observed case no longer fails, but does
 not by itself establish the cause or scope of a fix.
 
@@ -313,7 +314,12 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   same `VAR_IN_OUT` on a FUNCTION (`SWAP`, and `TICK` in
   `undefined/short_circuit.st`) compiles and runs.
 
-## 22. (Limitation) Array initialisers with structured elements
+## 22. (Resolved at f94e8e7) Array initialisers with structured elements
+
+**f94e8e7 update:** `data/array_2d` passes too: an array initialiser may
+now be an element of an array initialiser
+(https://github.com/ironplc/ironplc/pull/2751). The description below is
+historical.
 
 **0.259.0 update:** `data/array_of_struct` passes, but `data/array_2d`
 still fails on the nested array initialiser. This finding is only partially
