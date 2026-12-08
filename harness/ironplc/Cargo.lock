@@ -94,6 +94,7 @@ version = "0.1.0"
 dependencies = [
  "ironplc-container",
  "ironplc-vm",
+ "ironplc-vm-variables",
 ]
 
 [[package]]
@@ -116,6 +117,15 @@ dependencies = [
  "csv",
  "ironplc-container",
  "ironplc-spec-requirements-gen",
+]
+
+[[package]]
+name = "ironplc-vm-variables"
+version = "0.259.0"
+dependencies = [
+ "ironplc-container",
+ "ironplc-spec-requirements-gen",
+ "ironplc-vm",
 ]
 
 [[package]]

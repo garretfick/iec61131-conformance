@@ -17,11 +17,14 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use ironplc_container::debug_format::VariableRenderer;
-use ironplc_container::debug_section::{iec_type_tag, DebugSection, VarNameEntry};
 use ironplc_container::Container;
 use ironplc_vm::{Clock, Vm, VmBuffers};
+use ironplc_vm_variables::{Value as VmValue, ValueType, Variable, Variables};
 use trace::{Expected, Status, Trace, Value};
+
+/// Nanoseconds in one millisecond: a trace gives durations in milliseconds,
+/// `VmValue::Duration` holds nanoseconds.
+const NANOS_PER_MS: i128 = 1_000_000;
 
 /// A clock that never advances: task execution time is not under test and
 /// a constant clock disables the watchdog (see ironplc `vm/src/clock.rs`).
@@ -81,57 +84,69 @@ fn collect_tests(paths: &[PathBuf]) -> Vec<PathBuf> {
     out
 }
 
-/// Encodes a trace value into the VM's 64-bit slot for the variable's
-/// declared type, as `Slot::from_i32`/`from_u32` would (signed values
-/// sign-extended, unsigned zero-extended, BOOL 0/1, TIME i32 milliseconds).
-fn encode(entry: &VarNameEntry, v: &Value) -> Result<u64, String> {
-    let tag = entry.iec_type_tag;
-    match (tag, v) {
-        (iec_type_tag::BOOL, Value::Bool(b)) => Ok(*b as u64),
-        (iec_type_tag::INT, Value::Int(i)) if (-32768..=32767).contains(i) => Ok(*i as u64),
-        (iec_type_tag::DINT, Value::Int(i)) if (i32::MIN as i64..=i32::MAX as i64).contains(i) => {
-            Ok(*i as u64)
+/// The value a trace input stands for, as `Variable::write` takes it. The
+/// API checks the kind and range against the variable's type; the harness
+/// only adds SPEC.md's rule that a bit string literal has exactly the digits
+/// of its type (2 for BYTE, 4 for WORD, 8 for DWORD).
+fn input_value(var: &Variable, v: &Value) -> Result<VmValue, String> {
+    Ok(match v {
+        Value::Bool(b) => VmValue::Bool(*b),
+        Value::Int(i) => VmValue::Int(i128::from(*i)),
+        Value::Time(ms) => VmValue::Duration(i128::from(*ms) * NANOS_PER_MS),
+        Value::Bits { v, digits } if bit_digits(var.value_type()) == Some(*digits) => {
+            VmValue::Bits(*v)
         }
-        (iec_type_tag::UINT, Value::Int(i)) if (0..=65535).contains(i) => Ok(*i as u64),
-        (iec_type_tag::TIME, Value::Time(ms)) if (0..=i32::MAX as i64).contains(ms) => Ok(*ms as u64),
-        (iec_type_tag::BYTE, Value::Bits { v, digits: 2 }) => Ok(*v),
-        (iec_type_tag::WORD, Value::Bits { v, digits: 4 }) => Ok(*v),
-        (iec_type_tag::DWORD, Value::Bits { v, digits: 8 }) => Ok(*v),
-        (iec_type_tag::REAL, Value::Real { v, .. }) => Ok((*v as f32).to_bits() as u64),
-        (iec_type_tag::LREAL, Value::Real { v, .. }) => Ok(v.to_bits()),
-        _ => Err(format!(
-            "cannot store {v} into {} : {} (type tag {tag})",
-            entry.name, entry.type_name
-        )),
+        Value::Real { v, .. } => VmValue::Real(*v),
+        Value::Str(bytes) => VmValue::String(bytes.iter().map(|&b| char::from(b)).collect()),
+        Value::Bits { .. } | Value::Any => {
+            return Err(format!(
+                "cannot store {v} into {} : {}",
+                var.name(),
+                var.type_name()
+            ))
+        }
+    })
+}
+
+/// The number of hex digits a bit string of the given type is written with.
+fn bit_digits(t: Option<ValueType>) -> Option<usize> {
+    match t? {
+        ValueType::Byte => Some(2),
+        ValueType::Word => Some(4),
+        ValueType::Dword => Some(8),
+        ValueType::Lword => Some(16),
+        _ => None,
     }
 }
 
-/// The value part of the `--dump-vars` rendering, e.g. `TRUE`, `-5`, `T#300ms`.
-fn render(
-    renderer: &VariableRenderer,
-    debug: &DebugSection,
-    entry: &VarNameEntry,
-    raw: u64,
-    data: &[u8],
-) -> String {
-    if entry.iec_type_tag == iec_type_tag::STRING {
-        // Content lives in the data region: [max_len u16][cur_len u16][char width u16][bytes]
-        let Some(layout) = debug.string_layouts.iter().find(|l| l.var_index == entry.var_index) else {
-            return "<no string layout>".into();
-        };
-        let off = layout.data_offset as usize;
-        if off + 6 > data.len() {
-            return "<string offset out of range>".into();
+/// A value read from the VM as trace text (SPEC.md "Values"), which is also
+/// what `ironplcvm run --dump-vars` prints: `TRUE`, `-5`, `16#00FF`,
+/// `T#300ms`, `'ab$20c'`. A value that cannot be read shows as `<reason>`,
+/// which no expected value matches.
+fn render(var: &Variable, value: Result<VmValue, impl std::fmt::Display>) -> String {
+    let t = var.value_type();
+    match value {
+        Err(e) => format!("<{e}>"),
+        Ok(VmValue::Bool(true)) => "TRUE".into(),
+        Ok(VmValue::Bool(false)) => "FALSE".into(),
+        Ok(VmValue::Int(i)) => i.to_string(),
+        Ok(VmValue::Bits(b)) => format!("16#{b:0w$X}", w = bit_digits(t).unwrap_or(16)),
+        // A REAL is widened exactly, so narrowing it back gives the shortest
+        // text that reads back as the same REAL.
+        Ok(VmValue::Real(r)) if t == Some(ValueType::Real) => format!("{}", r as f32),
+        Ok(VmValue::Real(r)) => format!("{r}"),
+        Ok(VmValue::Duration(ns)) if t == Some(ValueType::Ltime) => {
+            format!("LTIME#{}ms", ns / NANOS_PER_MS)
         }
-        let cur = u16::from_le_bytes([data[off + 2], data[off + 3]]) as usize;
-        let start = off + 6;
-        let end = (start + cur).min(data.len());
-        return trace::encode_string_literal(&data[start..end]);
-    }
-    let line = renderer.line(entry.var_index.raw(), raw, data);
-    match line.split_once(": ") {
-        Some((_, v)) => v.to_string(),
-        None => line,
+        Ok(VmValue::Duration(ns)) => format!("T#{}ms", ns / NANOS_PER_MS),
+        Ok(VmValue::String(s)) => {
+            let latin1: Option<Vec<u8>> = s.chars().map(|c| u8::try_from(c).ok()).collect();
+            match latin1 {
+                Some(bytes) => trace::encode_string_literal(&bytes),
+                None => format!("<{s:?} has a character beyond U+00FF>"),
+            }
+        }
+        Ok(other) => format!("<{other:?}>"),
     }
 }
 
@@ -195,30 +210,28 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
         Ok(c) => c,
         Err(e) => return Outcome::Error(format!("container read: {e}")),
     };
-    let debug = match container.debug_section.as_ref() {
-        Some(d) => d,
-        None => return Outcome::Error("container has no debug section".into()),
+    // Variables are reached by name and by value through
+    // ironplc-vm-variables, so the harness knows nothing of slots, the data
+    // region or the debug section.
+    let vars = match Variables::new(&container) {
+        Ok(v) => v,
+        Err(e) => return Outcome::Error(e.to_string()),
     };
-    // `program_variable` finds program and global variables alike. A
-    // SPEC.md version 2 name `inst.var` is looked up as `var`: IronPLC
-    // runs a single program instance (ironplc#1613), so there is no
-    // ambiguity to resolve.
-    let resolve = |name: &str| -> Result<VarNameEntry, String> {
+    // `find` finds program and global variables alike. A SPEC.md version 2
+    // name `inst.var` is looked up as `var`: IronPLC runs a single program
+    // instance (ironplc#1613), so there is no ambiguity to resolve.
+    let resolve = |name: &str| -> Result<Variable, String> {
         let bare = name.rsplit('.').next().unwrap_or(name);
-        debug
-            .program_variable(bare)
-            .cloned()
-            .ok_or_else(|| format!("program declares no variable '{name}'"))
+        vars.find(bare).map_err(|e| format!("{name}: {e}"))
     };
-    let inputs: Vec<VarNameEntry> = match trace.inputs.iter().map(|n| resolve(n)).collect() {
+    let inputs: Vec<Variable> = match trace.inputs.iter().map(|n| resolve(n)).collect() {
         Ok(v) => v,
         Err(e) => return Outcome::Error(e),
     };
-    let outputs: Vec<VarNameEntry> = match trace.outputs.iter().map(|n| resolve(n)).collect() {
+    let outputs: Vec<Variable> = match trace.outputs.iter().map(|n| resolve(n)).collect() {
         Ok(v) => v,
         Err(e) => return Outcome::Error(e),
     };
-    let renderer = VariableRenderer::new(&container);
 
     let mut bufs = VmBuffers::from_container(&container);
     let mut running = match Vm::new().load(&container, &mut bufs) {
@@ -235,14 +248,11 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
 
     for rec in &trace.records {
         for (name, value) in &rec.inputs {
-            let entry = &inputs[trace.inputs.iter().position(|n| n == name).unwrap()];
-            match encode(entry, value) {
-                Ok(raw) => {
-                    if let Err(t) = running.write_variable_raw(entry.var_index, raw) {
-                        return Outcome::Error(format!("write {name}: {t}"));
-                    }
-                }
-                Err(e) => return Outcome::Error(format!("cycle {}: {e}", rec.cycle)),
+            let var = &inputs[trace.inputs.iter().position(|n| n == name).unwrap()];
+            let written = input_value(var, value)
+                .and_then(|v| var.write(&mut running, &v).map_err(|e| e.to_string()));
+            if let Err(e) = written {
+                return Outcome::Error(format!("cycle {}: write {name}: {e}", rec.cycle));
             }
         }
         let uptime_us = rec.cycle * trace.period_ms * 1000;
@@ -280,12 +290,8 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
                 let actual: Vec<(String, String)> = outputs
                     .iter()
                     .zip(trace.outputs.iter())
-                    .map(|(e, trace_name)| {
-                        let raw = running.read_variable_raw(e.var_index).unwrap_or(0);
-                        (
-                            trace_name.to_ascii_lowercase(),
-                            render(&renderer, debug, e, raw, running.data_region()),
-                        )
+                    .map(|(var, trace_name)| {
+                        (trace_name.to_ascii_lowercase(), render(var, var.read(&running)))
                     })
                     .collect();
                 let out_part: String = actual.iter().map(|(n, v)| format!(" {n}={v}")).collect();
@@ -304,7 +310,10 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
                             let lreal = outputs
                                 .iter()
                                 .zip(trace.outputs.iter())
-                                .any(|(e, tn)| tn.eq_ignore_ascii_case(name) && e.iec_type_tag == iec_type_tag::LREAL);
+                                .any(|(var, tn)| {
+                                    tn.eq_ignore_ascii_case(name)
+                                        && var.value_type() == Some(ValueType::Lreal)
+                                });
                             if !value.matches(got, lreal) {
                                 problems.push(format!(
                                     "cycle {} (trace line {}): {name} expected {value}, got {got}",

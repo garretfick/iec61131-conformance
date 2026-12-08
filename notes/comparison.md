@@ -8,7 +8,7 @@ another runtime. See `notes/fuzz-2026-11-07.md` for the latest search.
 
 | runtime | version | how it was driven |
 |---|---|---|
-| IronPLC | commit `f94e8e7`, workspace 0.259.0, `ironplcc compile` + `ironplc_vm` crate | `harness/ironplc` (Rust): `write_variable_raw` per cycle, `run_round(uptime_us)` with simulated time |
+| IronPLC | commit `f94e8e7`, workspace 0.259.0, `ironplcc compile` + `ironplc_vm` and `ironplc_vm_variables` crates | `harness/ironplc` (Rust): inputs written and outputs read by name and value through `ironplc_vm_variables` per cycle, `run_round(uptime_us)` with simulated time |
 | OpenPLC's matiec | OpenPLC_v3 commit `b5d4135`, `utils/matiec_src` (an older matiec snapshot), its `iec2c` and `lib` | `harness/matiec` with `--iec2c`/`--matiec-lib` pointing at the fork |
 | STruC++ | Autonomy-Logic/STruCpp commit `225c93e` (v1.0.0), the ST to C++14 compiler of OpenPLC Runtime v4, built from source | `harness/strucpp` (Python): generated C++ driver, `IECVar::set/get`, `__CURRENT_TIME_NS` set per step |
 | matiec (iec2c) | commit `dd35fae` (2026-11-15), built from source with `./configure && make` after `apt-get install flex` | `harness/matiec/run.py`: `iec2c -I lib prog.st` on the test plus a generated `CONFIGURATION` (one task, `INTERVAL := T#<period>ms`), a generated C driver sets `__CURRENT_TIME` and the `RES0__INST0.<VAR>.value` fields, calls `config_run__(tick)` once per record |

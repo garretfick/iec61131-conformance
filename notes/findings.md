@@ -276,7 +276,14 @@ Reported: https://github.com/ironplc/ironplc/issues/2549
   priority order (`vm.rs`, `run_round`), so #1613 is the only gap for
   `two_periods`, `priority_order` and `global_exchange`.
 
-## 19. (Limitation) No API to write a STRING from outside the VM
+## 19. (Resolved at f94e8e7) No API to write a STRING from outside the VM
+
+**f94e8e7 update:** IronPLC's `ironplc-vm-variables` crate
+(https://github.com/ironplc/ironplc/pull/2753) reads and writes program
+variables and globals by name and value, STRING and WSTRING included, and
+the harness now reads and writes every variable through it. SPEC.md
+version 1 still allows STRING outputs only, so no test gives a string
+input yet. The description below is historical.
 
 - `VmRunning` offers `write_variable_raw` for scalar slots and a read-only
   `data_region()`; a string's content lives in the data region at the

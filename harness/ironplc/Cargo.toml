@@ -7,9 +7,11 @@ license = "CC0-1.0"
 
 # The IronPLC checkout is reached through the `ironplc-src` symlink at the
 # suite root (see README.md). The harness links the VM crate directly so it
-# can drive simulated time and write inputs, which the ironplcvm CLI cannot.
+# can drive simulated time, which the ironplcvm CLI cannot, and reads and
+# writes variables by name and value through ironplc-vm-variables.
 [dependencies]
 ironplc-vm = { path = "../../ironplc-src/compiler/vm" }
+ironplc-vm-variables = { path = "../../ironplc-src/compiler/vm-variables" }
 ironplc-container = { path = "../../ironplc-src/compiler/container" }
 
 [workspace]

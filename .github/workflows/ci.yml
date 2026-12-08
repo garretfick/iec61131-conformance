@@ -95,7 +95,8 @@ jobs:
 
       - name: Build IronPLC and harness
         run: |
-          # Only the compiler binary is needed: the harness links the VM crate.
+          # Only the compiler binary is needed: the harness links the VM
+          # crates (ironplc-vm, and ironplc-vm-variables for its variables).
           (cd ironplc-src/compiler && cargo build --release --bin ironplcc)
           (cd harness/ironplc && cargo +1.100.1 build --release)
 
