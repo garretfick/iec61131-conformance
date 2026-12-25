@@ -2,9 +2,9 @@
 
 These observations were recorded on IronPLC 6e40df2 (0.252.0) unless
 otherwise stated. On cc3768e (0.259.0), the full suite was rerun with the
-ed.3 dialect, and again on f94e8e7 (0.259.0 and four commits); current
-outputs are in `notes/evidence/ironplc-run.txt`. A
-passing reproducer shows that the observed case no longer fails, but does
+ed.3 dialect, and again on f94e8e7 (0.259.0 and four commits) and
+a388f3a (workspace 0.262.0); current outputs are in
+`notes/evidence/ironplc-run.txt`. A passing reproducer shows that the observed case no longer fails, but does
 not by itself establish the cause or scope of a fix.
 
 ## 1. (Resolved in 0.259.0) TOF produces an off-delay at power-up although IN was never TRUE
@@ -213,9 +213,15 @@ Reported: https://github.com/ironplc/ironplc/issues/2550
   (array-of-struct element), #2331 (structure output of an FB), and #2523
   (structure input field read).
 
-## 14. `EN :=` in a function block invocation is a syntax error
+## 14. (Resolved at a388f3a) `EN :=` in a function block invocation is a syntax error
 
 Reported: https://github.com/ironplc/ironplc/issues/2549
+
+**a388f3a update:** The suite now passes `pou/fb_en_eno`: `EN` and `ENO` are
+names (https://github.com/ironplc/ironplc/pull/2845), and a function block's
+own EN and ENO have their standard meaning
+(https://github.com/ironplc/ironplc/pull/2973). The description below is
+historical.
 
 - Reproducer: `conformance/pou/fb_en_eno.st` line 25, `c(EN := run_it,
   inc := inc);`: `P0002 Syntax error ... Found text 'EN' that matched
@@ -314,7 +320,11 @@ input yet. The description below is historical.
   before its METHOD and PROPERTY declarations (`parser/src/parser.rs`,
   `function_block_declaration`), and the test puts the body after them.
 
-## 21. (Limitation) VAR_IN_OUT of a function block is not lowered
+## 21. (Resolved at a388f3a) VAR_IN_OUT of a function block is not lowered
+
+**a388f3a update:** The suite now passes `pou/fb_in_out`
+(https://github.com/ironplc/ironplc/pull/2960). The description below is
+historical.
 
 - Reproducer: `pou/fb_in_out.st`: `P9999 Capability is not implemented` at
   `acc := acc + inc;` inside the FB (`lowering/src/program.rs#L581`). The
@@ -430,7 +440,11 @@ resolved; the description below records the earlier behavior.
 - STruC++ accepts the ST but its variadic runtime overload cannot deduce
   STRING variable wrappers; rk also declares a two-input CONCAT only.
 
-## 29. (Defect) An array element cannot be passed to a function's VAR_IN_OUT
+## 29. (Resolved at a388f3a) An array element cannot be passed to a function's VAR_IN_OUT
+
+**a388f3a update:** The suite now passes `pou/inout_array_element` and
+`pou/inout_struct_field` (https://github.com/ironplc/ironplc/pull/2959).
+The description below is historical.
 
 - Reported: https://github.com/ironplc/ironplc/issues/2615
 - Reproducer:

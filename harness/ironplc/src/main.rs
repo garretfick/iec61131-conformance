@@ -16,6 +16,7 @@ mod trace;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::time::Duration;
 
 use ironplc_container::Container;
 use ironplc_vm::{Clock, Vm, VmBuffers};
@@ -30,8 +31,8 @@ const NANOS_PER_MS: i128 = 1_000_000;
 /// a constant clock disables the watchdog (see ironplc `vm/src/clock.rs`).
 struct FrozenClock;
 impl Clock for FrozenClock {
-    fn now_us(&mut self) -> u64 {
-        0
+    fn now(&mut self) -> Duration {
+        Duration::ZERO
     }
 }
 
@@ -255,9 +256,9 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
                 return Outcome::Error(format!("cycle {}: write {name}: {e}", rec.cycle));
             }
         }
-        let uptime_us = rec.cycle * trace.period_ms * 1000;
+        let uptime = Duration::from_millis(rec.cycle * trace.period_ms);
         let scans_before = running.scan_count();
-        let result = running.run_round(uptime_us, &mut clock);
+        let result = running.run_round(uptime, &mut clock);
 
         let input_part: String = rec
             .inputs
@@ -281,7 +282,7 @@ fn run_test(st: &Path, opts: &Options) -> Outcome {
             Ok(()) => {
                 if running.scan_count() == scans_before {
                     return Outcome::Error(format!(
-                        "cycle {}: the VM ran no scan at t={uptime_us}us (is the program freewheeling?)",
+                        "cycle {}: the VM ran no scan at t={uptime:?} (is the program freewheeling?)",
                         rec.cycle
                     ));
                 }

@@ -11,7 +11,7 @@ error[P9999]: Capability is not implemented (yet!)
   │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
   │
   = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
+  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -28,7 +28,7 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -51,7 +51,7 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -68,7 +68,7 @@ error[P9999]: Capability is not implemented (yet!)
   │         ^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
   │
   = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
+  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -332,42 +332,11 @@ PASS    conformance/edge/r_trig.st
 10 r=TRUE => q_sr=TRUE q_rs=FALSE
 PASS    conformance/edge/sr_rs.st
 ### conformance/ops/bcd_conversions.st
-FAIL    conformance/ops/bcd_conversions.st
-        ironplcc failed to compile the program:
-error[P4017]: Function is not declared (function=UINT_TO_BCD_WORD)
-   ┌─ <root>/conformance/ops/bcd_conversions.st:16:13
-   │
-16 │   to_bcd := UINT_TO_BCD_WORD(n);
-   │             ^^^^^^^^^^^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
-
-error[P4017]: Function is not declared (function=WORD_BCD_TO_UINT)
-   ┌─ <root>/conformance/ops/bcd_conversions.st:17:15
-   │
-17 │   from_bcd := WORD_BCD_TO_UINT(w);
-   │               ^^^^^^^^^^^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
-
-error[P4017]: Function is not declared (function=WORD_BCD_TO_UINT)
-   ┌─ <root>/conformance/ops/bcd_conversions.st:18:17
-   │
-18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
-   │                 ^^^^^^^^^^^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
-
-error[P4017]: Function is not declared (function=UINT_TO_BCD_WORD)
-   ┌─ <root>/conformance/ops/bcd_conversions.st:18:34
-   │
-18 │   round_trip := WORD_BCD_TO_UINT(UINT_TO_BCD_WORD(n));
-   │                                  ^^^^^^^^^^^^^^^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4017.html?version=0.259.0&channel=cli
-
-Error: "Compile failed with 4 problem(s)"
-
+0 n=1234 w=16#1234 => to_bcd=16#1234 from_bcd=1234 round_trip=1234
+1 n=0 w=16#0099 => to_bcd=16#0000 from_bcd=99 round_trip=0
+2 n=9999 w=16#9999 => to_bcd=16#9999 from_bcd=9999 round_trip=9999
+3 n=7 w=16#1000 => to_bcd=16#0007 from_bcd=1000 round_trip=7
+PASS    conformance/ops/bcd_conversions.st
 ### conformance/ops/bit_expr_operands.st
 0 a=16#3C b=16#0F w=16#1234 n=0 => n_xor=16#CC n_and=16#FFCB s_or=16#3F r_xor=16#33 r_w=16#EDCB same=TRUE
 1 a=16#F0 b=16#F0 w=16#0000 n=4 => n_xor=16#FF n_and=16#FFFF s_or=16#00 r_xor=16#FF r_w=16#FFFF same=TRUE
@@ -388,74 +357,9 @@ PASS    conformance/ops/bit_literals.st
 4 b=16#00 m=16#00 w=16#1234 d=16#12345678 n=16 => o_and=16#00 o_or=16#00 o_xor=16#00 o_not=16#FF w_shl=16#0000 w_shr=16#0000 w_rol=16#1234 w_ror=16#1234 d_shl=16#56780000 d_shr=16#00001234 d_rol=16#56781234 d_ror=16#56781234
 PASS    conformance/ops/bit_ops.st
 ### conformance/ops/compare_extensible.st
-FAIL    conformance/ops/compare_extensible.st
-        ironplcc failed to compile the program:
-error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:25:9
-   │
-25 │   q1 := GT(a, b, c);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:26:9
-   │
-26 │   q2 := GT(a, c, b);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=GE, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:27:9
-   │
-27 │   q3 := GE(a, a, c);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=EQ, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:28:9
-   │
-28 │   q4 := EQ(e, e, e);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=EQ, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:29:9
-   │
-29 │   q5 := EQ(e, e, f);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=LT, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:30:9
-   │
-30 │   q6 := LT(c, b, a);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=LE, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:31:9
-   │
-31 │   q7 := LE(c, a, b);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-error[P4018]: Function call has wrong number of arguments (function=GT, expected=2, actual=3)
-   ┌─ <root>/conformance/ops/compare_extensible.st:32:9
-   │
-32 │   q8 := GT(d, c, a);
-   │         ^^ Function call
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4018.html?version=0.259.0&channel=cli
-
-Error: "Compile failed with 8 problem(s)"
-
+0 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+1 => q1=TRUE q2=FALSE q3=TRUE q4=TRUE q5=FALSE q6=TRUE q7=FALSE q8=FALSE
+PASS    conformance/ops/compare_extensible.st
 ### conformance/ops/conversions.st
 0 i=100 ip=100 d=-1000 dp=1000 u=30000 ub=30000 => i2d=100 i2u=100 d2i=-1000 d2u=1000 u2i=30000 u2d=30000
 1 i=0 ip=0 d=0 dp=0 u=0 ub=0 => i2d=0 i2u=0 d2i=0 d2u=0 u2i=0 u2d=0
@@ -626,78 +530,28 @@ PASS    conformance/ops/time_mul.st
 6 r=100.0 => t=100
 PASS    conformance/ops/trunc.st
 ### conformance/pou/fb_edge_inputs.st
-FAIL    conformance/pou/fb_edge_inputs.st
-        ironplcc failed to compile the program:
-error[P4002]: Function invocation assigns named (formal) input that is not defined (invocation=EDGES, undefined input=r)
-   ┌─ <root>/conformance/pou/fb_edge_inputs.st:41:3
-   │  
- 7 │ ╭ FUNCTION_BLOCK EDGES
- 8 │ │   VAR_INPUT
- 9 │ │     r : BOOL R_EDGE;
-10 │ │     f : BOOL F_EDGE;
-   · │
-25 │ │   END_IF;
-26 │ │ END_FUNCTION_BLOCK
-   │ ╰──────────────────' Function block declaration
-   ·  
-41 │     e(r := x, f := x);
-   │     ^^^^^^^^^^^^^^^^^ Function block invocation
-   │  
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4002.html?version=0.259.0&channel=cli
-
-error[P4002]: Function invocation assigns named (formal) input that is not defined (invocation=EDGES, undefined input=f)
-   ┌─ <root>/conformance/pou/fb_edge_inputs.st:41:3
-   │  
- 7 │ ╭ FUNCTION_BLOCK EDGES
- 8 │ │   VAR_INPUT
- 9 │ │     r : BOOL R_EDGE;
-10 │ │     f : BOOL F_EDGE;
-   · │
-25 │ │   END_IF;
-26 │ │ END_FUNCTION_BLOCK
-   │ ╰──────────────────' Function block declaration
-   ·  
-41 │     e(r := x, f := x);
-   │     ^^^^^^^^^^^^^^^^^ Function block invocation
-   │  
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P4002.html?version=0.259.0&channel=cli
-
-Error: "Compile failed with 2 problem(s)"
-
+0 x=TRUE => rq=TRUE fq=FALSE nr=1 nf=0
+1 x=TRUE => rq=FALSE fq=FALSE nr=1 nf=0
+2 x=FALSE => rq=FALSE fq=TRUE nr=1 nf=1
+3 x=FALSE => rq=FALSE fq=FALSE nr=1 nf=1
+4 x=TRUE => rq=TRUE fq=FALSE nr=2 nf=1
+5 x=FALSE => rq=FALSE fq=TRUE nr=2 nf=2
+6 x=TRUE => rq=TRUE fq=FALSE nr=3 nf=2
+PASS    conformance/pou/fb_edge_inputs.st
 ### conformance/pou/fb_en_eno.st
-FAIL    conformance/pou/fb_en_eno.st
-        ironplcc failed to compile the program:
-error[P0002]: Syntax error
-  ┌─ <root>/conformance/pou/fb_en_eno.st:7:5
-  │
-7 │     EN  : BOOL := TRUE;
-  │     ^^ Expected ' ' (space) | '\t' (tab) | '(* ... *)' (comment) | ';' | 'END_VAR' | 'F_EDGE' | 'NON_RETAIN' | 'ON' | 'PERSISTENT' | 'RETAIN' | 'R_EDGE' | 'STEP' | '\n' (new line) | '{ ... }' (pragma) | (identifier). Found text 'EN' that matched token 'EN'
-  │
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P0002.html?version=0.259.0&channel=cli
-
-Error: "Compile failed with 1 problem(s)"
-
+0 run_it=TRUE inc=5 => total=5 done=TRUE
+1 run_it=FALSE => total=5 done=FALSE
+2 inc=100 => total=5 done=FALSE
+3 run_it=TRUE => total=105 done=TRUE
+4 inc=-5 => total=100 done=TRUE
+5 run_it=FALSE => total=100 done=FALSE
+PASS    conformance/pou/fb_en_eno.st
 ### conformance/pou/fb_in_out.st
-FAIL    conformance/pou/fb_in_out.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/fb_in_out.st:11:7
-   │
-11 │   acc := acc + inc;
-   │       ^^ Not implemented at lowering/src/program.rs#L610
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
-
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/fb_in_out.st:43:3
-   │
-43 │   add_fb(inc := inc, acc := total);
-   │   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Not implemented at lowering/src/program.rs#L610
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 2 problem(s)"
-
+0 inc=5 => total=5 p=2 q=1 ok=TRUE
+1 inc=3 => total=8 p=1 q=2 ok=TRUE
+2 inc=0 => total=8 p=2 q=1 ok=TRUE
+3 inc=-8 => total=0 p=1 q=2 ok=TRUE
+PASS    conformance/pou/fb_in_out.st
 ### conformance/pou/fb_input_defaults.st
 0 => total=11 untouched=7 base=6
 1 => total=12 untouched=7 base=7
@@ -764,35 +618,19 @@ PASS    conformance/pou/function_var_not_retained.st
 3 a=9 b=3 => ok=TRUE q=3 r=0
 PASS    conformance/pou/function_var_output.st
 ### conformance/pou/inout_array_element.st
-FAIL    conformance/pou/inout_array_element.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/inout_array_element.st:28:5
-   │
-28 │   r := BUMP(arr[i], 5);
-   │     ^^ Statement code generation does not support yet
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 1 problem(s)"
-
+0 i=1 => r=5 s=1 e1=5 e2=0 e3=1
+1 i=3 => r=6 s=7 e1=5 e2=0 e3=7
+2 i=2 => r=5 s=8 e1=5 e2=5 e3=8
+PASS    conformance/pou/inout_array_element.st
 ### conformance/pou/inout_call_in_std_arg.st
 0 i0=25 => a=9 m=2 s=3 x=2 q=4 r=7 calls=4
 1 i0=-31 => a=5 m=-31 s=7 x=-3 q=8 r=7 calls=8
 PASS    conformance/pou/inout_call_in_std_arg.st
 ### conformance/pou/inout_struct_field.st
-FAIL    conformance/pou/inout_struct_field.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/inout_struct_field.st:37:6
-   │
-37 │   r1 := BUMP(p.x, 5);
-   │      ^^ Statement code generation does not support yet
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 1 problem(s)"
-
+0 i=1 => r1=5 r2=1 px=5 e1=1 e2=0 e3=0
+1 i=3 => r1=10 r2=1 px=10 e1=1 e2=0 e3=1
+2 i=1 => r1=15 r2=2 px=15 e1=2 e2=0 e3=1
+PASS    conformance/pou/inout_struct_field.st
 ### conformance/pou/output_array_element.st
 0 i=1 x=9 => q=2 q2=2 e1=1 e2=0 e3=2
 1 i=2 x=7 => q=1 q2=2 e1=1 e2=3 e3=0
@@ -1010,7 +848,7 @@ error[P9999]: Capability is not implemented (yet!)
    │         ^^^^^^ 2nd PROGRAM declaration; the compiler currently runs only one PROGRAM
    │
    = Compile a single PROGRAM for now. Support for more than one PROGRAM is tracked in https://github.com/ironplc/ironplc/issues/1613
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.259.0&channel=cli&file=<file>&line=<n>
+   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
 
 Error: "Compile failed with 1 problem(s)"
 
@@ -1040,5 +878,5 @@ DIFFERS conformance/undefined/timer_pt_zero.st (implementation-defined)
 12 in=FALSE => q=FALSE et=T#0ms
 SAME    conformance/undefined/ton_pt_change.st (implementation-defined)
 
-117 tests: 88 pass, 11 fail, 15 same, 3 differs, 0 error
+117 tests: 95 pass, 4 fail, 15 same, 3 differs, 0 error
 exit 1

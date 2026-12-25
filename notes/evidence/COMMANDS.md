@@ -4,9 +4,9 @@ All run from the suite root unless noted. Checkouts live in a sibling
 `scratch/` directory; `ironplc-src` is a symlink to `scratch/ironplc`.
 
 ```sh
-# IronPLC f94e8e7 (0.259.0 and four commits, 2026-12-08)
+# IronPLC a388f3a (workspace 0.262.0, 2026-12-25)
 git clone https://github.com/ironplc/ironplc scratch/ironplc
-git -C scratch/ironplc checkout f94e8e776d0df180fc3d7ec5f442fcac9b79258b
+git -C scratch/ironplc checkout a388f3a62cccd05374dc8bc894ee92a119bd13f4
 (cd scratch/ironplc/compiler && cargo build --release --bin ironplcc)
 ln -s $PWD/scratch/ironplc ironplc-src
 (cd harness/ironplc && cargo +1.100.1 build --release)
@@ -198,6 +198,16 @@ IronPLC f94e8e7 (0.259.0 and four commits, among them ironplc#2751 and
 the `ironplc-vm-variables` crate of ironplc#2753) and its VM were built
 with Rust 1.100.1. Compared with cc3768e, `data/array_2d` changed from
 FAIL to PASS; nothing else changed.
+
+## IronPLC refresh of 2026-12-25
+
+IronPLC a388f3a (workspace 0.262.0) and its VM were built with Rust
+1.100.1. The harness was changed for the VM API of ironplc#2839, which
+takes times as `Duration`; it no longer builds against older pins.
+Compared with f94e8e7, seven tests changed from FAIL to PASS:
+`ops/bcd_conversions`, `ops/compare_extensible`, `pou/fb_edge_inputs`,
+`pou/fb_en_eno`, `pou/fb_in_out`, `pou/inout_array_element` and
+`pou/inout_struct_field`. No other verdict or recorded value changed.
 
 ## STruC++ refresh of 2026-12-07
 
