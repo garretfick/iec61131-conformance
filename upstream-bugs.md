@@ -116,6 +116,7 @@ Still present at matiec `c316fe5` (2026-11-16, issue open).
 ## IronPLC `6e40df2` (0.252.0): an array element cannot be a VAR_IN_OUT argument
 
 Added 2026-11-15. Reported: https://github.com/ironplc/ironplc/issues/2615
+Fixed at `11effb5` (ironplc#2959, 2026-12-24).
 
 - Reproducer: [inout_array_element.st](conformance/pou/inout_array_element.st).
 - `BUMP(arr[i], 5)` and `BUMP(n := arr[3], d := 1)` are P9999 "Statement code
@@ -124,7 +125,7 @@ Added 2026-11-15. Reported: https://github.com/ironplc/ironplc/issues/2615
 - `codegen/src/body/mod.rs` `args_can_emit`: `Arg::Ref(place)` must resolve
   through `place::variable_name` to a named variable; an indexed place does
   not. Still so on `main` (2026-11-15). 13 of 120 `array_calls` seeds.
-- See [finding 29](notes/findings.md#29-defect-an-array-element-cannot-be-passed-to-a-functions-var_in_out).
+- See [finding 29](notes/findings.md#29-resolved-at-11effb5-an-array-element-cannot-be-passed-to-a-functions-var_in_out).
 
 ## Extensions of existing findings
 
