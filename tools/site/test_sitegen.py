@@ -181,10 +181,9 @@ class Findings(unittest.TestCase):
         self.assertIn(("beremiz/matiec", 54), f["matiec-19"]["refs"])
         self.assertEqual(f["matiec-19"]["status"], "reported")
         self.assertEqual(f["ironplc-6"]["status"], "fixed")
-        for n in (1, 2, 3, 9, 10, 13, 16, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30):
+        for n in (1, 2, 3, 9, 10, 13, 14, 16, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30):
             self.assertEqual(f[f"ironplc-{n}"]["status"], "fixed", n)
         self.assertEqual(f["ironplc-18"]["status"], "limitation")
-        self.assertEqual(f["ironplc-14"]["status"], "reported")
         for n in (1, 2, 3, 4, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20):
             self.assertEqual(f[f"strucpp-{n}"]["status"], "fixed", n)
         for n in (1, 7, 8):

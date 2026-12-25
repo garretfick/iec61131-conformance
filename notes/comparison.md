@@ -8,7 +8,7 @@ another runtime. See `notes/fuzz-2026-11-07.md` for the latest search.
 
 | runtime | version | how it was driven |
 |---|---|---|
-| IronPLC | commit `11effb5`, workspace 0.262.0, `ironplcc compile` + `ironplc_vm` and `ironplc_vm_variables` crates | `harness/ironplc` (Rust): inputs written and outputs read by name and value through `ironplc_vm_variables` per cycle, `run_round(uptime)` with simulated time |
+| IronPLC | commit `a388f3a`, workspace 0.262.0, `ironplcc compile` + `ironplc_vm` and `ironplc_vm_variables` crates | `harness/ironplc` (Rust): inputs written and outputs read by name and value through `ironplc_vm_variables` per cycle, `run_round(uptime)` with simulated time |
 | OpenPLC's matiec | OpenPLC_v3 commit `b5d4135`, `utils/matiec_src` (an older matiec snapshot), its `iec2c` and `lib` | `harness/matiec` with `--iec2c`/`--matiec-lib` pointing at the fork |
 | STruC++ | Autonomy-Logic/STruCpp commit `225c93e` (v1.0.0), the ST to C++14 compiler of OpenPLC Runtime v4, built from source | `harness/strucpp` (Python): generated C++ driver, `IECVar::set/get`, `__CURRENT_TIME_NS` set per step |
 | matiec (iec2c) | commit `dd35fae` (2026-11-15), built from source with `./configure && make` after `apt-get install flex` | `harness/matiec/run.py`: `iec2c -I lib prog.st` on the test plus a generated `CONFIGURATION` (one task, `INTERVAL := T#<period>ms`), a generated C driver sets `__CURRENT_TIME` and the `RES0__INST0.<VAR>.value` fields, calls `config_run__(tick)` once per record |
@@ -94,7 +94,7 @@ in sync with the evidence.
 | pou/fb_input_defaults | PASS | PASS | PASS | PASS | PASS | **ERROR** (see evidence) | PASS | PASS |  |
 | pou/function_var_not_retained | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |  |
 | pou/fb_var_temp | PASS | PASS | PASS | PASS | PASS | **ERROR** (see evidence) | PASS | PASS | IronPLC: VAR_TEMP in an FB is P9999 not implemented (findings #10, ironplc#1969) |
-| pou/fb_en_eno | **FAIL** (compile) | PASS | PASS | **FAIL** (cycles 1-5) | **FAIL** (cycles 0-5) | **ERROR** (see evidence) | **FAIL** (cycles 0-5) | PASS | COUNT declares EN and ENO itself (ed.2 2.5.2.1a, ed.3 6.6.1.5) and ENO is read with `ENO =>` in the call (issue #16). IronPLC parses the declarations of EN and ENO but does not implement them (P9999, findings #14); RuSTy and rk accept it but run the body whatever EN is and leave ENO FALSE (RuSTy #5, rk #6); STruC++ declares its own ENO as well and the C++ does not build (STruC++ #21); matiec, its fork and truST pass |
+| pou/fb_en_eno | PASS | PASS | PASS | **FAIL** (cycles 1-5) | **FAIL** (cycles 0-5) | **ERROR** (see evidence) | **FAIL** (cycles 0-5) | PASS | COUNT declares EN and ENO itself (ed.2 2.5.2.1a, ed.3 6.6.1.5) and ENO is read with `ENO =>` in the call (issue #16). IronPLC passes since ironplc#2973 (findings #14); RuSTy and rk accept the declarations but run the body whatever EN is and leave ENO FALSE (RuSTy #5, rk #6); STruC++ declares its own ENO as well and the C++ does not build (STruC++ #21); matiec, its fork and truST pass |
 | ops/precedence | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |  |
 | ops/std_functions | PASS | PASS | PASS | PASS | PASS | **ERROR** (see evidence) | PASS | PASS |  |
 | ops/std_functions_ext | PASS | PASS | PASS | PASS | **FAIL** (compile) | **FAIL** (see evidence) | **FAIL** (compile) | PASS | IronPLC passes since 0.252.0 (MAX and MIN with three inputs were P4018, findings #11, fixed by ironplc#2551); RuSTy: formal argument names on a standard function (`LIMIT(MN := ..)`) are E048 "Could not resolve reference to MN" (other runtimes #4) |
@@ -189,7 +189,7 @@ in sync with the evidence.
 | ops/move | PASS | PASS | PASS | PASS | **FAIL** (compile) | **FAIL** (see evidence) | PASS | PASS | trace pending verification (V-06); RuSTy's compiler panics on MOVE of a STRING (expression_generator.rs:3119); rk's MOVE returns no value; 4diac: the IDE does not export the program |
 | pou/fb_edge_inputs | PASS | **FAIL** (compile) | **FAIL** (compile) | **FAIL** (compile) | **FAIL** (compile) | **ERROR** (see evidence) | PASS | PASS | trace pending verification (V-01); matiec and the OpenPLC fork accept R_EDGE but reject `IF r` (not BOOL); IronPLC passes since ironplc#2781; STruC++ and RuSTy do not parse R_EDGE; the 4diac harness has no FUNCTION_BLOCK |
 
-Totals (117 tests, 99 with `status: conformant`): conformant tests passed, IronPLC 94/99; matiec 87/99; OpenPLC's matiec 76/99; STruC++ 90/99; RuSTy 78/99; 4diac 49/99; rk 81/99; truST 99/99. 31 of the 117 tests have the same result on all eight runtimes.
+Totals (117 tests, 99 with `status: conformant`): conformant tests passed, IronPLC 95/99; matiec 87/99; OpenPLC's matiec 76/99; STruC++ 90/99; RuSTy 78/99; 4diac 49/99; rk 81/99; truST 99/99. 31 of the 117 tests have the same result on all eight runtimes.
 
 <!-- results:end -->
 

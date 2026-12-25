@@ -539,26 +539,13 @@ PASS    conformance/ops/trunc.st
 6 x=TRUE => rq=TRUE fq=FALSE nr=3 nf=2
 PASS    conformance/pou/fb_edge_inputs.st
 ### conformance/pou/fb_en_eno.st
-FAIL    conformance/pou/fb_en_eno.st
-        ironplcc failed to compile the program:
-error[P9999]: Capability is not implemented (yet!)
-  ┌─ <root>/conformance/pou/fb_en_eno.st:7:5
-  │
-7 │     EN  : BOOL := TRUE;
-  │     ^^ Enable input EN
-  │
-  = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
-
-error[P9999]: Capability is not implemented (yet!)
-   ┌─ <root>/conformance/pou/fb_en_eno.st:11:5
-   │
-11 │     ENO   : BOOL;
-   │     ^^^ Enable output ENO
-   │
-   = Learn more: https://www.ironplc.com/reference/compiler/problems/P9999.html?version=0.262.0&channel=cli&file=<file>&line=<n>
-
-Error: "Compile failed with 2 problem(s)"
-
+0 run_it=TRUE inc=5 => total=5 done=TRUE
+1 run_it=FALSE => total=5 done=FALSE
+2 inc=100 => total=5 done=FALSE
+3 run_it=TRUE => total=105 done=TRUE
+4 inc=-5 => total=100 done=TRUE
+5 run_it=FALSE => total=100 done=FALSE
+PASS    conformance/pou/fb_en_eno.st
 ### conformance/pou/fb_in_out.st
 0 inc=5 => total=5 p=2 q=1 ok=TRUE
 1 inc=3 => total=8 p=1 q=2 ok=TRUE
@@ -891,5 +878,5 @@ DIFFERS conformance/undefined/timer_pt_zero.st (implementation-defined)
 12 in=FALSE => q=FALSE et=T#0ms
 SAME    conformance/undefined/ton_pt_change.st (implementation-defined)
 
-117 tests: 94 pass, 5 fail, 15 same, 3 differs, 0 error
+117 tests: 95 pass, 4 fail, 15 same, 3 differs, 0 error
 exit 1

@@ -6,12 +6,12 @@ Notable changes are recorded here following Keep a Changelog.
 
 ### Changed
 
-- Updated IronPLC to `11effb5` (workspace 0.262.0) and refreshed its
+- Updated IronPLC to `a388f3a` (workspace 0.262.0) and refreshed its
   evidence. The harness follows IronPLC's VM API, which now takes times as
-  `Duration` instead of microseconds (ironplc#2839). Six more tests pass:
+  `Duration` instead of microseconds (ironplc#2839). Seven more tests pass:
   `ops/bcd_conversions`, `ops/compare_extensible`, `pou/fb_edge_inputs`,
-  `pou/fb_in_out`, `pou/inout_array_element` and `pou/inout_struct_field`
-  (findings #21, #29), so IronPLC passes 94 of the 99 conformant tests.
+  `pou/fb_en_eno`, `pou/fb_in_out`, `pou/inout_array_element` and
+  `pou/inout_struct_field` (findings #14, #21, #29), so IronPLC passes 95 of the 99 conformant tests.
 - IronPLC: the harness reads and writes variables by name and value
   through IronPLC's `ironplc-vm-variables` crate (ironplc#2753) instead of
   encoding VM slots and parsing string headers itself (findings #19). The
